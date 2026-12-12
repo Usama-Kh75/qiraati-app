@@ -60,7 +60,8 @@
         'تنوين ضم': { sym: 'ـٌ', name: 'تنوين ضم', desc: 'ضمتان في آخر الاسم بصوت (ـنْ)' },
         'تنوين كسر': { sym: 'ـٍ', name: 'تنوين كسر', desc: 'كسرتان تحت آخر الاسم بصوت (ـنْ)' },
         'تنوين فتح': { sym: 'ـً', name: 'تنوين فتح', desc: 'فتحتان في آخر الاسم بصوت (ـنْ)' },
-        'مد': { sym: 'مد', name: 'حرف مد', desc: 'يمد صوت الحرف الذي قبله طويلاً' }
+        'مد': { sym: 'مد', name: 'حرف مد', desc: 'يمد صوت الحرف الذي قبله طويلاً' },
+        'لام شمسية': { sym: '—', name: 'لام شمسية', desc: 'لام شمسية تُكتب ولا تُلفظ ويأتي بعدها حرف مشدد' }
     };
 
     const NON_CONNECTORS = new Set(['ا', 'أ', 'إ', 'آ', 'ى', 'د', 'ذ', 'ر', 'ز', 'و', 'ؤ', 'ة', 'ء']);
@@ -395,21 +396,21 @@
             ['دُ', 'د', 'آخر منفصل', false, 'ضمة', 'target']
         ], ['دُو', 'دُ'], { missingIdx: 2, missingIdx2: 0 }),
 
-        fadi: w('فَادِي', '🧒', null, [
+        fadi: w('فَادِي', '🧒', 'letter_f_read_fadi', [
             ['فَـ', 'ف', 'أول الكلمة', true, 'فتحة', 'target'],
             ['ـا', 'ا', 'وسط (مد)', false, 'مد', 'mad'],
             ['دِ', 'د', 'وسط الكلمة', false, 'كسرة', 'normal'],
             ['ي', 'ي', 'آخر (مد)', false, 'مد', 'mad']
         ], ['فَا', 'دِي'], { missingIdx: 0, missingIdx2: 2 }),
 
-        mufeed: w('مُفِيدُ', '🌟', null, [
+        mufeed: w('مُفِيدُ', '🌟', 'letter_f_read_mufeed', [
             ['مُـ', 'م', 'أول الكلمة', true, 'ضمة', 'normal'],
             ['ـفِـ', 'ف', 'وسط الكلمة', true, 'كسرة', 'target'],
             ['ـيـ', 'ي', 'وسط (مد)', true, 'مد', 'mad'],
             ['ـدُ', 'د', 'آخر متصل', false, 'ضمة', 'normal']
         ], ['مُ', 'فِي', 'دُ'], { missingIdx: 1, missingIdx2: 0 }),
 
-        fam: w('فَمُ', '👄', null, [
+        fam: w('فَمُ', '👄', 'letter_f_read_fam', [
             ['فَـ', 'ف', 'أول الكلمة', true, 'فتحة', 'target'],
             ['ـمُ', 'م', 'آخر متصل', false, 'ضمة', 'normal']
         ], ['فَ', 'مُ'], { missingIdx: 0, missingIdx2: 1 }),
@@ -724,15 +725,15 @@
             ['رُ', 'ر', 'آخر منفصل', false, 'ضمة', 'normal']
         ], ['قِ', 'طَا', 'رُ'], { missingIdx: 1, missingIdx2: 0 }),
 
-        shams: w('الشَّمْسُ', '☀️', null, [
+        shams: w('الشَّمْسُ', '☀️', 'lam_word_ashams', [
             ['ا', 'ا', 'أول (همزة وصل)', false, 'مد', 'normal'],
-            ['لـ', 'ل', 'لام شمسية', true, 'سكون', 'special'],
+            ['لـ', 'ل', 'لام شمسية', true, 'لام شمسية', 'special'],
             ['ـشَّـ', 'ش', 'حرف مشدد', true, 'شدة', 'target'],
             ['ـمْـ', 'م', 'وسط (ساكن)', true, 'سكون', 'normal'],
             ['ـسُ', 'س', 'آخر متصل', false, 'ضمة', 'normal']
         ], ['اَلشَّمْ', 'سُ'], { missingIdx: 2, missingIdx2: 1, harakaIdx: 2 }),
 
-        qamar: w('الْقَمَرُ', '🌙', null, [
+        qamar: w('الْقَمَرُ', '🌙', 'lam_word_alqamar', [
             ['ا', 'ا', 'أول (همزة وصل)', false, 'مد', 'normal'],
             ['لْـ', 'ل', 'لام قمرية', true, 'سكون', 'target'],
             ['ـقَـ', 'ق', 'وسط الكلمة', true, 'فتحة', 'normal'],
@@ -1656,7 +1657,7 @@
                           font-size="12" font-weight="800" fill="${st.text}">${escHtml(lt.harakaName)}</text>
                     <text x="${x + blockW / 2}" y="${y + 66}" text-anchor="middle" font-family="Tajawal, sans-serif"
                           font-size="44" font-weight="900" fill="${st.text}">${escHtml(lt.glyph)}</text>
-                    <text x="${x + blockW / 2}" y="${y + bh + 22}" text-anchor="middle" font-family="Tajawal, sans-serif"
+                    <text class="ra-svg-pos" x="${x + blockW / 2}" y="${y + bh + 22}" text-anchor="middle" font-family="Tajawal, sans-serif"
                           font-size="12" font-weight="800" fill="#64748b">${escHtml(lt.pos)}</text>
                 </g>
             `;
@@ -1664,13 +1665,13 @@
 
         return `
             <svg viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تشريح كلمة ${escAttr(wordObj.word)}">
-                <rect x="6" y="6" width="${svgW - 12}" height="${svgH - 12}" rx="22" fill="#fdfbf7" stroke="#e2e8f0" stroke-width="2"/>
-                <text x="${svgW / 2}" y="34" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="15" font-weight="900" fill="#1e3a8a">
+                <rect class="ra-svg-bg" x="6" y="6" width="${svgW - 12}" height="${svgH - 12}" rx="22" fill="#fdfbf7" stroke="#e2e8f0" stroke-width="2"/>
+                <text class="ra-svg-heading" x="${svgW / 2}" y="34" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="15" font-weight="900" fill="#1e3a8a">
                     👆 انقر على أي حرف لسماع صوته ومعرفة موقعه وحركته (من اليمين لليسار ⬅️)
                 </text>
                 ${connectorsSvg}
                 ${blocksSvg}
-                <text x="${svgW / 2}" y="246" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="13" font-weight="800" fill="#475569">
+                <text class="ra-svg-legend" x="${svgW / 2}" y="246" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="13" font-weight="800" fill="#475569">
                     🔗 قوس أخضر = حرف متصل بما بعده   •   ⚡ خط متقطع = حرف رافس لا يتصل بما بعده (ا د ذ ر ز و)
                 </text>
             </svg>
@@ -1764,7 +1765,7 @@
             ${ms.solved ? `
                 <div class="ra-merged-reveal" dir="rtl">
                     <div>
-                        <div style="font-size:0.85rem;font-weight:800;color:#047857;">🎉 الكلمة المكتملة:</div>
+                        <div class="ra-merged-label">🎉 الكلمة المكتملة:</div>
                         <div class="ra-merged-word-big">${wordObj.emoji} ${escHtml(wordObj.word)}</div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1807,14 +1808,14 @@
                         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                             <div class="ra-part-glyph-box">${escHtml(part.glyph)}</div>
                             <div>
-                                <div style="font-size:1.1rem;font-weight:900;color:#0f172a;">حرف ${escHtml(pMeta.name)}</div>
+                                <div class="ra-part-name">حرف ${escHtml(pMeta.name)}</div>
                                 <div class="ra-part-meta-badges">
                                     <span class="ra-meta-chip">📍 ${escHtml(part.pos)}</span>
                                     <span class="ra-meta-chip">🎵 ${escHtml(part.harakaName)} (${escHtml(part.harakaSymbol)})</span>
                                 </div>
                             </div>
                         </div>
-                        <p style="margin:6px 0;font-size:0.9rem;font-weight:700;color:#475569;line-height:1.6;">
+                        <p class="ra-part-desc">
                             ${escHtml(hMeta.desc)}.
                             ${pMeta.kicker ? 'وهو حرف رافس لا يتصل بالحرف الذي يأتي بعده!' : 'وهو حرف متصل يمد يده للحرف التالي في الكلمة.'}
                         </p>
@@ -1961,7 +1962,7 @@
                 <div class="ra-basket-items">
                     ${ss.buckets[bIdx].length > 0
                         ? ss.buckets[bIdx].map(lbl => `<span class="ra-sorted-chip">${escHtml(lbl)}</span>`).join('')
-                        : `<span style="font-size:0.82rem;color:#94a3b8;font-weight:700;">أسقط البطاقات المناسبة هنا</span>`
+                        : `<span class="ra-basket-hint">أسقط البطاقات المناسبة هنا</span>`
                     }
                 </div>
             </div>
@@ -2019,8 +2020,8 @@
             return `
                 <div class="ra-celebration" dir="rtl">
                     <div class="ra-celebration-trophy">🏆</div>
-                    <h3 style="margin:0 0 6px;font-size:1.35rem;font-weight:900;color:#92400e;">مبروك يا بطل القراءة!</h3>
-                    <div style="font-size:1.05rem;font-weight:800;color:#78350f;margin-bottom:10px;">
+                    <h3 class="ra-celebration-title">مبروك يا بطل القراءة!</h3>
+                    <div class="ra-celebration-sub">
                         حصلتَ على <strong>${qz.starsEarned} / ${qz.questions.length}</strong> في تحدي النجوم (+٣ نجوم في رصيدك ⭐)
                     </div>
                     <div class="ra-quiz-stars" style="justify-content:center;margin-bottom:16px;">${starsHtml}</div>
@@ -2081,9 +2082,9 @@
             bodyHtml = `<div class="ra-tile-tray" style="margin:14px 0;">${boxes}</div>`;
         } else {
             const baskets = q.baskets.map((b, bIdx) => `
-                <div class="ra-basket" data-basket="${bIdx}" data-ra-drop="quiz_sort:${bIdx}">
+                <div class="ra-basket" data-basket="${bIdx}" data-ra-drop="quiz_sort:${bIdx}" tabindex="0" role="button">
                     <div class="ra-basket-title">${b.icon} ${escHtml(b.label)}</div>
-                    <div style="font-size:0.84rem;color:#64748b;font-weight:700;">أسقط أو انقر هنا</div>
+                    <div class="ra-basket-hint">أسقط أو انقر هنا</div>
                 </div>
             `).join('');
             bodyHtml = `
@@ -2099,11 +2100,11 @@
 
         return `
             <div class="ra-quiz-header" dir="rtl">
-                <div style="font-weight:900;color:#1e3a8a;">السؤال ${qz.idx + 1} من ${qz.questions.length}</div>
+                <div class="ra-quiz-counter">السؤال ${qz.idx + 1} من ${qz.questions.length}</div>
                 <div class="ra-quiz-stars">${starsHtml}</div>
             </div>
             <div class="ra-quiz-card" dir="rtl">
-                <div style="font-size:1.12rem;font-weight:900;color:#0f172a;margin-bottom:12px;">
+                <div class="ra-quiz-prompt">
                     🎯 ${escHtml(q.prompt)}
                 </div>
                 ${bodyHtml}
@@ -2153,7 +2154,7 @@
                 </div>
 
                 <div class="ra-word-pills" role="group" aria-label="كلمات التمرين">
-                    <span style="font-size:0.82rem;font-weight:800;color:#475569;">اختر كلمة:</span>
+                    <span class="ra-word-pills-label">اختر كلمة:</span>
                     ${wordPillsHtml}
                 </div>
 
@@ -2519,19 +2520,49 @@
             });
         });
 
-        // 3. النقر المباشر على مناطق الإفلات عندما تكون بطاقة محددة
+        // 3. النقر المباشر ودعم لوحة المفاتيح على مناطق الإفلات عندما تكون بطاقة محددة
         root.querySelectorAll('[data-ra-drop]').forEach(dropEl => {
             dropEl.addEventListener('click', () => {
-                if (!inst.pickedDragKey) return;
-                const dKey = inst.pickedDragKey;
+                let dKey = inst.pickedDragKey;
                 const dropKey = dropEl.getAttribute('data-ra-drop');
+                if (!dKey && dropKey && dropKey.startsWith('quiz_sort:')) {
+                    dKey = 'quiz:qs_item';
+                }
+                if (!dKey) return;
                 inst.pickedDragKey = null;
                 applyDrop(inst, dKey, dropKey);
             });
+            dropEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    dropEl.click();
+                }
+            });
         });
 
-        // 4. محرك السحب والإفلات الموحّد Pointer Events + بديل النقر السريع
+        // 4. محرك السحب والإفلات الموحّد Pointer Events + بديل النقر السريع ولوحة المفاتيح
         root.querySelectorAll('[data-ra-drag]').forEach(tile => {
+            tile.addEventListener('keydown', (e) => {
+                if (tile.disabled) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const dragKey = tile.getAttribute('data-ra-drag');
+                    const [, tileId] = dragKey.split(':');
+                    const tileBase = tile.getAttribute('data-tile-base');
+                    playSfx('pick');
+                    if (tileBase && PHONEME_MAP[tileBase]) speakPhoneme(tileBase);
+
+                    const allDrops = Array.from(root.querySelectorAll('[data-ra-drop]'))
+                        .filter(el => !el.classList.contains('is-filled'));
+                    if (allDrops.length === 1) {
+                        applyDrop(inst, dragKey, allDrops[0].getAttribute('data-ra-drop'));
+                    } else {
+                        inst.pickedTileId = (inst.pickedTileId === tileId) ? null : tileId;
+                        inst.pickedDragKey = inst.pickedTileId ? dragKey : null;
+                        renderInstance(inst);
+                    }
+                }
+            });
             tile.addEventListener('pointerdown', (e) => {
                 if (tile.disabled) return;
                 if (e.button && e.button !== 0) return;

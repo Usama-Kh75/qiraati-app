@@ -260,9 +260,9 @@
 
                 document.documentElement.requestFullscreen().then(() => {
 
-                    btnText.innerText = 'تصغير';
+                    if (btnText) btnText.innerText = 'تصغير';
 
-                });
+                }).catch(() => {});
 
             } else {
 
@@ -270,9 +270,9 @@
 
                     document.exitFullscreen().then(() => {
 
-                        btnText.innerText = 'تكبير';
+                        if (btnText) btnText.innerText = 'تكبير';
 
-                    });
+                    }).catch(() => {});
 
                 }
 

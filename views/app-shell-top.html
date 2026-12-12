@@ -96,7 +96,7 @@
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span>قراءتي التفاعلية الذكية</span>
-                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.65: إضافة مختبر تشريح الكلمات التفاعلي (Reading Anatomy) لدروس القراءة الـ 46 بسحب الحروف الناقصة، الحركات، قطار المقاطع، الفرز بالسحب، وتحدي النجوم وتحديث وبناء الحزم التنفيذية المستقلة مع ترقية كاش PWA إلى v94">v3.65</span>
+                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.65: إضافة مختبر تشريح الكلمات التفاعلي (Reading Anatomy) لدروس القراءة الـ 46 بسحب الحروف الناقصة، الحركات، قطار المقاطع، الفرز بالسحب، وتحدي النجوم وتحديث وبناء الحزم التنفيذية المستقلة مع ترقية كاش PWA إلى v95">v3.65</span>
                         </div>
                         <div class="brand-author" style="font-size: 0.76rem; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: 0.01em;">
                             إعداد المهندس أسامة خليل هاشم
@@ -305,12 +305,12 @@
                                             <span>📱 الهاتف</span>
                                         </button>
                                         <button class="mega-sub-action" onclick="toggleFullScreen(); closeToolsHub();" title="ملء الشاشة">
-                                            <span>⛶ تكبير</span>
+                                            <span>⛶ <span id="fullscreenText">تكبير</span></span>
                                         </button>
-                                        <button class="mega-sub-action" onclick="startPlatformTour(0); closeToolsHub();" title="جولة استكشافية">
+                                        <button class="mega-sub-action" id="btnTopTour" onclick="startPlatformTour(0); closeToolsHub();" title="جولة استكشافية">
                                             <span>🚀 جولة</span>
                                         </button>
-                                        <button class="mega-sub-action" onclick="installPWA(); closeToolsHub();" title="تثبيت التطبيق أوفلاين">
+                                        <button class="mega-sub-action" id="btnPwaInstall" onclick="installPWA(); closeToolsHub();" title="تثبيت التطبيق أوفلاين">
                                             <span>📲 تثبيت</span>
                                         </button>
                                         <button class="mega-sub-action" id="megaThemeToggleBtn" onclick="toggleDarkMode();" title="تبديل الوضع الليلي / النهاري">
@@ -725,9 +725,9 @@
                     </div>
 
                     <!-- بطاقة مختبر تشريح الكلمات التفاعلي في القائمة الجانبية -->
-                    <div class="sidebar-anatomy-card" onclick="ReadingAnatomyEngine.openModal()" title="مختبر تشريح الكلمات التفاعلي بالسحب والإفلات للصف الأول الابتدائي">
+                    <div class="sidebar-anatomy-card" id="sidebarReadingAnatomyCard" onclick="ReadingAnatomyEngine.openModal()" title="مختبر تشريح الكلمات التفاعلي بالسحب والإفلات للصف الأول الابتدائي">
                         <div style="display: flex; align-items: center; justify-content: space-between;">
-                            <span style="font-weight: 900; color: #065f46; font-size: 0.88rem; display: flex; align-items: center; gap: 6px;">
+                            <span class="sidebar-anatomy-title">
                                 <span>🧩</span> <span>تشريح الكلمات (السحب والتركيب)</span>
                             </span>
                             <span style="font-size: 0.72rem; font-weight: 800; background: #059669; color: white; padding: 2px 6px; border-radius: 6px;">جديد</span>

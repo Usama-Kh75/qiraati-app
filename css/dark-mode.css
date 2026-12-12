@@ -97,6 +97,10 @@ html[data-theme="dark"] .btn-system-mini {
     color: #e2e8f0 !important;
 }
 
+html[data-theme="dark"] .top-student-badge .student-name-text {
+    color: #f1f5f9 !important;
+}
+
 html[data-theme="dark"] .btn-system-settings {
     background: #102b24 !important;
     border-color: #065f46 !important;
@@ -421,6 +425,14 @@ html[data-theme="dark"] .mobile-install-banner {
     color: #e2e8f0 !important;
 }
 
+html[data-theme="dark"] .mobile-install-banner strong {
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .mobile-install-banner p {
+    color: #cbd5e1 !important;
+}
+
 html[data-theme="dark"] .lesson-loading-state {
     background: #152036 !important;
     border-color: #2b4c7e !important;
@@ -552,6 +564,10 @@ html[data-theme="dark"] .modal-footer {
     background: #0f172a !important;
     border-color: #283754 !important;
     color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .modal-footer .footer-credit {
+    color: #cbd5e1 !important;
 }
 
 html[data-theme="dark"] .modal-header h3 {

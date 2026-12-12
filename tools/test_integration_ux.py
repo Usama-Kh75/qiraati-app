@@ -76,11 +76,15 @@ def run_integration_audit():
         'classroomNoticeToast',
         'hostOptionCard_0', 'hostOptionCard_1', 'hostOptionCard_2', 'hostOptionCard_3',
         'hostOptionCount_0', 'hostOptionCount_1', 'hostOptionCount_2', 'hostOptionCount_3',
-        'vcKaraoke_0', 'vcKaraoke_1', 'vcKaraoke_2', 'vcKaraoke_3', 'vcKaraoke_4', 'vcKaraoke_5', 'vcKaraoke_6'
+        'vcKaraoke_0', 'vcKaraoke_1', 'vcKaraoke_2', 'vcKaraoke_3', 'vcKaraoke_4', 'vcKaraoke_5', 'vcKaraoke_6',
+        'aiHwModalDetails', 'aiHandwritingFeedbackModal', 'aiHwModalTitle', 'aiHwModalScoreBadge',
+        'aiTeacherWhatsAppText', 'btnCopyTeacherWhatsApp',
+        'raLessonCollapseBtn', 'raLessonMountBody'
     }
 
     # 3. فحص المعرفات البرمجية المستخدمة في ملفات JavaScript الأساسية
     js_files = {
+        'ai-bridge.js': os.path.join(BASE_DIR, 'js', 'core', 'ai-bridge.js'),
         'games.js': os.path.join(BASE_DIR, 'js', 'core', 'games.js'),
         'blackboard.js': os.path.join(BASE_DIR, 'js', 'core', 'blackboard.js'),
         'enrichment.js': os.path.join(BASE_DIR, 'js', 'core', 'enrichment.js'),
@@ -96,6 +100,8 @@ def run_integration_audit():
         'readers-theater.js': os.path.join(BASE_DIR, 'js', 'core', 'readers-theater.js'),
         'nasheed-studio.js': os.path.join(BASE_DIR, 'js', 'core', 'nasheed-studio.js'),
         'story-studio.js': os.path.join(BASE_DIR, 'js', 'core', 'story-studio.js'),
+        'student-profiles.js': os.path.join(BASE_DIR, 'js', 'core', 'student-profiles.js'),
+        'reading-anatomy.js': os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js'),
         'audio.js': os.path.join(BASE_DIR, 'js', 'core', 'audio.js'),
         'theme.js': os.path.join(BASE_DIR, 'js', 'core', 'theme.js'),
         'view-loader.js': os.path.join(BASE_DIR, 'js', 'core', 'view-loader.js'),
@@ -586,6 +592,77 @@ def run_integration_audit():
     if not any("عنصر استوديو القصة المصورة" in e for e in errors):
         successes.append(f"كافة عناصر استوديو القصة المصورة التفاعلية وصانع القصص الرقمية ({len(story_studio_elements)} عنصراً) متكاملة بنسبة 100%.")
 
+    # 8 ع. فحص مختبر تشريح الكلمات التفاعلي (Reading Anatomy) للدروس الـ 46 (جديد v3.65)
+    print("\n--- فحص مختبر تشريح الكلمات التفاعلي (Reading Anatomy) ---")
+    ra_elements = [
+        ('حاوية المختبر المدمجة بالدرس', 'lessonReadingAnatomyHost'),
+        ('نافذة مختبر تشريح الكلمات الموسّعة', 'readingAnatomyModal'),
+        ('شريط اختيار الوحدات بالنافذة', 'raModalUnitPills'),
+        ('قائمة اختيار الدرس بالنافذة', 'raModalLessonSelect'),
+        ('حاوية التثبيت بالنافذة الموسّعة', 'raModalMountBody'),
+        ('بطاقة المختبر بالقائمة الجانبية', 'sidebarReadingAnatomyCard')
+    ]
+    for ra_title, ra_id in ra_elements:
+        if ra_id not in dom_ids:
+            errors.append(f"عنصر مختبر تشريح الكلمات {ra_title} ({ra_id}) مفقود!")
+    if not any("عنصر مختبر تشريح الكلمات" in e for e in errors):
+        successes.append(f"كافة عناصر مختبر تشريح الكلمات التفاعلي ({len(ra_elements)} عنصراً) متكاملة بنسبة 100%.")
+
+    ra_path = os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js')
+    with open(ra_path, 'r', encoding='utf-8') as f:
+        ra_txt = f.read()
+    ra_bank_ids = set(re.findall(r"'(tab-[^']+)'\s*:", ra_txt))
+    ra_missing_lessons = [lid for lid in lesson_ids if lid not in ra_bank_ids]
+    if ra_missing_lessons:
+        errors.append(f"دروس مفقودة في LESSON_ANATOMY_BANK ({len(ra_missing_lessons)}): {ra_missing_lessons}")
+    else:
+        successes.append(f"مختبر تشريح الكلمات التفاعلي يغطي كافة دروس المنهج ({len(lesson_ids)} درساً) بنسبة 100%.")
+
+    ra_word_audio = re.findall(r"w\([^,]+,\s*'[^']*',\s*'([^']+)'", ra_txt)
+    ra_phoneme_audio = re.findall(r"key:\s*'([^']+)'", ra_txt)
+    ra_missing_audio = [
+        k for k in set(ra_word_audio + ra_phoneme_audio)
+        if not os.path.exists(os.path.join(BASE_DIR, 'audio', f"{k}.mp3"))
+    ]
+    if ra_missing_audio:
+        errors.append(f"مفاتيح صوتية مفقودة على القرص في reading-anatomy.js: {ra_missing_audio}")
+    else:
+        successes.append(f"كافة المفاتيح الصوتية في reading-anatomy.js ({len(set(ra_word_audio + ra_phoneme_audio))} مفتاحاً) متوفرة على القرص 100%.")
+
+    # 8 ف. فحص تكامل الحزم التنفيذية المستقلة للإصدار v3.65 وبصماتها الرقمية
+    print("\n--- فحص تكامل الحزم التنفيذية المستقلة (v3.65) وبصماتها SHA-256 ---")
+    import hashlib
+    readme_txt = open(os.path.join(BASE_DIR, 'README.md'), encoding='utf-8').read()
+    v365_bundles = [
+        os.path.join('dist', 'Qiraati_Smart_Windows_v3.65', 'Qiraati_Smart_Setup.exe'),
+        os.path.join('dist', 'Qiraati_Smart_Android_v3.65', 'Qiraati_Smart.apk'),
+        os.path.join('dist', 'Qiraati_Smart_macOS_v3.65', 'Qiraati_Smart_macOS.dmg'),
+        os.path.join('dist', 'Qiraati_Smart_macOS_v3.65', 'Qiraati_Smart_macOS_v3.65.zip'),
+        os.path.join('dist', 'Qiraati_Smart_Linux_v3.65', 'Qiraati_Smart_Linux.AppImage'),
+        os.path.join('dist', 'Qiraati_Smart_Linux_v3.65', 'Qiraati_Smart_Linux_v3.65.tar.gz'),
+    ]
+    bundle_errors = False
+    for rel_b in v365_bundles:
+        abs_b = os.path.join(BASE_DIR, rel_b)
+        if not os.path.exists(abs_b):
+            errors.append(f"الحزمة المستقلة v3.65 مفقودة: {rel_b}")
+            bundle_errors = True
+            continue
+        h = hashlib.sha256()
+        with open(abs_b, 'rb') as bf:
+            for chunk in iter(lambda: bf.read(1024 * 1024), b''):
+                h.update(chunk)
+        digest = h.hexdigest().lower()
+        sha_path = abs_b + '.sha256'
+        if not os.path.exists(sha_path) or digest not in open(sha_path, encoding='utf-8').read().lower():
+            errors.append(f"بصمة SHA-256 غير مطابقة في {rel_b}.sha256!")
+            bundle_errors = True
+        if digest not in readme_txt.lower():
+            errors.append(f"بصمة SHA-256 للحزمة {rel_b} غير موثقة في README.md!")
+            bundle_errors = True
+    if not bundle_errors:
+        successes.append(f"كافة الحزم التنفيذية المستقلة v3.65 ({len(v365_bundles)} حزم) موجودة ومطابقة لبصمات SHA-256 وREADME.md بنسبة 100%.")
+
     # 9. فحص عزل مفاتيح التخزين المحلي (LocalStorage Key Hygiene)
     print("\n--- فحص عزل مفاتيح التخزين المحلي (قواعد أسامة) ---")
     storage_keys = []
@@ -609,7 +686,7 @@ def run_integration_audit():
         'css/lessons-unit3.css', 'css/lessons-unit4.css', 'css/lessons-unit5.css',
         'css/lessons-unit6.css', 'css/evaluation.css', 'css/enrichment.css',
         'css/blackboard.css', 'css/games.css', 'css/gamification.css', 'css/teacher-dashboard.css',
-        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/dark-mode.css'
+        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/reading-anatomy.css', 'css/dark-mode.css'
     ]
     for cf in css_files:
         if cf not in index_html:
@@ -618,12 +695,12 @@ def run_integration_audit():
         successes.append(f"كافة ملفات CSS الـ ({len(css_files)} ملف) مستدعاة بشكل صحيح.")
 
     core_scripts = [
-        'audio_data.js', 'audio_data_unit6.js', 'curriculum_data.js',
-        'js/core/theme.js', 'js/core/modals.js', 'js/core/audio.js', 'js/core/view-loader.js', 'js/core/progress.js', 'js/core/navigation.js',
+        'curriculum_data.js',
+        'js/core/ai-bridge.js', 'js/core/theme.js', 'js/core/modals.js', 'js/core/audio.js', 'js/core/view-loader.js', 'js/core/progress.js', 'js/core/navigation.js',
         'js/core/evaluation.js', 'js/core/enrichment.js', 'js/core/blackboard.js',
         'js/core/games.js', 'js/core/gamification.js', 'js/core/teacher-dashboard.js',
         'js/core/classroom-sync.js', 'js/core/classroom-quiz.js', 'js/core/interactive-guide.js',
-        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/app.js'
+        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/core/reading-anatomy.js', 'js/app.js'
     ]
     for cs in core_scripts:
         if cs not in index_html:
@@ -665,6 +742,11 @@ def run_integration_audit():
         ('js/core/nasheed-studio.js', open(os.path.join(BASE_DIR, 'js', 'core', 'nasheed-studio.js'), encoding='utf-8').read()),
         ('css/story-studio.css', open(os.path.join(BASE_DIR, 'css', 'story-studio.css'), encoding='utf-8').read()),
         ('js/core/story-studio.js', open(os.path.join(BASE_DIR, 'js', 'core', 'story-studio.js'), encoding='utf-8').read()),
+        ('css/student-profiles.css', open(os.path.join(BASE_DIR, 'css', 'student-profiles.css'), encoding='utf-8').read()),
+        ('js/core/student-profiles.js', open(os.path.join(BASE_DIR, 'js', 'core', 'student-profiles.js'), encoding='utf-8').read()),
+        ('css/reading-anatomy.css', open(os.path.join(BASE_DIR, 'css', 'reading-anatomy.css'), encoding='utf-8').read()),
+        ('js/core/reading-anatomy.js', open(os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js'), encoding='utf-8').read()),
+        ('js/core/ai-bridge.js', open(os.path.join(BASE_DIR, 'js', 'core', 'ai-bridge.js'), encoding='utf-8').read()),
         ('css/dark-mode.css', open(os.path.join(BASE_DIR, 'css', 'dark-mode.css'), encoding='utf-8').read()),
         ('js/core/theme.js', open(os.path.join(BASE_DIR, 'js', 'core', 'theme.js'), encoding='utf-8').read()),
         ('js/core/view-loader.js', open(os.path.join(BASE_DIR, 'js', 'core', 'view-loader.js'), encoding='utf-8').read()),
@@ -698,4 +780,6 @@ def run_integration_audit():
         return True
 
 if __name__ == '__main__':
-    run_integration_audit()
+    import sys
+    ok = run_integration_audit()
+    sys.exit(0 if ok else 1)
