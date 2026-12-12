@@ -6,7 +6,7 @@
 
 تقوم هذه الأداة بدمج:
 1. كافة واجهات المنهج الـ 46 وواجهات app-shell
-2. كافة ملفات التنسيق CSS الـ 30 داخل وسم <style> وخط Tajawal المحلي
+2. كافة ملفات التنسيق CSS (31 ملفاً) داخل وسم <style> وخط Tajawal المحلي
 3. كافة الصور والأيقونات المستخدمة فعلياً بصيغة Data-URI Base64
 4. كافة الأصوات الفونيمية والتسجيلات الحديثة (2,908+ ملف MP3) بنسبة 100% داخل window.AUDIO_DATA
 5. كافة السكربتات البرمجية ومنظومات الألعاب والسبورات والتقييم والإثراء
@@ -242,7 +242,6 @@ def build_standalone():
     html = re.sub(r'<script\s+(?:defer\s+)?src=["\'](?:\./)?curriculum_data\.js["\']\s*></script>', '', html)
 
     # 7. دمج كافة وحدات الجافاسكربت المعيارية (Modular JS)
-    print("\n[6/7] جارٍ دمج وحدات JavaScript المعيارية الـ 32 بالترتيب التكاملي الدقيق...")
     js_modules = [
         'js/core/ai-bridge.js',
         'js/core/theme.js',
@@ -278,6 +277,7 @@ def build_standalone():
         'js/lessons/unit6.js',
         'js/app.js'
     ]
+    print(f"\n[6/7] جارٍ دمج وحدات JavaScript المعيارية الـ {len(js_modules)} بالترتيب التكاملي الدقيق...")
 
     inlined_js_blocks = []
     for jmod in js_modules:

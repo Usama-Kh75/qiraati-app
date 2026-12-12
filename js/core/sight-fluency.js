@@ -638,7 +638,8 @@
             grid: [],
             teacherIdx: 0,
             teacherDeck: [],
-            locked: false
+            locked: false,
+            lastWcpm: 0
         },
         pacer: {
             passageIdx: 0,
@@ -655,7 +656,8 @@
             idx: 0,
             revealedRows: 1,
             colorSyllables: true,
-            autoPlaying: false
+            autoPlaying: false,
+            completedCurrent: false
         },
         mastery: {
             unitFilter: 'all'
@@ -711,10 +713,10 @@
     }
 
     function fluencyGradeLabel(wcpm) {
-        if (wcpm >= 35) return { icon: '🏆', label: 'نجم الطلاقة البصرية (ممتاز جداً)', color: '#15803d' };
-        if (wcpm >= 25) return { icon: '🚀', label: 'قارئ طليق ومنطلق', color: '#0369a1' };
-        if (wcpm >= 15) return { icon: '⭐', label: 'منطلق واثق الخطى', color: '#b45309' };
-        return { icon: '🌱', label: 'مبتدئ يتطور بثبات', color: '#64748b' };
+        if (wcpm >= 35) return { icon: '🏆', label: 'نجم الطلاقة البصرية (ممتاز جداً)', color: '#15803d', cls: 'sf-grade-excellent' };
+        if (wcpm >= 25) return { icon: '🚀', label: 'قارئ طليق ومنطلق', color: '#0369a1', cls: 'sf-grade-fast' };
+        if (wcpm >= 15) return { icon: '⭐', label: 'منطلق واثق الخطى', color: '#b45309', cls: 'sf-grade-growing' };
+        return { icon: '🌱', label: 'مبتدئ يتطور بثبات', color: '#64748b', cls: 'sf-grade-starter' };
     }
 
     // ==========================================================================
@@ -768,6 +770,8 @@
     }
 
     function showCurrentFlashWord() {
+        runtime.timers.forEach((id) => clearTimeout(id));
+        runtime.timers = [];
         const fl = runtime.flash;
         if (fl.idx >= fl.queue.length) {
             finishFlashRound();
@@ -907,7 +911,11 @@
                         تظهر الكلمة للحظات ثم تختفي، ليختار التلميذ الكلمة الصحيحة من الذاكرة البصرية الفورية دون تهجئة بطيئة!
                         <br>الكلمات الجاهزة حالياً: <b>${avail} كلمة</b>
                     </div>
-                    <button type="button" class="sf-btn-primary" data-sf="startFlashBtn">🚀 ابدأ جولة الوميض (10 كلمات)</button>
+                    ${avail === 0 ? `
+                        <div class="sf-feedback-banner err">لا توجد كلمات مطابقة لهذا المستوى في هذه الوحدة.</div>
+                        <button type="button" class="sf-btn-secondary" data-sf="flashResetTierBtn">🔄 عرض كل مستويات هذه الوحدة</button>
+                    ` : ''}
+                    <button type="button" class="sf-btn-primary" data-sf="startFlashBtn" ${avail === 0 ? 'disabled' : ''}>🚀 ابدأ جولة الوميض (10 كلمات)</button>
                 </div>
             `;
         } else if (fl.phase === 'showing' && fl.currentWord) {
@@ -996,10 +1004,22 @@
         });
 
         const dBtn = pane.querySelector('[data-sf="flashDiacriticsBtn"]');
-        if (dBtn) dBtn.onclick = () => { cfg.diacritics = !cfg.diacritics; saveSettings(cfg); renderFlashTab(); };
+        if (dBtn) dBtn.onclick = () => {
+            cfg.diacritics = !cfg.diacritics;
+            saveSettings(cfg);
+            if (fl.running && fl.phase === 'showing') showCurrentFlashWord();
+            else renderFlashTab();
+        };
 
         const sBtn = pane.querySelector('[data-sf="flashSrsBtn"]');
         if (sBtn) sBtn.onclick = () => { cfg.srsOnly = !cfg.srsOnly; saveSettings(cfg); if (!fl.running) renderFlashTab(); };
+
+        const resetTierBtn = pane.querySelector('[data-sf="flashResetTierBtn"]');
+        if (resetTierBtn) resetTierBtn.onclick = () => {
+            cfg.tier = 'all';
+            saveSettings(cfg);
+            renderFlashTab();
+        };
 
         const startBtn = pane.querySelector('[data-sf="startFlashBtn"]');
         if (startBtn) startBtn.onclick = startFlashRound;
@@ -1041,6 +1061,7 @@
         const sp = runtime.sprint;
         sp.running = true;
         sp.finished = false;
+        sp.lastWcpm = 0;
         sp.remaining = sp.durationSec;
         sp.hits = 0;
         sp.misses = 0;
@@ -1122,6 +1143,7 @@
         sp.running = false;
         sp.finished = true;
         const wcpm = Math.round((sp.hits / usedSec) * 60);
+        sp.lastWcpm = wcpm;
         const total = sp.hits + sp.misses;
         const acc = total ? Math.round((sp.hits / total) * 100) : 0;
         recordWpmSession(wcpm, wcpm, acc, 'sprint', sp.mode === 'teacher' ? 'قراءة جهرية' : 'سباق بصري');
@@ -1139,7 +1161,7 @@
         const acc = total ? Math.round((sp.hits / total) * 100) : 100;
         const liveWcpm = sp.running
             ? Math.round((sp.hits / Math.max(1, sp.durationSec - sp.remaining)) * 60)
-            : Math.round((sp.hits / Math.max(1, sp.durationSec)) * 60);
+            : (sp.finished ? (sp.lastWcpm || 0) : Math.round((sp.hits / Math.max(1, sp.durationSec)) * 60));
 
         const controlsHtml = `
             <div class="sf-controls-card">
@@ -1231,7 +1253,7 @@
                 <div class="sf-flash-stage">
                     <div style="font-size: 3rem;">${grade.icon}</div>
                     <div style="font-size: 1.35rem; font-weight: 900;">نتيجة سباق الطلاقة</div>
-                    <div style="font-size: 1.05rem; font-weight: 900; color: ${grade.color};">${grade.label}</div>
+                    <div class="sf-grade-label ${grade.cls || ''}">${grade.label}</div>
                     <div class="sf-kpi-grid" style="width:100%; max-width:580px; margin:8px 0;">
                         <div class="sf-kpi-box"><div class="sf-kpi-val">${liveWcpm}</div><div class="sf-kpi-lbl">كلمة صحيحة/دقيقة (WCPM)</div></div>
                         <div class="sf-kpi-box"><div class="sf-kpi-val">${sp.hits}</div><div class="sf-kpi-lbl">الكلمات الملتقطة</div></div>
@@ -1459,7 +1481,12 @@
         pane.querySelectorAll('[data-sf="pacerWinBtn"]').forEach((b) => {
             b.onclick = () => {
                 pc.windowSize = Number(b.getAttribute('data-win')) || 1;
-                renderPacerTab();
+                if (pc.playing) {
+                    togglePacerPlay();
+                    togglePacerPlay();
+                } else {
+                    renderPacerTab();
+                }
             };
         });
 
@@ -1572,7 +1599,7 @@
                 <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top: 8px;">
                     ${py.revealedRows < item.rows.length
                         ? `<button type="button" class="sf-btn-primary" data-sf="pyrNextRowBtn">⬇️ اكشف السطر التالي (${py.revealedRows}/${item.rows.length})</button>`
-                        : `<button type="button" class="sf-btn-success" data-sf="pyrCompleteBtn">✅ أتقنت قراءة الهرم (+2 ⭐)</button>`}
+                        : `<button type="button" class="sf-btn-success" data-sf="pyrCompleteBtn" ${py.completedCurrent ? 'disabled' : ''}>${py.completedCurrent ? '🌟 تم تسجيل الإتقان (+2 ⭐)' : '✅ أتقنت قراءة الهرم (+2 ⭐)'}</button>`}
                     <button type="button" class="sf-btn-secondary" data-sf="pyrResetBtn">🔄 إعادة من القمة</button>
                 </div>
             </div>
@@ -1583,6 +1610,7 @@
             stopAllTimersAndAudio();
             py.idx = Number(sel.value) || 0;
             py.revealedRows = 1;
+            py.completedCurrent = false;
             renderPyramidTab();
         };
 
@@ -1601,6 +1629,8 @@
 
         const compBtn = pane.querySelector('[data-sf="pyrCompleteBtn"]');
         if (compBtn) compBtn.onclick = () => {
+            if (py.completedCurrent) return;
+            py.completedCurrent = true;
             const st = getStats();
             st.sessionsCompleted = (st.sessionsCompleted || 0) + 1;
             saveStats(st);
@@ -1609,12 +1639,14 @@
             if (typeof window.mascotSpeak === 'function') {
                 window.mascotSpeak(`ممتاز! قرأت هرم «${item.title}» بطلاقة وبصر ثاقب!`, 'lam_correct');
             }
+            renderPyramidTab();
         };
 
         const resetBtn = pane.querySelector('[data-sf="pyrResetBtn"]');
         if (resetBtn) resetBtn.onclick = () => {
             stopAllTimersAndAudio();
             py.revealedRows = 1;
+            py.completedCurrent = false;
             renderPyramidTab();
         };
 
@@ -1853,6 +1885,7 @@ ${bodyHtml}
     function switchTab(tabId) {
         const target = TABS.includes(tabId) ? tabId : 'flash';
         stopAllTimersAndAudio();
+        runtime.pyramid.completedCurrent = false;
         runtime.activeTab = target;
 
         TABS.forEach((id) => {

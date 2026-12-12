@@ -14,7 +14,7 @@
 6. ضبط وتوليد ملف local.properties ومسار Android SDK
 7. تصريف وبناء الحزمة بصيغة Release APK عبر Gradle Wrapper
 8. التحقق من التوقيع الرقمي (V1, V2, V3) وفحص بيانات الحزمة عبر aapt
-9. استخراج الحزمة النهائية إلى مجلد التوزيع: dist/Qiraati_Smart_Android_v3.65/Qiraati_Smart.apk
+9. استخراج الحزمة النهائية إلى مجلد التوزيع: dist/Qiraati_Smart_Android_v3.66/Qiraati_Smart.apk
 10. حساب البصمة الرقمية SHA-256 وتوليد دليل الاستخدام والتثبيت المدرسي الشامل
 """
 
@@ -24,13 +24,14 @@ import glob
 import time
 import shutil
 import hashlib
+import argparse
 import subprocess
 from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "3.65"
-VERSION_CODE = 365
-CACHE_VERSION = "qiraati-smart-v95"
+VERSION = "3.66"
+VERSION_CODE = 366
+CACHE_VERSION = "qiraati-smart-v97"
 ANDROID_SRC = os.path.join(BASE_DIR, "tools", "android_src")
 APP_SRC = os.path.join(ANDROID_SRC, "app")
 ASSETS_DIR = os.path.join(APP_SRC, "src", "main", "assets")
@@ -381,7 +382,7 @@ def package_distribution(apk_path):
 ---
 
 ## 🚀 مميزات تطبيق أندرويد المستقل
-* **استقلالية كاملة (100% Offline):** كافة واجهات المنهج الـ 46، ومختبر تشريح الكلمات التفاعلي Reading Anatomy، وأكثر من 2,908 ملف صوتي بصوت الأستاذ باسل العراقي الفصيح ومكتبة الفونيمات النقية للـ 28 حرفاً، وبنك الألعاب، والسبورات الذكية، وخط Tajawal المستضاف محلياً مدمجة بالكامل داخل ملف APK.
+* **استقلالية كاملة (100% Offline):** كافة واجهات المنهج الـ 46، ومختبر القراءة السريعة والطلاقة البصرية (Sight Words & Reading Fluency Lab)، ومختبر تشريح الكلمات التفاعلي Reading Anatomy، وأكثر من 2,908 ملف صوتي بصوت الأستاذ باسل العراقي الفصيح ومكتبة الفونيمات النقية للـ 28 حرفاً، وبنك الألعاب، والسبورات الذكية، وخط Tajawal المستضاف محلياً مدمجة بالكامل داخل ملف APK.
 * **شاشة كاملة غامرة (Immersive Sticky Fullscreen):** إخفاء تلقائي لأشرطة النظام وأزرار التنقل السفلية لتركيز الطفل الكامل على الأنشطة التعليمية وتوسيع مساحة الرسم والتفاعل.
 * **تحكم فوري بالصوت (Audio-Focus & Stream Music):** ربط أزرار الصوت المادية في التابلت والهاتف مباشرة بصوت الحروف والألعاب دون تأخير وبجودة صوتية فائقة.
 * **بقاء الشاشة مضاءة (Keep Screen On):** حماية الجهاز اللوحي من الإغلاق التلقائي للشاشة أثناء تفاعل التلميذ مع لوحات القراءة والتهجئة والدمج الفونيمي.
@@ -443,6 +444,10 @@ adb shell am start -n iq.usama.qiraati/.MainActivity
 
 
 def main():
+    parser = argparse.ArgumentParser(description=f"أداة بناء وتوليد حزمة تطبيق أندرويد المستقل v{VERSION}")
+    parser.add_argument("--sync-only", action="store_true", help="مزامنة أصول التطبيق والأيقونات فقط دون تصريف APK")
+    args = parser.parse_args()
+
     t_start = time.time()
     print("=" * 80)
     print("🚀 بدء بناء وتوليد حزمة تطبيق أندرويد المستقل (Qiraati_Smart.apk)")
@@ -454,6 +459,16 @@ def main():
     ensure_environment()
     update_web_build()
     generate_android_icons()
+    if args.sync_only:
+        sync_assets()
+        elapsed = time.time() - t_start
+        print("\n" + "=" * 80)
+        print(f"✔ اكتملت مزامنة أصول Android للإصدار v{VERSION} ({CACHE_VERSION}) بنجاح في {elapsed:.2f} ثانية.")
+        print("ℹ لتصريف وتوقيع ملف Qiraati_Smart.apk محلياً، نفّذ في PowerShell:")
+        print('   $env:QIRAATI_KEYSTORE_PASSWORD="..."; python tools/build_android_apk.py')
+        print("=" * 80)
+        return
+
     ensure_keystore()
     sync_assets()
     apk_path = compile_apk()

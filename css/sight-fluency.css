@@ -264,6 +264,24 @@
     box-shadow: 0 6px 18px rgba(234, 88, 12, 0.36);
 }
 
+.sf-btn-primary:disabled,
+.sf-btn-success:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.sf-grade-label {
+    font-size: 1.05rem;
+    font-weight: 900;
+}
+
+.sf-grade-excellent { color: #15803d; }
+.sf-grade-fast { color: #0369a1; }
+.sf-grade-growing { color: #b45309; }
+.sf-grade-starter { color: #475569; }
+
 .sf-btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -951,6 +969,11 @@ html[data-theme="dark"] .sf-meter-result-card {
     border-color: #10b981 !important;
     color: #ecfdf5 !important;
 }
+
+html[data-theme="dark"] .sf-grade-excellent { color: #4ade80 !important; }
+html[data-theme="dark"] .sf-grade-fast { color: #38bdf8 !important; }
+html[data-theme="dark"] .sf-grade-growing { color: #fbbf24 !important; }
+html[data-theme="dark"] .sf-grade-starter { color: #cbd5e1 !important; }
 
 /* ==========================================================================
  * 10. التجاوب مع الأجهزة اللوحية والهواتف (Responsive)
