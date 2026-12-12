@@ -865,6 +865,35 @@
     cursor: pointer;
 }
 
+.pd-accent-text {
+    color: #0f766e;
+}
+
+.pd-empty-msg {
+    color: #64748b;
+}
+
+.pd-a4-stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 900;
+    font-size: 0.86rem;
+    color: #1e293b;
+}
+
+.pd-wall-notice {
+    background: #fef3c7;
+    border: 1.5px solid #f59e0b;
+    color: #92400e;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
 .pd-a4-preview-stage {
     background: #e2e8f0;
     border-radius: 18px;
@@ -1148,6 +1177,70 @@ html[data-theme="dark"] .pd-kpi-val {
 html[data-theme="dark"] .pd-a4-preview-stage {
     background: #0f172a;
     border: 1px solid #334155;
+}
+
+html[data-theme="dark"] .pd-a4-stage-header {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .pd-accent-text {
+    color: #5eead4;
+}
+
+html[data-theme="dark"] .pd-empty-msg {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .pd-wall-notice {
+    background: #451a03;
+    border-color: #d97706;
+    color: #fde68a;
+}
+
+html[data-theme="dark"] .pd-spell-tile.active-spell {
+    background: #ca8a04;
+    border-color: #fde047;
+    color: #0f172a;
+    box-shadow: 0 3px 10px rgba(250, 204, 21, 0.35);
+}
+
+html[data-theme="dark"] .pd-vowel-btn:hover {
+    background: #0f766e;
+    border-color: #2dd4bf;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .pd-tab-btn:hover,
+html[data-theme="dark"] .pd-btn-secondary:hover,
+html[data-theme="dark"] .pd-pill-btn:hover,
+html[data-theme="dark"] .pd-alpha-btn:hover {
+    background: #134e4a;
+    border-color: #2dd4bf;
+    color: #f0fdfa;
+}
+
+html[data-theme="dark"] .pd-search-clear {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .pd-unit-bar-track {
+    background: #334155;
+}
+
+html[data-theme="dark"] .pd-badge-chip {
+    background: #134e4a;
+    color: #99f6e4;
+}
+
+html[data-theme="dark"] .pd-badge-chip.sky {
+    background: #0c4a6e;
+    color: #bae6fd;
+}
+
+html[data-theme="dark"] .pd-badge-chip.amber {
+    background: #451a03;
+    color: #fde68a;
 }
 
 html[data-theme="dark"] .pd-a4-sheet-preview {

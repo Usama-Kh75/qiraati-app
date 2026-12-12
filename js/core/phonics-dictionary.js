@@ -798,7 +798,7 @@
         { id: 'w_halib', word: 'حَلِيب', plain: 'حليب', letter: 'ح', unit: 'prep', unitLabel: 'التهيئة والمدود', lessonId: 'tab-vowel_y', category: 'food_plants', emoji: '🥛', syllables: ['حَـ', 'لِيـ', 'بْ'], skill: 'مد بالياء', meaning: 'شراب أبيض مغذٍّ نأخذه من البقر.', example: 'نَشْرَبُ الحَلِيبَ كُلَّ صَبَاحٍ.', audioKey: 'vowel_y_halib' },
         { id: 'w_saqr2', word: 'قَارِب', plain: 'قارب', letter: 'ق', unit: 'unit3', unitLabel: 'الوحدة 3: ألعابي', lessonId: 'tab-letter_q_booq', category: 'nature', emoji: '🛶', syllables: ['قَا', 'رِ', 'بْ'], skill: 'مد بالألف', meaning: 'سفينة صغيرة نعبر بها النهر.', example: 'سَارَ القَارِبُ فِي النَّهْرِ.', audioKey: 'letter_q_booq_word_qaarib' },
         { id: 'w_burtuqal', word: 'بُرْتُقَال', plain: 'برتقال', letter: 'ق', unit: 'unit3', unitLabel: 'الوحدة 3: ألعابي', lessonId: 'tab-letter_q_booq', category: 'food_plants', emoji: '🍊', syllables: ['بُرْ', 'تُـ', 'قَا', 'لْ'], skill: 'مد بالألف', meaning: 'فاكهة شتوية برتقالية اللون حلوة المذاق.', example: 'عَصِيرُ البُرْتُقَالِ لَذِيذٌ.', audioKey: 'letter_q_booq_word_burtuqaal' },
-        { id: 'w_kalb2', word: 'كَمَنْجَة', plain: 'كمانجة', letter: 'ك', unit: 'unit5', unitLabel: 'الوحدة 5: هواياتي', lessonId: 'tab-letter_kaf', category: 'school', emoji: '🎻', syllables: ['كَـ', 'مَنْـ', 'جَـ', 'ة'], skill: 'تاء مربوطة', meaning: 'آلة موسيقية وترية تصدر ألحاناً هادئة.', example: 'عَزَفَ عَلَى الكَمَنْجَةِ.', audioKey: 'letter_kaf_word_kamanjah' },
+        { id: 'w_kalb2', word: 'كَمَنْجَة', plain: 'كمنجة', letter: 'ك', unit: 'unit5', unitLabel: 'الوحدة 5: هواياتي', lessonId: 'tab-letter_kaf', category: 'school', emoji: '🎻', syllables: ['كَـ', 'مَنْـ', 'جَـ', 'ة'], skill: 'تاء مربوطة', meaning: 'آلة موسيقية وترية تصدر ألحاناً هادئة.', example: 'عَزَفَ عَلَى الكَمَنْجَةِ.', audioKey: 'letter_kaf_word_kamanjah' },
         { id: 'w_safirah', word: 'صَافِرَة', plain: 'صافرة', letter: 'ص', unit: 'unit4', unitLabel: 'الوحدة 4: صحتي وبيئتي', lessonId: 'tab-letter_sad', category: 'school', emoji: '📣', syllables: ['صَا', 'فِـ', 'رَ', 'ة'], skill: 'مد وتاء مربوطة', meaning: 'أداة يُنفخ فيها لتنظيم اللعب أو المرور.', example: 'أَطْلَقَ الشُّرْطِيُّ الصَّافِرَةَ.', audioKey: 'letter_sad_word_safirah' },
         { id: 'w_sinnarah', word: 'صِنَّارَة', plain: 'صنارة', letter: 'ص', unit: 'unit4', unitLabel: 'الوحدة 4: صحتي وبيئتي', lessonId: 'tab-letter_sad', category: 'home_objects', emoji: '🎣', syllables: ['صِنْـ', 'نَا', 'رَ', 'ة'], skill: 'شدة وتاء مربوطة', meaning: 'أداة نصطاد بها السمك من النهر.', example: 'صَادَ الصَّيَّادُ سَمَكَةً بِالصِّنَّارَةِ.', audioKey: 'letter_sad_word_sinnarah' },
         { id: 'w_midrab', word: 'مِضْرَب', plain: 'مضرب', letter: 'ض', unit: 'unit5', unitLabel: 'الوحدة 5: هواياتي', lessonId: 'tab-letter_dhad', category: 'school', emoji: '🏓', syllables: ['مِضْـ', 'رَ', 'بْ'], skill: 'مقطع ساكن', meaning: 'أداة نضرب بها الكرة في لعبة التنس.', example: 'لَعِبْنَا التِّنِسَ بِالمِضْرَبِ.', audioKey: 'letter_dhad_word_midrab' },
@@ -902,6 +902,7 @@
     };
 
     let _spellTimer = null;
+    let _spellEndTimer = null;
 
     function escHtml(str) {
         if (typeof window.qiraatiEscapeHtml === 'function') {
@@ -1098,6 +1099,10 @@
             clearInterval(_spellTimer);
             _spellTimer = null;
         }
+        if (_spellEndTimer) {
+            clearTimeout(_spellEndTimer);
+            _spellEndTimer = null;
+        }
         if (typeof window.stopAudio === 'function') {
             try { window.stopAudio(); } catch (e) {}
         }
@@ -1169,11 +1174,19 @@
         pill.innerHTML = `📚 ${DICTIONARY_WORDS.length} كلمة • ⭐ ${(st.favorites || []).length} مفضلة • 🔎 ${(st.exploredIds || []).length} مستكشفة`;
     }
 
+    function wordMatchesLetter(w, ch) {
+        if (!w || !ch || ch === 'all') return true;
+        if (ch === 'ـّ') return w.letter === 'ـّ' || String(w.word || '').includes('\u0651');
+        if (ch === 'ـٌ') return w.letter === 'ـٌ' || /[\u064B\u064C\u064D]/.test(String(w.word || ''));
+        if (ch === 'ة') return w.letter === 'ة' || String(w.word || '').includes('ة');
+        return w.letter === ch;
+    }
+
     function getFilteredWords() {
         const b = runtime.browse;
         const qNorm = normalizeArabic(b.query);
         let list = DICTIONARY_WORDS.filter((w) => {
-            if (b.letterFilter !== 'all' && w.letter !== b.letterFilter) return false;
+            if (b.letterFilter !== 'all' && !wordMatchesLetter(w, b.letterFilter)) return false;
             if (b.unitFilter !== 'all' && w.unit !== b.unitFilter) return false;
             if (b.categoryFilter !== 'all' && w.category !== b.categoryFilter) return false;
             if (qNorm) {
@@ -1245,7 +1258,10 @@
             if (i >= chars.length) {
                 clearInterval(_spellTimer);
                 _spellTimer = null;
-                setTimeout(() => playSoundKey(wordItem.audioKey, wordItem.word), 250);
+                _spellEndTimer = setTimeout(() => {
+                    _spellEndTimer = null;
+                    playSoundKey(wordItem.audioKey, wordItem.word);
+                }, 250);
                 return;
             }
             if (tiles[i]) tiles[i].classList.add('active-spell');
@@ -1297,7 +1313,7 @@
                 </div>
             `;
         }).join('') : `
-            <div style="grid-column: 1 / -1; text-align:center; padding:30px 14px; font-weight:800; color:#64748b;">
+            <div class="pd-empty-msg" style="grid-column: 1 / -1; text-align:center; padding:30px 14px; font-weight:800;">
                 🔍 لم يُعثر على كلمات مطابقة للبحث الحالي — جرّب مسح التصفية أو اختيار «كل الحروف».
             </div>
         `;
@@ -1333,7 +1349,7 @@
                 </div>
                 <div class="pd-filters-row">
                     <div class="pd-cat-pills">${catPills}</div>
-                    <span style="font-size:0.82rem; font-weight:800; color:#0f766e;">النتائج: ${filtered.length} كلمة</span>
+                    <span class="pd-accent-text" style="font-size:0.82rem; font-weight:800;">النتائج: ${filtered.length} كلمة</span>
                 </div>
             </div>
 
@@ -1342,6 +1358,7 @@
                 ${alphaButtons}
                 <button type="button" class="pd-alpha-btn ${runtime.browse.letterFilter === 'ة' ? 'active' : ''}" data-pd="alphaFilter" data-char="ة" title="التاء المربوطة">ة</button>
                 <button type="button" class="pd-alpha-btn ${runtime.browse.letterFilter === 'ـٌ' ? 'active' : ''}" data-pd="alphaFilter" data-char="ـٌ" title="التنوين">ـٌ</button>
+                <button type="button" class="pd-alpha-btn ${runtime.browse.letterFilter === 'ـّ' ? 'active' : ''}" data-pd="alphaFilter" data-char="ـّ" title="الشدة">ـّ</button>
             </div>
 
             <div class="pd-browse-layout">
@@ -1367,7 +1384,7 @@
                     </div>
 
                     <div class="pd-syllables-train" title="التقطيع الصوتي الفونيمي">
-                        <span style="font-size:0.78rem; font-weight:900; color:#0f766e;">🚂 المقاطع:</span>
+                        <span class="pd-accent-text" style="font-size:0.78rem; font-weight:900;">🚂 المقاطع:</span>
                         ${selected.syllables.map((s, idx) => `<span class="pd-syllable-car c${idx % 4}">${escHtml(s)}</span>`).join('')}
                     </div>
 
@@ -1382,7 +1399,7 @@
 
                     ${relatedWords.length ? `
                         <div style="margin-bottom:8px;">
-                            <div style="font-size:0.8rem; font-weight:900; margin-bottom:5px; color:#0f766e;">🔗 كلمات أخرى بحرف (${escHtml(selected.letter)}):</div>
+                            <div class="pd-accent-text" style="font-size:0.8rem; font-weight:900; margin-bottom:5px;">🔗 كلمات أخرى بحرف (${escHtml(selected.letter)}):</div>
                             <div style="display:flex; flex-wrap:wrap; gap:6px;">
                                 ${relatedWords.map((rw) => `<button type="button" class="pd-pill-btn" data-pd="selectWord" data-id="${rw.id}">${rw.emoji} ${escHtml(rw.word)}</button>`).join('')}
                             </div>
@@ -1440,7 +1457,7 @@
         });
 
         pane.querySelectorAll('[data-pd="selectWord"]').forEach((el) => {
-            el.onclick = () => {
+            const pickWord = () => {
                 const id = el.getAttribute('data-id');
                 runtime.browse.selectedWordId = id;
                 const wObj = WORD_BY_ID[id];
@@ -1449,6 +1466,13 @@
                     playSoundKey(wObj.audioKey, wObj.word);
                 }
                 renderBrowseTab();
+            };
+            el.onclick = pickWord;
+            el.onkeydown = (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    pickWord();
+                }
             };
         });
 
@@ -1509,7 +1533,7 @@
 
         const lt = LETTER_BY_ID[runtime.alphabet.selectedLetterId] || LETTERS_CATALOG[1];
         recordLetterVisited(lt.id);
-        const letterWords = DICTIONARY_WORDS.filter((w) => w.letter === lt.char);
+        const letterWords = DICTIONARY_WORDS.filter((w) => wordMatchesLetter(w, lt.char));
 
         pane.innerHTML = `
             <div class="pd-atlas-grid">
@@ -1700,6 +1724,7 @@
                     <div style="display:flex; gap:8px; align-items:center;">
                         <select class="pd-select" data-pd="quizUnitSelect">
                             <option value="all" ${q.unitFilter === 'all' ? 'selected' : ''}>كل الوحدات</option>
+                            <option value="prep" ${q.unitFilter === 'prep' ? 'selected' : ''}>التهيئة والمدود</option>
                             <option value="unit1" ${q.unitFilter === 'unit1' ? 'selected' : ''}>الوحدة 1</option>
                             <option value="unit2" ${q.unitFilter === 'unit2' ? 'selected' : ''}>الوحدة 2</option>
                             <option value="unit3" ${q.unitFilter === 'unit3' ? 'selected' : ''}>الوحدة 3</option>
@@ -1730,7 +1755,7 @@
                 <div class="pd-quiz-arena">
                     <div style="font-size:3.2rem;">🏆</div>
                     <h3 style="margin:6px 0; font-weight:900;">انتهت الجولة بنجاح!</h3>
-                    <div style="font-size:1.35rem; font-weight:900; color:#0f766e; margin:8px 0;">النتيجة: ${q.score} من ${total} • كسبت +${stars} نجوم ⭐</div>
+                    <div class="pd-accent-text" style="font-size:1.35rem; font-weight:900; margin:8px 0;">النتيجة: ${q.score} من ${total} • كسبت +${stars} نجوم ⭐</div>
                     <button type="button" class="pd-btn-primary" data-pd="startQuizBtn">🔁 العب جولة جديدة</button>
                 </div>
             `;
@@ -1750,7 +1775,7 @@
                 `;
             } else {
                 promptBody = `
-                    <div style="font-weight:900; font-size:1.05rem; color:#0f766e; margin-bottom:6px;">💡 ما الكلمة التي تدل على هذا المعنى؟</div>
+                    <div class="pd-accent-text" style="font-weight:900; font-size:1.05rem; margin-bottom:6px;">💡 ما الكلمة التي تدل على هذا المعنى؟</div>
                     <div style="font-size:1.18rem; font-weight:900;">«${escHtml(cur.target.meaning)}»</div>
                 `;
             }
@@ -1799,7 +1824,10 @@
         });
 
         const uSel = pane.querySelector('[data-pd="quizUnitSelect"]');
-        if (uSel) uSel.onchange = () => { q.unitFilter = uSel.value; };
+        if (uSel) uSel.onchange = () => {
+            q.unitFilter = uSel.value;
+            if (q.active) startQuizRound();
+        };
 
         pane.querySelectorAll('[data-pd="startQuiz"], [data-pd="startQuizBtn"]').forEach((b) => {
             b.onclick = startQuizRound;
@@ -1879,7 +1907,7 @@
         }
         if (w.scope === 'single_letter_words') {
             const lt = LETTER_BY_ID[w.letterId] || LETTERS_CATALOG[1];
-            const items = DICTIONARY_WORDS.filter((d) => d.letter === lt.char);
+            const items = DICTIONARY_WORDS.filter((d) => wordMatchesLetter(d, lt.char));
             return items.length ? items : DICTIONARY_WORDS.slice(0, 4);
         }
         return DICTIONARY_WORDS.slice(0, 8);
@@ -1889,14 +1917,14 @@
         const ink = opts.colorMode === 'ink_saver';
         const accent = ink ? '#1e293b' : lt.color;
         const softBg = ink ? '#ffffff' : '#f8fafc';
-        const letterWords = DICTIONARY_WORDS.filter((w) => w.letter === lt.char).slice(0, 3);
+        const letterWords = DICTIONARY_WORDS.filter((w) => wordMatchesLetter(w, lt.char)).slice(0, 3);
         const anchorItem = letterWords[0] || {
             word: lt.anchorWord, emoji: lt.anchorEmoji, syllables: lt.anchorSyllables,
             category: 'school', meaning: lt.makhrajTip, example: lt.anchorWord
         };
 
         return `
-            <div class="a4-poster ${isPrint ? 'page-break' : ''}" style="border:4px solid ${accent}; border-radius:18px; padding:${isPrint ? '12mm' : '14px'}; background:#ffffff; color:#0f172a; page-break-after:always;">
+            <div class="a4-poster ${isPrint ? 'pd-print-page' : ''}" style="border:4px solid ${accent}; border-radius:18px; padding:${isPrint ? '12mm' : '14px'}; background:#ffffff; color:#0f172a;">
                 <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid ${accent}; padding-bottom:8px; margin-bottom:12px;">
                     <div>
                         <div style="font-size:1.1rem; font-weight:900; color:${accent};">${escHtml(opts.schoolName || 'قراءتي التفاعلية الذكية')}</div>
@@ -1984,7 +2012,7 @@
         if (!pages.length) return '';
 
         return pages.map((chunk) => `
-            <div style="page-break-after:always; margin-bottom:14px;">
+            <div class="pd-print-page" style="margin-bottom:14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f766e; padding-bottom:6px; margin-bottom:10px;">
                     <strong style="font-size:1rem;">🖼️ بطاقات جدار الكلمات الصفية — ${escHtml(opts.schoolName || 'الصف الأول الابتدائي')}</strong>
                     <span style="font-size:0.8rem; color:#475569;">${escHtml(opts.teacherName || 'إعداد المهندس أسامة خليل هاشم')}</span>
@@ -2079,6 +2107,8 @@
   @page { size: A4 portrait; margin: 10mm; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif; margin: 0; padding: 8px; background: #ffffff; color: #0f172a; direction: rtl; }
+  .pd-print-page { page-break-after: always; }
+  .pd-print-page:last-child { page-break-after: auto; }
   @media print {
     body { padding: 0; }
     .no-print { display: none !important; }
@@ -2114,11 +2144,12 @@ ${bodyHtml}
         const isLetterTpl = w.template === 'poster_letter';
         const isChartTpl = w.template === 'alphabet_chart';
         const inkCls = w.colorMode === 'ink_saver' ? 'ink-saver' : '';
+        const isEmptyFavScope = !isLetterTpl && !isChartTpl && w.scope === 'favorites' && !(getStats().favorites || []).length;
 
         pane.innerHTML = `
             <div class="pd-wall-studio">
                 <div class="pd-wall-config">
-                    <div style="font-weight:900; font-size:1rem; color:#0f766e;">🖼️ إعدادات بطاقات الحائط الصفية A4</div>
+                    <div class="pd-accent-text" style="font-weight:900; font-size:1rem;">🖼️ إعدادات بطاقات الحائط الصفية A4</div>
 
                     <div class="pd-wall-field">
                         <label for="pdWallTemplate">نوع القالب الطباعي:</label>
@@ -2151,7 +2182,7 @@ ${bodyHtml}
                         <div class="pd-wall-field">
                             <label for="pdWallLetter">اختر الحرف:</label>
                             <select id="pdWallLetter" class="pd-select" data-pd="wallLetter">
-                                ${LETTERS_CATALOG.slice(0, 28).map((lt) => `<option value="${lt.id}" ${w.letterId === lt.id ? 'selected' : ''}>${escHtml(lt.char)} — ${escHtml(lt.name)}</option>`).join('')}
+                                ${LETTERS_CATALOG.map((lt) => `<option value="${lt.id}" ${w.letterId === lt.id ? 'selected' : ''}>${escHtml(lt.char)} — ${escHtml(lt.name)}</option>`).join('')}
                             </select>
                         </div>
                     ` : ''}
@@ -2191,10 +2222,11 @@ ${bodyHtml}
                 </div>
 
                 <div class="pd-a4-preview-stage">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:900; font-size:0.86rem; color:#1e293b;">
+                    <div class="pd-a4-stage-header">
                         <span>👁️ معاينة حية لورقة A4 قبل الطباعة</span>
                         <span>عدد العناصر الجاهزة للطباعة: ${getWallItems().length}</span>
                     </div>
+                    ${isEmptyFavScope ? '<div class="pd-wall-notice">ℹ️ حقيبة المفضلة فارغة حالياً؛ يتم عرض 6 كلمات نموذجية للمعاينة والطباعة.</div>' : ''}
                     <div class="pd-a4-sheet-preview ${inkCls}" data-pd="a4LivePreview">
                         ${buildWallPreviewMarkup(false)}
                     </div>
@@ -2314,13 +2346,13 @@ ${bodyHtml}
 
             <div class="pd-words-grid" style="max-height:300px;">
                 ${favWords.length ? favWords.map((w) => `
-                    <div class="pd-word-card" data-pd="favWordOpen" data-id="${w.id}">
+                    <div class="pd-word-card" data-pd="favWordOpen" data-id="${w.id}" role="button" tabindex="0" aria-label="${escHtml(w.word)}">
                         <button type="button" class="pd-word-card-fav" data-pd="removeFav" data-id="${w.id}" title="إزالة">⭐</button>
                         ${renderWordArtworkSvg(w, 60, false)}
                         <div class="pd-word-card-title">${escHtml(w.word)}</div>
                         <div class="pd-word-card-meta">${escHtml(w.syllables.join(' • '))}</div>
                     </div>
-                `).join('') : '<div style="grid-column:1/-1; text-align:center; padding:22px; font-weight:800; color:#64748b;">لا توجد كلمات في المفضلة بعد — اضغط ☆ على أي كلمة لإضافتها.</div>'}
+                `).join('') : '<div class="pd-empty-msg" style="grid-column:1/-1; text-align:center; padding:22px; font-weight:800;">لا توجد كلمات في المفضلة بعد — اضغط ☆ على أي كلمة لإضافتها.</div>'}
             </div>
         `;
 
@@ -2332,12 +2364,19 @@ ${bodyHtml}
         };
 
         pane.querySelectorAll('[data-pd="favWordOpen"]').forEach((c) => {
-            c.onclick = () => {
+            const openFav = () => {
                 const id = c.getAttribute('data-id');
                 runtime.browse.selectedWordId = id;
                 const wObj = WORD_BY_ID[id];
                 if (wObj) playSoundKey(wObj.audioKey, wObj.word);
                 switchTab('browse');
+            };
+            c.onclick = openFav;
+            c.onkeydown = (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openFav();
+                }
             };
         });
 
@@ -2361,7 +2400,10 @@ ${bodyHtml}
         TABS.forEach((id) => {
             const btn = document.getElementById(`tabDict_${id}`);
             const pane = document.getElementById(`paneDict_${id}`);
-            if (btn) btn.classList.toggle('active', id === target);
+            if (btn) {
+                btn.classList.toggle('active', id === target);
+                btn.setAttribute('aria-selected', id === target ? 'true' : 'false');
+            }
             if (pane) pane.classList.toggle('active', id === target);
         });
 

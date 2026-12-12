@@ -4268,12 +4268,12 @@
 
                         <div class="guide-section-block">
                             <h3 class="guide-section-title"><span class="badge-num">2</span> النسخ المستقلة الشاملة (.exe, .apk, .dmg, .AppImage)</h3>
-                            <p class="guide-p">إذا كنت تعمل في مختبر مدرسي لا تتوفر فيه أي شبكة، يتوفر للمنصة حزم مستقلة بالكامل للإصدار v3.66:</p>
+                            <p class="guide-p">إذا كنت تعمل في مختبر مدرسي لا تتوفر فيه أي شبكة، يتوفر للمنصة حزم مستقلة بالكامل للإصدار v3.67:</p>
                             <ul style="line-height: 1.8; color: #334155; font-size: 0.94rem; padding-right: 20px;">
-                                <li><b>ملف الويندوز المستقل:</b> <code>Qiraati_Smart_Setup.exe</code> (مجلد التوزيع <code>Qiraati_Smart_Windows_v3.66</code>) لتثبيت البرنامج مباشرة مع اختصار على سطح المكتب وقائمة Start.</li>
-                                <li><b>حزمة تطبيق أندرويد:</b> <code>Qiraati_Smart.apk</code> (مجلد التوزيع <code>Qiraati_Smart_Android_v3.66</code>) للأجهزة اللوحية المدرسية والهواتف أوفلاين 100%.</li>
-                                <li><b>حزمة أجهزة آبل ماك:</b> <code>Qiraati_Smart_macOS.dmg</code> و<code>Qiraati_Smart_macOS_v3.66.zip</code> تدعم معالجات Apple Silicon و Intel.</li>
-                                <li><b>حزمة أنظمة لينكس:</b> <code>Qiraati_Smart_Linux.AppImage</code> و<code>Qiraati_Smart_Linux_v3.66.tar.gz</code> للمختبرات المدرسية المعتمدة على توزيعات Linux.</li>
+                                <li><b>ملف الويندوز المستقل:</b> <code>Qiraati_Smart_Setup.exe</code> (مجلد التوزيع <code>Qiraati_Smart_Windows_v3.67</code>) لتثبيت البرنامج مباشرة مع اختصار على سطح المكتب وقائمة Start.</li>
+                                <li><b>حزمة تطبيق أندرويد:</b> <code>Qiraati_Smart.apk</code> (مجلد التوزيع <code>Qiraati_Smart_Android_v3.67</code>) للأجهزة اللوحية المدرسية والهواتف أوفلاين 100%.</li>
+                                <li><b>حزمة أجهزة آبل ماك:</b> <code>Qiraati_Smart_macOS.dmg</code> و<code>Qiraati_Smart_macOS_v3.67.zip</code> تدعم معالجات Apple Silicon و Intel.</li>
+                                <li><b>حزمة أنظمة لينكس:</b> <code>Qiraati_Smart_Linux.AppImage</code> و<code>Qiraati_Smart_Linux_v3.67.tar.gz</code> للمختبرات المدرسية المعتمدة على توزيعات Linux.</li>
                                 <li><b>الحزمة الأحادية الذهبية:</b> <code>قراءتي_التفاعلية_الذكية.html</code> ملف واحد يحوي كافة الأصوات والصور والألعاب والدروس وتفتح بالنقر المزدوج على أي متصفح!</li>
                             </ul>
                         </div>
@@ -6473,18 +6473,18 @@
 
             <div class="modal-body pd-modal-body" dir="rtl">
                 <div class="pd-tabs-bar" role="tablist" aria-label="أقسام معجم قراءتي المصور">
-                    <button type="button" class="pd-tab-btn active" id="tabDict_browse" onclick="PhonicsDictionary.switchTab('browse')">📖 المعجم المصور</button>
-                    <button type="button" class="pd-tab-btn" id="tabDict_alphabet" onclick="PhonicsDictionary.switchTab('alphabet')">🔤 أطلس الحروف الـ 28</button>
-                    <button type="button" class="pd-tab-btn" id="tabDict_quiz" onclick="PhonicsDictionary.switchTab('quiz')">🎯 لعبة الصور واللفظ</button>
-                    <button type="button" class="pd-tab-btn" id="tabDict_wallcards" onclick="PhonicsDictionary.switchTab('wallcards')">🖼️ بطاقات الحائط A4</button>
-                    <button type="button" class="pd-tab-btn" id="tabDict_favorites" onclick="PhonicsDictionary.switchTab('favorites')">⭐ المفضلة والإحصائيات</button>
+                    <button type="button" class="pd-tab-btn active" id="tabDict_browse" role="tab" aria-selected="true" aria-controls="paneDict_browse" onclick="PhonicsDictionary.switchTab('browse')">📖 المعجم المصور</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_alphabet" role="tab" aria-selected="false" aria-controls="paneDict_alphabet" onclick="PhonicsDictionary.switchTab('alphabet')">🔤 أطلس الحروف الـ 28</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_quiz" role="tab" aria-selected="false" aria-controls="paneDict_quiz" onclick="PhonicsDictionary.switchTab('quiz')">🎯 لعبة الصور واللفظ</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_wallcards" role="tab" aria-selected="false" aria-controls="paneDict_wallcards" onclick="PhonicsDictionary.switchTab('wallcards')">🖼️ بطاقات الحائط A4</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_favorites" role="tab" aria-selected="false" aria-controls="paneDict_favorites" onclick="PhonicsDictionary.switchTab('favorites')">⭐ المفضلة والإحصائيات</button>
                 </div>
 
-                <div id="paneDict_browse" class="pd-tab-pane active"></div>
-                <div id="paneDict_alphabet" class="pd-tab-pane"></div>
-                <div id="paneDict_quiz" class="pd-tab-pane"></div>
-                <div id="paneDict_wallcards" class="pd-tab-pane"></div>
-                <div id="paneDict_favorites" class="pd-tab-pane"></div>
+                <div id="paneDict_browse" class="pd-tab-pane active" role="tabpanel" aria-labelledby="tabDict_browse"></div>
+                <div id="paneDict_alphabet" class="pd-tab-pane" role="tabpanel" aria-labelledby="tabDict_alphabet"></div>
+                <div id="paneDict_quiz" class="pd-tab-pane" role="tabpanel" aria-labelledby="tabDict_quiz"></div>
+                <div id="paneDict_wallcards" class="pd-tab-pane" role="tabpanel" aria-labelledby="tabDict_wallcards"></div>
+                <div id="paneDict_favorites" class="pd-tab-pane" role="tabpanel" aria-labelledby="tabDict_favorites"></div>
             </div>
 
             <div class="modal-footer">

@@ -10,8 +10,8 @@ android {
         applicationId = "iq.usama.qiraati"
         minSdk = 24
         targetSdk = 34
-        versionCode = 366
-        versionName = "3.66"
+        versionCode = 367
+        versionName = "3.67"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
