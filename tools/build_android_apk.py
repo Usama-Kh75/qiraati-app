@@ -14,7 +14,7 @@
 6. ضبط وتوليد ملف local.properties ومسار Android SDK
 7. تصريف وبناء الحزمة بصيغة Release APK عبر Gradle Wrapper
 8. التحقق من التوقيع الرقمي (V1, V2, V3) وفحص بيانات الحزمة عبر aapt
-9. استخراج الحزمة النهائية إلى مجلد التوزيع: dist/Qiraati_Smart_Android_v3.64/Qiraati_Smart.apk
+9. استخراج الحزمة النهائية إلى مجلد التوزيع: dist/Qiraati_Smart_Android_v3.65/Qiraati_Smart.apk
 10. حساب البصمة الرقمية SHA-256 وتوليد دليل الاستخدام والتثبيت المدرسي الشامل
 """
 
@@ -28,9 +28,9 @@ import subprocess
 from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "3.64"
-VERSION_CODE = 364
-CACHE_VERSION = "qiraati-smart-v91"
+VERSION = "3.65"
+VERSION_CODE = 365
+CACHE_VERSION = "qiraati-smart-v94"
 ANDROID_SRC = os.path.join(BASE_DIR, "tools", "android_src")
 APP_SRC = os.path.join(ANDROID_SRC, "app")
 ASSETS_DIR = os.path.join(APP_SRC, "src", "main", "assets")
@@ -381,7 +381,7 @@ def package_distribution(apk_path):
 ---
 
 ## 🚀 مميزات تطبيق أندرويد المستقل
-* **استقلالية كاملة (100% Offline):** كافة واجهات المنهج الـ 46، وأكثر من 2,908 ملف صوتي بصوت الأستاذ باسل العراقي الفصيح ومكتبة الفونيمات النقية للـ 28 حرفاً، وبنك الألعاب، والسبورات الذكية، وخط Tajawal المستضاف محلياً مدمجة بالكامل داخل ملف APK.
+* **استقلالية كاملة (100% Offline):** كافة واجهات المنهج الـ 46، ومختبر تشريح الكلمات التفاعلي Reading Anatomy، وأكثر من 2,908 ملف صوتي بصوت الأستاذ باسل العراقي الفصيح ومكتبة الفونيمات النقية للـ 28 حرفاً، وبنك الألعاب، والسبورات الذكية، وخط Tajawal المستضاف محلياً مدمجة بالكامل داخل ملف APK.
 * **شاشة كاملة غامرة (Immersive Sticky Fullscreen):** إخفاء تلقائي لأشرطة النظام وأزرار التنقل السفلية لتركيز الطفل الكامل على الأنشطة التعليمية وتوسيع مساحة الرسم والتفاعل.
 * **تحكم فوري بالصوت (Audio-Focus & Stream Music):** ربط أزرار الصوت المادية في التابلت والهاتف مباشرة بصوت الحروف والألعاب دون تأخير وبجودة صوتية فائقة.
 * **بقاء الشاشة مضاءة (Keep Screen On):** حماية الجهاز اللوحي من الإغلاق التلقائي للشاشة أثناء تفاعل التلميذ مع لوحات القراءة والتهجئة والدمج الفونيمي.
