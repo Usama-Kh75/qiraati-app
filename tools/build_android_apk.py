@@ -30,7 +30,7 @@ from PIL import Image
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "3.65"
 VERSION_CODE = 365
-CACHE_VERSION = "qiraati-smart-v94"
+CACHE_VERSION = "qiraati-smart-v95"
 ANDROID_SRC = os.path.join(BASE_DIR, "tools", "android_src")
 APP_SRC = os.path.join(ANDROID_SRC, "app")
 ASSETS_DIR = os.path.join(APP_SRC, "src", "main", "assets")

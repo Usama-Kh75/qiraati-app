@@ -28,7 +28,7 @@ from PIL import Image
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSC_PATH = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 VERSION = "3.65"
-CACHE_VERSION = "qiraati-smart-v94"
+CACHE_VERSION = "qiraati-smart-v95"
 DIST_DIR = os.path.join(BASE_DIR, "dist", f"Qiraati_Smart_Windows_v{VERSION}")
 TEMP_DIR = os.path.join(BASE_DIR, "temp_build")
 
