@@ -1,3 +1,4 @@
+<div id="lessonReadingAnatomyHost" class="lesson-reading-anatomy-host"></div>
 </div> <!-- إغلاق stage-card -->
 <!-- شريط الانتقال المتسلسل بين الدروس -->
 
@@ -6374,6 +6375,39 @@
         </div>
     </div>
 
+    <!-- ===============================================
+         نافذة مختبر تشريح الكلمات التفاعلي الموسّعة (Reading Anatomy Modal)
+         إعداد وتطوير: المهندس أسامة خليل هاشم
+    ================================================ -->
+    <div class="modal-backdrop" id="readingAnatomyModal" style="display: none;" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-box ra-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header" style="background: linear-gradient(135deg, #059669 0%, #0d9488 100%); color: white;">
+                <div class="modal-title-group">
+                    <span style="font-size: 1.65rem;">🧩</span>
+                    <div>
+                        <div style="font-weight: 900; font-size: 1.15rem;">مختبر تشريح الكلمات التفاعلي — الأول الابتدائي</div>
+                        <div style="font-size: 0.8rem; opacity: 0.92;">سحب الحروف الناقصة • ألبِس الحرف حركته • قطار المقاطع • تحدي النجوم</div>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="ReadingAnatomyEngine.closeModal()" title="إغلاق" style="color: white;">&times;</button>
+            </div>
+
+            <div class="modal-body ra-modal-body" dir="rtl">
+                <div class="ra-unit-pills" id="raModalUnitPills"></div>
+                <div class="ra-lesson-picker-bar">
+                    <label for="raModalLessonSelect" style="font-weight: 900; font-size: 0.9rem; color: #0f172a;">📖 الدرس:</label>
+                    <select id="raModalLessonSelect" class="ra-lesson-select"></select>
+                </div>
+                <div id="raModalMountBody"></div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="footer-credit">مختبر تشريح الكلمات التفاعلي • إعداد المهندس أسامة خليل هاشم</div>
+                <button class="btn-modal-close" onclick="ReadingAnatomyEngine.closeModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <!-- استدعاء قواعد البيانات المنهجية والصوتية - إعداد المهندس أسامة خليل هاشم -->
     <script>
       // تحميل قواعد الصوتيات المضمنة ديناميكياً فقط عند فتح ملف index.html محلياً بدون خادم (file://)
@@ -6411,6 +6445,7 @@
     <script defer src="js/core/nasheed-studio.js"></script>
     <script defer src="js/core/story-studio.js"></script>
     <script defer src="js/core/student-profiles.js"></script>
+    <script defer src="js/core/reading-anatomy.js"></script>
     <script defer src="js/lessons/prep.js"></script>
     <script defer src="js/lessons/unit1.js"></script>
     <script defer src="js/lessons/unit2.js"></script>

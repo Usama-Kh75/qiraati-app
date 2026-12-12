@@ -1,0 +1,1339 @@
+/* ==========================================================================
+ * منصة قراءتي التفاعلية الذكية - مختبر تشريح الكلمات التفاعلي (Reading Anatomy)
+ * الصف الأول الابتدائي • السحب والإفلات، الحرف الناقص، الحركات، المقاطع، التحدي
+ * إعداد وتطوير: المهندس أسامة خليل هاشم
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. بطاقة الإطلاق السريع في القائمة الجانبية
+ * ========================================================================== */
+.sidebar-anatomy-card {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #a7f3d0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.08);
+    transition: all 0.25s ease;
+}
+
+.sidebar-anatomy-card:hover {
+    transform: translateY(-2px);
+    border-color: #10b981;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.16);
+}
+
+.sidebar-anatomy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.sidebar-anatomy-mini-btn {
+    background: #ffffff;
+    border: 1px solid #6ee7b7;
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #065f46;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-anatomy-mini-btn:hover {
+    background: #059669;
+    color: #ffffff;
+    border-color: #047857;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+ * 2. الحاوية المدمجة داخل الدرس (Lesson Reading Anatomy Host)
+ * ========================================================================== */
+.lesson-reading-anatomy-host {
+    margin-top: 22px;
+    border-top: 2px dashed #cbd5e1;
+    padding-top: 18px;
+}
+
+.lesson-reading-anatomy-host.hidden {
+    display: none;
+}
+
+.reading-anatomy-shell {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #bfdbfe;
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.08);
+}
+
+.ra-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.ra-topbar-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ra-topbar-title {
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.ra-topbar-badge {
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid #93c5fd;
+}
+
+.ra-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ra-credit-tag {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #059669;
+    background: #ecfdf5;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #a7f3d0;
+}
+
+.ra-btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 40px;
+}
+
+.ra-btn-action:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.ra-btn-action.primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.ra-btn-action.primary:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+}
+
+.ra-btn-action.success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border-color: #047857;
+}
+
+.ra-btn-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================================================
+ * 3. بطاقة المختبر الرئيسية وأوضاع اللعب الأربعة
+ * ========================================================================== */
+.ra-card {
+    --ra-accent: #2563eb;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.ra-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.ra-card-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ra-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px solid #93c5fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.ra-card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.ra-card-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+/* شريط اختيار الكلمة داخل الدرس */
+.ra-word-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+}
+
+.ra-word-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 40px;
+}
+
+.ra-word-pill:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.ra-word-pill.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+.ra-word-pill.is-done::after {
+    content: '✓';
+    font-size: 0.8rem;
+    background: #10b981;
+    color: #ffffff;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* شريط الأوضاع الأربعة */
+.ra-mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ra-mode-btn {
+    padding: 10px 8px;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    text-align: center;
+}
+
+.ra-mode-btn:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.ra-mode-btn.active {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    border-color: #b45309;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* منطقة المسرح الداخلي */
+.ra-stage {
+    background: linear-gradient(180deg, #fdfbf7 0%, #f8fafc 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    min-height: 290px;
+}
+
+/* ==========================================================================
+ * 4. وضع الحرف الناقص بالسحب والإفلات (Missing Letter Drag & Drop)
+ * ========================================================================== */
+.ra-prompt-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.ra-prompt-hero {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ra-word-emoji {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.16);
+}
+
+.ra-prompt-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.ra-prompt-hint {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.ra-difficulty-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+}
+
+.ra-diff-btn {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ra-diff-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+/* إطار الكلمة وفراغات الإفلات */
+.ra-word-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 18px 12px;
+    background: #ffffff;
+    border: 2px solid #dbeafe;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    direction: rtl;
+}
+
+.ra-letter-box {
+    min-width: 70px;
+    height: 82px;
+    padding: 0 12px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+    border: 2.5px solid #93c5fd;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.45rem;
+    font-weight: 900;
+    color: #1e3a8a;
+    line-height: 1.1;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+}
+
+.ra-letter-box.role-mad {
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fbbf24;
+    color: #b45309;
+}
+
+.ra-letter-box.role-target {
+    background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+.ra-letter-sub {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.ra-connector-badge {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #94a3b8;
+    user-select: none;
+}
+
+/* خانة الإفلات المغناطيسية للحرف الناقص */
+.ra-drop-slot {
+    min-width: 78px;
+    height: 86px;
+    padding: 0 12px;
+    border-radius: 18px;
+    background: #fffbeb;
+    border: 3px dashed #f59e0b;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.45rem;
+    font-weight: 900;
+    color: #d97706;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: raSlotPulse 1.8s infinite ease-in-out;
+    position: relative;
+}
+
+.ra-drop-slot.is-over {
+    background: #dcfce7;
+    border-color: #16a34a;
+    border-style: solid;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.2);
+    animation: none;
+}
+
+.ra-drop-slot.is-filled {
+    background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 3px solid #10b981;
+    color: #065f46;
+    animation: raPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ra-drop-slot.is-wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #b91c1c;
+    animation: raShake 0.42s ease;
+}
+
+/* درج البطاقات القابلة للسحب */
+.ra-tray-wrap {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+}
+
+.ra-tray-label {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.ra-tile-tray {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ra-drag-tile {
+    min-width: 68px;
+    min-height: 68px;
+    padding: 8px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2.5px solid #3b82f6;
+    box-shadow: 0 6px 0 #2563eb, 0 8px 16px rgba(37, 99, 235, 0.16);
+    color: #1e3a8a;
+    font-family: inherit;
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1.1;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ra-drag-tile:hover {
+    transform: translateY(-3px);
+    background: #eff6ff;
+}
+
+.ra-drag-tile.is-picked {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 6px 0 #d97706;
+    background: #fffbeb;
+    transform: scale(1.06);
+}
+
+.ra-drag-tile.is-dragging {
+    opacity: 0.32;
+    transform: scale(0.92);
+}
+
+.ra-drag-tile.is-used {
+    opacity: 0.35;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+    border-color: #cbd5e1;
+}
+
+.ra-tile-caption {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 2px;
+}
+
+/* النسخة العائمة أثناء السحب */
+.ra-drag-ghost {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    min-width: 72px;
+    min-height: 72px;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: 3px solid #ffffff;
+    color: #ffffff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 18px 36px rgba(30, 58, 138, 0.42);
+    transform: translate(-50%, -50%) scale(1.14) rotate(-2deg);
+}
+
+/* بطاقة دمج الكلمة المكتملة */
+.ra-merged-reveal {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    animation: raPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ra-merged-word-big {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #065f46;
+}
+
+.ra-feedback-banner {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ra-feedback-banner.is-ok {
+    background: #dcfce7;
+    color: #166534;
+    border: 1.5px solid #86efac;
+}
+
+.ra-feedback-banner.is-err {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1.5px solid #fca5a5;
+}
+
+/* ==========================================================================
+ * 5. وضع استكشف الكلمة (SVG Interactive Word Anatomy)
+ * ========================================================================== */
+.ra-explore-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.ra-svg-wrap {
+    background: #ffffff;
+    border: 2px solid #dbeafe;
+    border-radius: 18px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ra-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    display: block;
+}
+
+.ra-svg-wrap [data-ra-part] {
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.ra-svg-wrap [data-ra-part]:hover {
+    filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.28));
+    transform: translateY(-3px);
+}
+
+.ra-svg-wrap [data-ra-part].is-selected {
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.6));
+    transform: scale(1.06);
+}
+
+.ra-inspector-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ra-part-glyph-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px solid #60a5fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: #1e3a8a;
+    flex-shrink: 0;
+}
+
+.ra-part-meta-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.ra-meta-chip {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+ * 6. وضع الحركات والمقاطع والفرز بالسحب (Movements Mode)
+ * ========================================================================== */
+.ra-subtabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.ra-subtab-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 42px;
+    transition: all 0.2s ease;
+}
+
+.ra-subtab-btn.active {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    color: #ffffff;
+    border-color: #5b21b6;
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+}
+
+/* ألبس الحرف حركته */
+.ra-haraka-stage {
+    background: #ffffff;
+    border: 2px solid #ddd6fe;
+    border-radius: 20px;
+    padding: 20px 14px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.ra-haraka-word-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.ra-haraka-target {
+    min-width: 96px;
+    min-height: 112px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: 3px dashed #8b5cf6;
+    background: #f5f3ff;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ra-haraka-target.is-over {
+    background: #dcfce7;
+    border-color: #16a34a;
+    border-style: solid;
+    transform: scale(1.08);
+}
+
+.ra-haraka-target.is-filled {
+    background: #ecfdf5;
+    border: 3px solid #10b981;
+}
+
+.ra-haraka-target-glyph {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #4c1d95;
+    line-height: 1.15;
+}
+
+.ra-haraka-badge-slot {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #6d28d9;
+    background: #ede9fe;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
+}
+
+.ra-haraka-tile {
+    min-width: 82px;
+    min-height: 76px;
+    border-color: #8b5cf6;
+    box-shadow: 0 6px 0 #7c3aed, 0 8px 16px rgba(124, 58, 237, 0.16);
+    color: #4c1d95;
+}
+
+/* قطار المقاطع */
+.ra-train-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 18px 12px;
+    background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
+    border: 2px solid #93c5fd;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    direction: rtl;
+}
+
+.ra-train-engine {
+    width: 78px;
+    height: 82px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+    flex-shrink: 0;
+}
+
+.ra-train-wagon {
+    min-width: 90px;
+    height: 86px;
+    padding: 6px 12px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 3px dashed #3b82f6;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #1e3a8a;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.ra-train-wagon::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    width: 70%;
+    height: 6px;
+    background: radial-gradient(circle, #334155 4px, transparent 5px);
+    background-size: 22px 6px;
+}
+
+.ra-train-wagon.is-over {
+    background: #dcfce7;
+    border-color: #16a34a;
+    border-style: solid;
+    transform: scale(1.08);
+}
+
+.ra-train-wagon.is-filled {
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+    border: 3px solid #f59e0b;
+    color: #92400e;
+}
+
+.ra-train-wagon-num {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #64748b;
+}
+
+/* الفرز بالسحب إلى السلال */
+.ra-sort-baskets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.ra-basket {
+    background: #ffffff;
+    border: 3px dashed #94a3b8;
+    border-radius: 20px;
+    padding: 14px;
+    min-height: 150px;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.ra-basket[data-basket="0"] {
+    border-color: #3b82f6;
+    background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+}
+
+.ra-basket[data-basket="1"] {
+    border-color: #10b981;
+    background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+}
+
+.ra-basket.is-over {
+    transform: scale(1.03);
+    border-style: solid;
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.22);
+}
+
+.ra-basket-title {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.ra-basket-items {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.ra-sorted-chip {
+    background: #ffffff;
+    border: 2px solid #10b981;
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    animation: raPopIn 0.28s ease;
+}
+
+.ra-sort-item {
+    min-width: 94px;
+    font-size: 1.45rem;
+    padding: 10px 16px;
+}
+
+/* ==========================================================================
+ * 7. وضع تحدي النجوم (Quiz Mode)
+ * ========================================================================== */
+.ra-quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.ra-quiz-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ra-star-pip {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+}
+
+.ra-star-pip.earned {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    transform: scale(1.1);
+}
+
+.ra-quiz-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+}
+
+.ra-celebration {
+    background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+    border: 2.5px solid #f59e0b;
+    border-radius: 22px;
+    padding: 24px 18px;
+    text-align: center;
+    animation: raPopIn 0.35s ease;
+}
+
+.ra-celebration-trophy {
+    font-size: 3.4rem;
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+ * 8. النافذة الموسّعة (Fullscreen Modal)
+ * ========================================================================== */
+.ra-modal-box {
+    max-width: 1120px !important;
+    width: 96vw !important;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ra-modal-body {
+    overflow-y: auto;
+    padding: 16px 20px !important;
+}
+
+.ra-unit-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.ra-unit-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ra-unit-pill.active {
+    background: #059669;
+    color: #ffffff;
+    border-color: #047857;
+}
+
+.ra-lesson-picker-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+}
+
+.ra-lesson-select {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+/* ==========================================================================
+ * 9. الحركات والانتقالات (Animations)
+ * ========================================================================== */
+@keyframes raSlotPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25); }
+    50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.08); }
+}
+
+@keyframes raPopIn {
+    0% { transform: scale(0.84); opacity: 0.5; }
+    70% { transform: scale(1.06); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes raShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+/* ==========================================================================
+ * 10. الوضع الليلي المريح للعين (Dark Mode Support)
+ * ========================================================================== */
+html[data-theme="dark"] .sidebar-anatomy-card,
+.dark-mode .sidebar-anatomy-card {
+    background: #172238 !important;
+    border-color: #2d4066 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sidebar-anatomy-mini-btn,
+.dark-mode .sidebar-anatomy-mini-btn {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sidebar-anatomy-mini-btn:hover,
+.dark-mode .sidebar-anatomy-mini-btn:hover {
+    background: #059669 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .reading-anatomy-shell,
+.dark-mode .reading-anatomy-shell {
+    background: #131d31 !important;
+    border-color: #283754 !important;
+}
+
+html[data-theme="dark"] .ra-topbar {
+    border-bottom-color: #283754 !important;
+}
+
+html[data-theme="dark"] .ra-card,
+html[data-theme="dark"] .ra-stage,
+html[data-theme="dark"] .ra-prompt-bar,
+html[data-theme="dark"] .ra-word-frame,
+html[data-theme="dark"] .ra-svg-wrap,
+html[data-theme="dark"] .ra-inspector-card,
+html[data-theme="dark"] .ra-haraka-stage,
+html[data-theme="dark"] .ra-quiz-card,
+html[data-theme="dark"] .ra-lesson-picker-bar {
+    background: #172238 !important;
+    border-color: #2d4066 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .ra-card-title,
+html[data-theme="dark"] .ra-topbar-title,
+html[data-theme="dark"] .ra-prompt-title,
+html[data-theme="dark"] .ra-basket-title {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .ra-card-subtitle,
+html[data-theme="dark"] .ra-prompt-hint,
+html[data-theme="dark"] .ra-tray-label,
+html[data-theme="dark"] .ra-letter-sub,
+html[data-theme="dark"] .ra-tile-caption {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .ra-word-pills,
+html[data-theme="dark"] .ra-tray-wrap,
+html[data-theme="dark"] .ra-difficulty-switch {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .ra-btn-action,
+html[data-theme="dark"] .ra-word-pill,
+html[data-theme="dark"] .ra-mode-btn,
+html[data-theme="dark"] .ra-subtab-btn,
+html[data-theme="dark"] .ra-unit-pill,
+html[data-theme="dark"] .ra-lesson-select {
+    background: #1b2842 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .ra-mode-btn.active {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+    color: #ffffff !important;
+    border-color: #f59e0b !important;
+}
+
+html[data-theme="dark"] .ra-word-pill.active,
+html[data-theme="dark"] .ra-btn-action.primary {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .ra-letter-box {
+    background: #1e293b !important;
+    border-color: #3b82f6 !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .ra-letter-box.role-mad {
+    background: #2b2110 !important;
+    border-color: #d97706 !important;
+    color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .ra-letter-box.role-target {
+    background: #2e151a !important;
+    border-color: #f87171 !important;
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .ra-drop-slot {
+    background: #261f12 !important;
+    border-color: #f59e0b !important;
+    color: #fbbf24 !important;
+}
+
+html[data-theme="dark"] .ra-drop-slot.is-filled {
+    background: #0f2e24 !important;
+    border-color: #10b981 !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .ra-drag-tile {
+    background: #1e293b !important;
+    border-color: #60a5fa !important;
+    color: #f8fafc !important;
+    box-shadow: 0 5px 0 #1d4ed8 !important;
+}
+
+html[data-theme="dark"] .ra-train-wrap {
+    background: #10203a !important;
+    border-color: #2d4d7c !important;
+}
+
+html[data-theme="dark"] .ra-train-wagon {
+    background: #1e293b !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .ra-basket {
+    background: #131d31 !important;
+}
+
+html[data-theme="dark"] .ra-merged-reveal {
+    background: #0d2e23 !important;
+    border-color: #10b981 !important;
+}
+
+html[data-theme="dark"] .ra-merged-word-big {
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .ra-celebration {
+    background: #2a2210 !important;
+    border-color: #f59e0b !important;
+    color: #fef3c7 !important;
+}
+
+/* ==========================================================================
+ * 11. التجاوب الكامل للهواتف والأجهزة اللوحية (Responsive)
+ * ========================================================================== */
+@media (max-width: 900px) {
+    .ra-explore-grid {
+        grid-template-columns: 1fr;
+    }
+    .ra-mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .reading-anatomy-shell {
+        padding: 12px;
+        border-radius: 16px;
+    }
+    .ra-sort-baskets {
+        grid-template-columns: 1fr;
+    }
+    .ra-letter-box,
+    .ra-drop-slot {
+        min-width: 62px;
+        height: 74px;
+        font-size: 2rem;
+    }
+    .ra-drag-tile {
+        min-width: 60px;
+        min-height: 60px;
+        font-size: 1.9rem;
+    }
+}

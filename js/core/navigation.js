@@ -271,6 +271,11 @@
             // تفعيل توجيه فصيح ومكونات الدرس
             _activateLessonGuidanceAndInitializers(lesson, Boolean(opts.isInitialResume));
 
+            // تحميل مختبر تشريح الكلمات التفاعلي للدرس الحالي
+            if (window.ReadingAnatomyEngine && typeof window.ReadingAnatomyEngine.renderLessonPanel === 'function') {
+                window.ReadingAnatomyEngine.renderLessonPanel(lesson.id);
+            }
+
             // استعادة المحطة المحفوظة سابقةً لنفس الدرس إن وُجدت
             if (targetView && window.StudentProgress && typeof window.StudentProgress.restoreSavedStation === 'function') {
                 window.StudentProgress.restoreSavedStation(lesson.id, targetView);

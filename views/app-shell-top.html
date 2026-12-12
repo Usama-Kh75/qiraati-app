@@ -73,6 +73,7 @@
     <link rel="stylesheet" href="css/nasheed-studio.css">
     <link rel="stylesheet" href="css/story-studio.css">
     <link rel="stylesheet" href="css/student-profiles.css">
+    <link rel="stylesheet" href="css/reading-anatomy.css">
     <link rel="stylesheet" href="css/dark-mode.css">
 
 </head>
@@ -95,7 +96,7 @@
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span>قراءتي التفاعلية الذكية</span>
-                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.64: تقسيم index.html والتحميل الكسول السريع للدروس الـ 46، حفظ التقدم التلقائي واستئناف آخر درس، الوضع الليلي المريح للعين، تعميم صوت الأستاذ باسل وتحديث الحزم المستقلة (Windows, Android, macOS, Linux)، وترقية كاش PWA إلى v91">v3.64</span>
+                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.65: إضافة مختبر تشريح الكلمات التفاعلي (Reading Anatomy) لدروس القراءة الـ 46 بسحب الحروف الناقصة، الحركات، قطار المقاطع، الفرز بالسحب، وتحدي النجوم مع ترقية كاش PWA إلى v93">v3.65</span>
                         </div>
                         <div class="brand-author" style="font-size: 0.76rem; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: 0.01em;">
                             إعداد المهندس أسامة خليل هاشم
@@ -188,6 +189,13 @@
                                         <div class="mega-item-content">
                                             <span class="mega-item-title">سبورة الخط والتتبع</span>
                                             <span class="mega-item-desc">محاكاة رسم الحروف والاتجاهات والتصحيح</span>
+                                        </div>
+                                    </button>
+                                    <button class="mega-item" onclick="ReadingAnatomyEngine.openModal(); closeToolsHub();">
+                                        <span class="mega-item-icon">🧩</span>
+                                        <div class="mega-item-content">
+                                            <span class="mega-item-title">مختبر تشريح الكلمات التفاعلي</span>
+                                            <span class="mega-item-desc">سحب الحروف الناقصة، الحركات، وقطار المقاطع</span>
                                         </div>
                                     </button>
                                     <button class="mega-item" onclick="openGamesModal('wheel'); closeToolsHub();">
@@ -712,6 +720,30 @@
                             </button>
                             <button class="sidebar-bb-mini-btn" onclick="openBlackboardModal('freehand')" title="سبورة الكلمات والرسم الحر">
                                 <span>🎨</span> <span>سبورة الكلمات</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة مختبر تشريح الكلمات التفاعلي في القائمة الجانبية -->
+                    <div class="sidebar-anatomy-card" onclick="ReadingAnatomyEngine.openModal()" title="مختبر تشريح الكلمات التفاعلي بالسحب والإفلات للصف الأول الابتدائي">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="font-weight: 900; color: #065f46; font-size: 0.88rem; display: flex; align-items: center; gap: 6px;">
+                                <span>🧩</span> <span>تشريح الكلمات (السحب والتركيب)</span>
+                            </span>
+                            <span style="font-size: 0.72rem; font-weight: 800; background: #059669; color: white; padding: 2px 6px; border-radius: 6px;">جديد</span>
+                        </div>
+                        <div class="sidebar-anatomy-grid" onclick="event.stopPropagation()">
+                            <button class="sidebar-anatomy-mini-btn" onclick="ReadingAnatomyEngine.quickLaunch('missing')" title="سحب الحروف الناقصة إلى الفراغات">
+                                <span>🧲</span> <span>الحرف الناقص</span>
+                            </button>
+                            <button class="sidebar-anatomy-mini-btn" onclick="ReadingAnatomyEngine.quickLaunch('movements', 'haraka')" title="ألبس الحرف حركته بالسحب">
+                                <span>🎵</span> <span>الحركات</span>
+                            </button>
+                            <button class="sidebar-anatomy-mini-btn" onclick="ReadingAnatomyEngine.quickLaunch('movements', 'train')" title="قطار المقاطع والتركيب">
+                                <span>🚂</span> <span>المقاطع</span>
+                            </button>
+                            <button class="sidebar-anatomy-mini-btn" onclick="ReadingAnatomyEngine.quickLaunch('explore')" title="استكشاف أجزاء الكلمة وحروفها">
+                                <span>🔍</span> <span>استكشف الكلمة</span>
                             </button>
                         </div>
                     </div>

@@ -113,6 +113,8 @@
                 closeSettingsModal();
             } else if (targetId === 'bookPageModal' && typeof closeBookPageModal === 'function') {
                 closeBookPageModal();
+            } else if (targetId === 'readingAnatomyModal' && window.ReadingAnatomyEngine && typeof window.ReadingAnatomyEngine.closeModal === 'function') {
+                window.ReadingAnatomyEngine.closeModal();
             } else {
                 e.target.style.display = 'none';
             }
@@ -145,6 +147,8 @@
                 if (im && im.style.display !== 'none') { closeInstallModal(); return; }
                 const bpm = document.getElementById('bookPageModal');
                 if (bpm && bpm.style.display !== 'none') { bpm.style.display = 'none'; return; }
+                const ram = document.getElementById('readingAnatomyModal');
+                if (ram && ram.style.display !== 'none' && window.ReadingAnatomyEngine && typeof window.ReadingAnatomyEngine.closeModal === 'function') { window.ReadingAnatomyEngine.closeModal(); return; }
             }
         });
 

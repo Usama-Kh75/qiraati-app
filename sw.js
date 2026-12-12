@@ -1,9 +1,9 @@
 ﻿// عامل الخدمة لمنصة قراءتي التفاعلية الذكية (PWA Service Worker)
 // إعداد وتطوير: المهندس أسامة خليل هاشم
-// الإصدار: v3.64 (المرحلة الثانية: تقسيم index.html والتحميل الكسول للـ 46 درساً، حفظ التقدم التلقائي، الوضع الليلي المريح، تعميم صوت الأستاذ باسل على كامل المنهج، تصحيح نطق فصيح ومطابقته للتشكيل وتنظيم عرض التوقيع، تحديث الحزم المستقلة، وكاش PWA إلى v91)
+// الإصدار: v3.65 (إضافة مختبر تشريح الكلمات التفاعلي Reading Anatomy للدروس الـ 46 بسحب الحروف الناقصة، الحركات، قطار المقاطع، الفرز، وتحدي النجوم - كاش PWA إلى v93)
 
 const APP = 'qiraati-smart';
-const CACHE_NAME = 'qiraati-smart-v92';
+const CACHE_NAME = 'qiraati-smart-v93';
 
 // الهيكل الأساسي للتطبيق (App Shell) لتشغيل فوري ودعم العمل دون إنترنت
 const ASSETS_TO_CACHE = [
@@ -47,6 +47,7 @@ const ASSETS_TO_CACHE = [
   './css/nasheed-studio.css',
   './css/story-studio.css',
   './css/student-profiles.css',
+  './css/reading-anatomy.css',
   './css/dark-mode.css',
   './js/core/ai-bridge.js',
   './js/core/theme.js',
@@ -71,6 +72,7 @@ const ASSETS_TO_CACHE = [
   './js/core/nasheed-studio.js',
   './js/core/story-studio.js',
   './js/core/student-profiles.js',
+  './js/core/reading-anatomy.js',
   './js/lessons/prep.js',
   './js/lessons/unit1.js',
   './js/lessons/unit2.js',
