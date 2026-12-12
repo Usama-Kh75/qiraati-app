@@ -75,6 +75,7 @@
     <link rel="stylesheet" href="css/student-profiles.css">
     <link rel="stylesheet" href="css/reading-anatomy.css">
     <link rel="stylesheet" href="css/sight-fluency.css">
+    <link rel="stylesheet" href="css/phonics-dictionary.css">
     <link rel="stylesheet" href="css/dark-mode.css">
 
 </head>
@@ -97,7 +98,7 @@
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span>قراءتي التفاعلية الذكية</span>
-                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.66: إضافة مختبر القراءة السريعة والطلاقة البصرية (Sight Words & Reading Fluency Lab) لـ 66 كلمة بصرية و10 نصوص طلاقة وسباق الدقيقة وهرم الجمل وتقرير الطلاقة A4 مع ترقية كاش PWA إلى v96">v3.66</span>
+                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.67: إضافة معجم قراءتي المصور والناطق أوفلاين وبطاقات الحائط الصفية A4 لـ 114 كلمة منهجية وأطلس الحروف الـ 28 مع ترقية كاش PWA إلى v98">v3.67</span>
                         </div>
                         <div class="brand-author" style="font-size: 0.76rem; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: 0.01em;">
                             إعداد المهندس أسامة خليل هاشم
@@ -206,6 +207,13 @@
                                             <span class="mega-item-desc">وميض الكلمات البصرية، سباق الدقيقة، وقياس الطلاقة WPM</span>
                                         </div>
                                     </button>
+                                    <button class="mega-item" onclick="PhonicsDictionary.openModal('browse'); closeToolsHub();">
+                                        <span class="mega-item-icon">📖</span>
+                                        <div class="mega-item-content">
+                                            <span class="mega-item-title">معجم قراءتي المصور والناطق</span>
+                                            <span class="mega-item-desc">مفردات مصورة ناطقة، أطلس الحروف الـ 28، وتحدي الصور</span>
+                                        </div>
+                                    </button>
                                     <button class="mega-item" onclick="openGamesModal('wheel'); closeToolsHub();">
                                         <span class="mega-item-icon">🎮</span>
                                         <div class="mega-item-content">
@@ -263,6 +271,13 @@
                                         <div class="mega-item-content">
                                             <span class="mega-item-title">امتحانات A4 التشخيصية</span>
                                             <span class="mega-item-desc">توليد وطباعة أوراق الاختبار الورقية</span>
+                                        </div>
+                                    </button>
+                                    <button class="mega-item" onclick="PhonicsDictionary.openModal('wallcards'); closeToolsHub();">
+                                        <span class="mega-item-icon">🖼️</span>
+                                        <div class="mega-item-content">
+                                            <span class="mega-item-title">بطاقات الحائط الصفية A4</span>
+                                            <span class="mega-item-desc">بوسترات الحروف، جدار الكلمات، وفلاش كارد للقص</span>
                                         </div>
                                     </button>
                                     <button class="mega-item" onclick="openEvaluationModal('eval'); closeToolsHub();">
@@ -776,6 +791,30 @@
                             </button>
                             <button class="sidebar-fluency-mini-btn" onclick="SightFluencyLab.quickLaunch('pyramid')" title="هرم الجمل المتدرج">
                                 <span>🔺</span> <span>هرم الجمل</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة معجم قراءتي المصور والناطق وبطاقات الحائط الصفية A4 في القائمة الجانبية -->
+                    <div class="sidebar-dict-card" id="sidebarPhonicsDictionaryCard" onclick="PhonicsDictionary.openModal('browse')" title="معجم قراءتي المصور والناطق وبطاقات الحائط الصفية A4">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span class="sidebar-dict-title">
+                                <span>📖</span> <span>المعجم المصور وبطاقات A4</span>
+                            </span>
+                            <span class="sidebar-dict-badge">جديد</span>
+                        </div>
+                        <div class="sidebar-dict-grid" onclick="event.stopPropagation()">
+                            <button class="sidebar-dict-mini-btn" onclick="PhonicsDictionary.quickLaunch('browse')" title="تصفح المعجم المصور والناطق">
+                                <span>📖</span> <span>المعجم المصور</span>
+                            </button>
+                            <button class="sidebar-dict-mini-btn" onclick="PhonicsDictionary.quickLaunch('alphabet')" title="أطلس الحروف العربية الـ 28">
+                                <span>🔤</span> <span>أطلس الحروف</span>
+                            </button>
+                            <button class="sidebar-dict-mini-btn" onclick="PhonicsDictionary.quickLaunch('quiz')" title="لعبة اسمع وابحث عن الصورة">
+                                <span>🎯</span> <span>لعبة الصور</span>
+                            </button>
+                            <button class="sidebar-dict-mini-btn" onclick="PhonicsDictionary.quickLaunch('wallcards')" title="مصمم بطاقات الحائط الصفية A4">
+                                <span>🖼️</span> <span>بطاقات A4</span>
                             </button>
                         </div>
                     </div>

@@ -103,6 +103,7 @@ def run_integration_audit():
         'student-profiles.js': os.path.join(BASE_DIR, 'js', 'core', 'student-profiles.js'),
         'reading-anatomy.js': os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js'),
         'sight-fluency.js': os.path.join(BASE_DIR, 'js', 'core', 'sight-fluency.js'),
+        'phonics-dictionary.js': os.path.join(BASE_DIR, 'js', 'core', 'phonics-dictionary.js'),
         'audio.js': os.path.join(BASE_DIR, 'js', 'core', 'audio.js'),
         'theme.js': os.path.join(BASE_DIR, 'js', 'core', 'theme.js'),
         'view-loader.js': os.path.join(BASE_DIR, 'js', 'core', 'view-loader.js'),
@@ -679,6 +680,57 @@ def run_integration_audit():
     else:
         successes.append(f"كافة المفاتيح الصوتية في sight-fluency.js ({len(sf_audio_keys)} مفتاحاً) متوفرة على القرص وبحجم >= 2500 بايت 100%.")
 
+    # 8 ظ. فحص معجم قراءتي المصور والناطق وبطاقات الحائط الصفية A4 (PhonicsDictionary - جديد v3.67)
+    print("\n--- فحص معجم قراءتي المصور والناطق وبطاقات الحائط الصفية A4 (PhonicsDictionary) ---")
+    pd_elements = [
+        ('نافذة معجم قراءتي المصور', 'phonicsDictionaryModal'),
+        ('بطاقة الإحصاء السريع برأس المعجم', 'pdHeaderBadgeStats'),
+        ('بطاقة المعجم بالقائمة الجانبية', 'sidebarPhonicsDictionaryCard'),
+        ('تبويب المعجم المصور', 'tabDict_browse'),
+        ('حاوية المعجم المصور', 'paneDict_browse'),
+        ('تبويب أطلس الحروف الـ 28', 'tabDict_alphabet'),
+        ('حاوية أطلس الحروف الـ 28', 'paneDict_alphabet'),
+        ('تبويب لعبة الصور واللفظ', 'tabDict_quiz'),
+        ('حاوية لعبة الصور واللفظ', 'paneDict_quiz'),
+        ('تبويب بطاقات الحائط A4', 'tabDict_wallcards'),
+        ('حاوية بطاقات الحائط A4', 'paneDict_wallcards'),
+        ('تبويب المفضلة والإحصائيات', 'tabDict_favorites'),
+        ('حاوية المفضلة والإحصائيات', 'paneDict_favorites')
+    ]
+    for pd_title, pd_id in pd_elements:
+        if pd_id not in dom_ids:
+            errors.append(f"عنصر المعجم المصور {pd_title} ({pd_id}) مفقود!")
+    if not any("عنصر المعجم المصور" in e for e in errors):
+        successes.append(f"كافة عناصر معجم قراءتي المصور وبطاقات الحائط A4 ({len(pd_elements)} عنصراً) متكاملة بنسبة 100%.")
+
+    if 'PhonicsDictionary.openModal' not in top_html:
+        errors.append("ربط PhonicsDictionary.openModal مفقود في مركز الأدوات بشريط التطبيق العلوي!")
+    if 'phonicsDictionaryModal' not in modals_txt or 'PhonicsDictionary.closeModal' not in modals_txt:
+        errors.append("إغلاق phonicsDictionaryModal عبر الخلفية ومفتاح Escape غير مفعّل في js/core/modals.js!")
+    if './css/phonics-dictionary.css' not in sw_txt or './js/core/phonics-dictionary.js' not in sw_txt:
+        errors.append("أصول المعجم المصور مفقودة من ASSETS_TO_CACHE في sw.js!")
+    if 'css/phonics-dictionary.css' not in bstd_txt or 'js/core/phonics-dictionary.js' not in bstd_txt:
+        errors.append("أصول المعجم المصور مفقودة من tools/build_standalone.py!")
+
+    pd_path = os.path.join(BASE_DIR, 'js', 'core', 'phonics-dictionary.js')
+    with open(pd_path, 'r', encoding='utf-8') as f:
+        pd_txt = f.read()
+    pd_audio_keys = set(re.findall(r"(?:pureAudioKey|anchorAudioKey|audioKey):\s*'([^']+)'", pd_txt))
+    pd_audio_keys.add('lam_correct')
+    pd_missing_audio = [
+        k for k in sorted(pd_audio_keys)
+        if not (os.path.exists(os.path.join(BASE_DIR, 'audio', f"{k}.mp3")) and os.path.getsize(os.path.join(BASE_DIR, 'audio', f"{k}.mp3")) >= 2500)
+    ]
+    if pd_missing_audio:
+        errors.append(f"مفاتيح صوتية مفقودة أو غير صالحة في phonics-dictionary.js: {pd_missing_audio}")
+    else:
+        successes.append(f"كافة المفاتيح الصوتية في phonics-dictionary.js ({len(pd_audio_keys)} مفتاحاً) متوفرة على القرص وبحجم >= 2500 بايت 100%.")
+    pd_words_count = len(re.findall(r"\{\s*id:\s*'w_[^']+'", pd_txt))
+    if pd_words_count < 100:
+        errors.append(f"عدد كلمات المعجم المصور ({pd_words_count}) أقل من الحد الأدنى المعتمد (100 كلمة)!")
+    else:
+        successes.append(f"قاعدة مفردات المعجم المصور مكتملة ({pd_words_count} كلمة منهجية وتغطية شاملة للحروف الـ 28).")
+
     # 8 ف. فحص تكامل الحزم التنفيذية المستقلة للإصدار v3.66 وبصماتها الرقمية
     print("\n--- فحص تكامل الحزم التنفيذية المستقلة (v3.66) وبصماتها SHA-256 ---")
     import hashlib
@@ -718,14 +770,14 @@ def run_integration_audit():
         errors.append("الحزمة الأحادية قراءتي_التفاعلية_الذكية.html مفقودة أو غير مكتملة!")
     else:
         st_txt = open(standalone_path, 'r', encoding='utf-8', errors='ignore').read()
-        for marker in ('SightFluencyLab', 'sf-grade-excellent', 'ReadingAnatomyEngine'):
+        for marker in ('SightFluencyLab', 'sf-grade-excellent', 'ReadingAnatomyEngine', 'PhonicsDictionary'):
             if marker not in st_txt:
                 errors.append(f"الحزمة الأحادية تفتقد الرمز المطلوب: {marker}")
         unembedded_st = [u for u in re.findall(r'src=["\']([^"\']+\.png)["\']', st_txt) if not u.startswith('data:')]
         if unembedded_st:
             errors.append(f"الحزمة الأحادية تحتوي صوراً غير مدمجة Base64: {unembedded_st[:5]}")
         else:
-            successes.append("الحزمة الأحادية قراءتي_التفاعلية_الذكية.html متكاملة وتتضمن SightFluencyLab وReadingAnatomyEngine و0 صور غير مدمجة.")
+            successes.append("الحزمة الأحادية قراءتي_التفاعلية_الذكية.html متكاملة وتتضمن SightFluencyLab وReadingAnatomyEngine وPhonicsDictionary و0 صور غير مدمجة.")
 
     # فحص إعداد وأصول أندرويد v3.66 وحزمة APK إن وُجدت
     gradle_path = os.path.join(BASE_DIR, 'tools', 'android_src', 'app', 'build.gradle.kts')
@@ -781,7 +833,7 @@ def run_integration_audit():
         'css/lessons-unit3.css', 'css/lessons-unit4.css', 'css/lessons-unit5.css',
         'css/lessons-unit6.css', 'css/evaluation.css', 'css/enrichment.css',
         'css/blackboard.css', 'css/games.css', 'css/gamification.css', 'css/teacher-dashboard.css',
-        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/reading-anatomy.css', 'css/sight-fluency.css', 'css/dark-mode.css'
+        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/reading-anatomy.css', 'css/sight-fluency.css', 'css/phonics-dictionary.css', 'css/dark-mode.css'
     ]
     for cf in css_files:
         if cf not in index_html:
@@ -795,7 +847,7 @@ def run_integration_audit():
         'js/core/evaluation.js', 'js/core/enrichment.js', 'js/core/blackboard.js',
         'js/core/games.js', 'js/core/gamification.js', 'js/core/teacher-dashboard.js',
         'js/core/classroom-sync.js', 'js/core/classroom-quiz.js', 'js/core/interactive-guide.js',
-        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/core/reading-anatomy.js', 'js/core/sight-fluency.js', 'js/app.js'
+        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/core/reading-anatomy.js', 'js/core/sight-fluency.js', 'js/core/phonics-dictionary.js', 'js/app.js'
     ]
     for cs in core_scripts:
         if cs not in index_html:
@@ -843,6 +895,8 @@ def run_integration_audit():
         ('js/core/reading-anatomy.js', open(os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js'), encoding='utf-8').read()),
         ('css/sight-fluency.css', open(os.path.join(BASE_DIR, 'css', 'sight-fluency.css'), encoding='utf-8').read()),
         ('js/core/sight-fluency.js', open(os.path.join(BASE_DIR, 'js', 'core', 'sight-fluency.js'), encoding='utf-8').read()),
+        ('css/phonics-dictionary.css', open(os.path.join(BASE_DIR, 'css', 'phonics-dictionary.css'), encoding='utf-8').read()),
+        ('js/core/phonics-dictionary.js', open(os.path.join(BASE_DIR, 'js', 'core', 'phonics-dictionary.js'), encoding='utf-8').read()),
         ('js/core/ai-bridge.js', open(os.path.join(BASE_DIR, 'js', 'core', 'ai-bridge.js'), encoding='utf-8').read()),
         ('css/dark-mode.css', open(os.path.join(BASE_DIR, 'css', 'dark-mode.css'), encoding='utf-8').read()),
         ('js/core/theme.js', open(os.path.join(BASE_DIR, 'js', 'core', 'theme.js'), encoding='utf-8').read()),

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 بوابة الفحص والجودة الآلية الإلزامية قبل كل إصدار
-لمنصة قراءتي التفاعلية الذكية (v3.66)
+لمنصة قراءتي التفاعلية الذكية (v3.67)
 إعداد وتطوير: المهندس أسامة خليل هاشم
 
 تقوم هذه الأداة بإجراء كافة الفحوصات الصارمة لمنع أي أخطاء قبل النشر:
@@ -11,7 +11,7 @@
 4. فحص تكامل وجود كافة الصور والأصول الرقمية المذكورة في الكود والتحقق الصارم من وجودها على القرص (0 صور مكسورة 404).
 5. فحص مكتبة الأصوات الفونيمية النقية للـ 28 حرفاً وجميع مفاتيح الصوت الحرفية في الواجهات والكود (0 مفاتيح مفقودة).
 6. الفحص الأمني الصارم لعدم وجود أي مفاتيح سرية (AIza...) في أي ملف واجهة أمامي.
-7. مطابقة رقم الإصدار (v3.66) وترقية مخزن الكاش إلى (qiraati-smart-v97).
+7. مطابقة رقم الإصدار (v3.67) وترقية مخزن الكاش إلى (qiraati-smart-v98).
 """
 
 import os
@@ -269,7 +269,7 @@ def step6_security_scan():
     return True
 
 def step7_version_alignment():
-    print_header("[7/7] مطابقة رقم الإصدار (v3.66) ومخزن الكاش (qiraati-smart-v97) واستضافة الخطوط")
+    print_header("[7/7] مطابقة رقم الإصدار (v3.67) ومخزن الكاش (qiraati-smart-v98) واستضافة الخطوط")
     top_shell = os.path.join(BASE_DIR, 'views', 'app-shell-top.html')
     sw_file = os.path.join(BASE_DIR, 'sw.js')
     index_file = os.path.join(BASE_DIR, 'index.html')
@@ -296,8 +296,8 @@ def step7_version_alignment():
     print(f"  - إصدار عامل الخدمة (sw.js): {sw_ver}")
     print(f"  - اسم مخزن الكاش (sw.js): {sw_cache}")
 
-    expected_ver = "v3.66"
-    expected_cache = "qiraati-smart-v97"
+    expected_ver = "v3.67"
+    expected_cache = "qiraati-smart-v98"
 
     errors = []
     if top_ver != expected_ver:
@@ -335,13 +335,13 @@ def step7_version_alignment():
             print(f"  - {e}")
         return False
 
-    print("\n✔ تطابق تام في بيانات الإصدار المعياري v3.66 وكاش qiraati-smart-v97 وملفات خط Tajawal المحلية (8 WOFF2).")
+    print("\n✔ تطابق تام في بيانات الإصدار المعياري v3.67 وكاش qiraati-smart-v98 وملفات خط Tajawal المحلية (8 WOFF2).")
     return True
 
 def main():
     print("=" * 70)
     print("🛡️ منصة قراءتي التفاعلية الذكية - بوابة الفحص الآلي الإلزامية")
-    print("   إعداد وتطوير: المهندس أسامة خليل هاشم (v3.66)")
+    print("   إعداد وتطوير: المهندس أسامة خليل هاشم (v3.67)")
     print("=" * 70)
 
     steps = [

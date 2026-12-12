@@ -6451,6 +6451,49 @@
         </div>
     </div>
 
+    <!-- ===============================================
+         نافذة معجم قراءتي المصور والناطق أوفلاين وبطاقات الحائط الصفية A4
+         إعداد وتطوير: المهندس أسامة خليل هاشم
+    ================================================ -->
+    <div class="modal-backdrop" id="phonicsDictionaryModal" style="display: none;" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-box pd-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header pd-modal-header">
+                <div class="modal-title-group">
+                    <span style="font-size: 1.65rem;">📖</span>
+                    <div>
+                        <div style="font-weight: 900; font-size: 1.15rem;">معجم قراءتي المصور والناطق وبطاقات الحائط الصفية A4</div>
+                        <div style="font-size: 0.8rem; opacity: 0.94;">مفردات منهجية مصورة • أطلس الحروف الـ 28 • لعبة الصور • طباعة بوسترات الصف A4</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="pd-header-stats-pill" id="pdHeaderBadgeStats"></div>
+                    <button class="modal-close-btn" onclick="PhonicsDictionary.closeModal()" title="إغلاق" style="color: white;">&times;</button>
+                </div>
+            </div>
+
+            <div class="modal-body pd-modal-body" dir="rtl">
+                <div class="pd-tabs-bar" role="tablist" aria-label="أقسام معجم قراءتي المصور">
+                    <button type="button" class="pd-tab-btn active" id="tabDict_browse" onclick="PhonicsDictionary.switchTab('browse')">📖 المعجم المصور</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_alphabet" onclick="PhonicsDictionary.switchTab('alphabet')">🔤 أطلس الحروف الـ 28</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_quiz" onclick="PhonicsDictionary.switchTab('quiz')">🎯 لعبة الصور واللفظ</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_wallcards" onclick="PhonicsDictionary.switchTab('wallcards')">🖼️ بطاقات الحائط A4</button>
+                    <button type="button" class="pd-tab-btn" id="tabDict_favorites" onclick="PhonicsDictionary.switchTab('favorites')">⭐ المفضلة والإحصائيات</button>
+                </div>
+
+                <div id="paneDict_browse" class="pd-tab-pane active"></div>
+                <div id="paneDict_alphabet" class="pd-tab-pane"></div>
+                <div id="paneDict_quiz" class="pd-tab-pane"></div>
+                <div id="paneDict_wallcards" class="pd-tab-pane"></div>
+                <div id="paneDict_favorites" class="pd-tab-pane"></div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="footer-credit">معجم قراءتي المصور والناطق وبطاقات الحائط الصفية A4 • إعداد المهندس أسامة خليل هاشم</div>
+                <button class="btn-modal-close" onclick="PhonicsDictionary.closeModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <!-- استدعاء قواعد البيانات المنهجية والصوتية - إعداد المهندس أسامة خليل هاشم -->
     <script>
       // تحميل قواعد الصوتيات المضمنة ديناميكياً فقط عند فتح ملف index.html محلياً بدون خادم (file://)
@@ -6490,6 +6533,7 @@
     <script defer src="js/core/student-profiles.js"></script>
     <script defer src="js/core/reading-anatomy.js"></script>
     <script defer src="js/core/sight-fluency.js"></script>
+    <script defer src="js/core/phonics-dictionary.js"></script>
     <script defer src="js/lessons/prep.js"></script>
     <script defer src="js/lessons/unit1.js"></script>
     <script defer src="js/lessons/unit2.js"></script>

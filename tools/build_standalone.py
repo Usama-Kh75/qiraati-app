@@ -122,6 +122,7 @@ def build_standalone():
         'css/student-profiles.css',
         'css/reading-anatomy.css',
         'css/sight-fluency.css',
+        'css/phonics-dictionary.css',
         'css/dark-mode.css'
     ]
 
@@ -268,6 +269,7 @@ def build_standalone():
         'js/core/student-profiles.js',
         'js/core/reading-anatomy.js',
         'js/core/sight-fluency.js',
+        'js/core/phonics-dictionary.js',
         'js/lessons/prep.js',
         'js/lessons/unit1.js',
         'js/lessons/unit2.js',

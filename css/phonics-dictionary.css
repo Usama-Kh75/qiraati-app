@@ -1,0 +1,1173 @@
+/* ==========================================================================
+ * منصة قراءتي التفاعلية الذكية - معجم قراءتي المصور والناطق وبطاقات الحائط الصفية A4
+ * (Interactive Illustrated Phonics Dictionary & Classroom A4 Wall Cards)
+ * إعداد وتطوير: المهندس أسامة خليل هاشم
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. بطاقة الوصول السريع في القائمة الجانبية
+ * ========================================================================== */
+.sidebar-dict-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    border: 2px solid #99f6e4;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.09);
+    transition: all 0.25s ease;
+}
+
+.sidebar-dict-card:hover {
+    transform: translateY(-2px);
+    border-color: #14b8a6;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.18);
+}
+
+.sidebar-dict-title {
+    font-weight: 900;
+    color: #0f766e;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar-dict-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.sidebar-dict-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.sidebar-dict-mini-btn {
+    background: #ffffff;
+    border: 1px solid #5eead4;
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #0f766e;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-dict-mini-btn:hover {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #115e59;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+ * 2. إطار النافذة الموسّعة وشريط التبويبات
+ * ========================================================================== */
+.pd-modal-box {
+    max-width: 1120px;
+    width: 96%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.pd-modal-header {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+}
+
+.pd-header-stats-pill {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.pd-modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.pd-tabs-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 8px;
+    margin-bottom: 16px;
+}
+
+.pd-tab-btn {
+    flex: 1 1 155px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 44px;
+}
+
+.pd-tab-btn:hover {
+    background: #f0fdfa;
+    border-color: #5eead4;
+    color: #0f766e;
+}
+
+.pd-tab-btn.active {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+    border-color: #0f766e;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.26);
+}
+
+.pd-tab-pane {
+    display: none;
+}
+
+.pd-tab-pane.active {
+    display: block;
+    animation: pdFadeIn 0.25s ease;
+}
+
+@keyframes pdFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+ * 3. عناصر التحكم والبحث وشريط الحروف الهجائية
+ * ========================================================================== */
+.pd-controls-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pd-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.pd-search-wrap {
+    flex: 1 1 260px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.pd-search-input {
+    width: 100%;
+    padding: 10px 38px 10px 36px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pd-search-input:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+}
+
+.pd-search-icon {
+    position: absolute;
+    right: 12px;
+    font-size: 1rem;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.pd-search-clear {
+    position: absolute;
+    left: 8px;
+    border: none;
+    background: #e2e8f0;
+    color: #334155;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+}
+
+.pd-select {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 40px;
+}
+
+.pd-filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pd-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pd-pill-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pd-pill-btn:hover {
+    border-color: #14b8a6;
+    color: #0f766e;
+}
+
+.pd-pill-btn.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+}
+
+/* شريط الحروف الأبجدية */
+.pd-alpha-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    border: 1.5px solid #bae6fd;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    justify-content: center;
+}
+
+.pd-alpha-btn {
+    min-width: 34px;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pd-alpha-btn:hover {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    transform: translateY(-1px);
+}
+
+.pd-alpha-btn.active {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+    border-color: #0f766e;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
+}
+
+.pd-alpha-btn.solar-dot {
+    border-bottom: 3px solid #f59e0b;
+}
+
+.pd-alpha-btn.lunar-dot {
+    border-bottom: 3px solid #6366f1;
+}
+
+/* أزرار عامة */
+.pd-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    transition: all 0.2s ease;
+    min-height: 40px;
+}
+
+.pd-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.34);
+}
+
+.pd-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    min-height: 38px;
+}
+
+.pd-btn-secondary:hover {
+    border-color: #0f766e;
+    color: #0f766e;
+    background: #f0fdfa;
+}
+
+/* ==========================================================================
+ * 4. شبكة الكلمات المصورة وبطاقة التفاصيل المكبرة (Spotlight)
+ * ========================================================================== */
+.pd-browse-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.pd-words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+    gap: 10px;
+    max-height: 560px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.pd-word-card {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px 8px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.pd-word-card:hover {
+    border-color: #14b8a6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.13);
+}
+
+.pd-word-card.active {
+    border-color: #0284c7;
+    background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.2);
+}
+
+.pd-word-card-fav {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    border: none;
+    background: transparent;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 2px;
+    line-height: 1;
+}
+
+.pd-word-card-letter {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    background: #f1f5f9;
+    color: #0f766e;
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+
+.pd-word-card-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.pd-word-card-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+/* بطاقة التفاصيل المكبرة */
+.pd-spotlight-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #99f6e4;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.09);
+    position: sticky;
+    top: 0;
+}
+
+.pd-spotlight-top {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.pd-spotlight-art {
+    flex: 0 0 auto;
+}
+
+.pd-spotlight-word {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.pd-spotlight-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.pd-badge-chip {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.pd-badge-chip.sky {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.pd-badge-chip.amber {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.pd-syllables-train {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    background: #f0fdfa;
+    border: 1.5px dashed #5eead4;
+    border-radius: 14px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.pd-syllable-car {
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.pd-syllable-car.c0 { background: #0f766e; }
+.pd-syllable-car.c1 { background: #0284c7; }
+.pd-syllable-car.c2 { background: #7c3aed; }
+.pd-syllable-car.c3 { background: #d97706; }
+
+.pd-spell-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 8px 0 12px;
+}
+
+.pd-spell-tile {
+    padding: 5px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.pd-spell-tile.active-spell {
+    background: #fef08a;
+    border-color: #eab308;
+    transform: scale(1.12);
+    box-shadow: 0 3px 10px rgba(234, 179, 8, 0.35);
+}
+
+.pd-info-box {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.pd-actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+ * 5. أطلس الحروف العربية الـ 28 والظواهر
+ * ========================================================================== */
+.pd-atlas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.pd-atlas-tile {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 8px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.pd-atlas-tile:hover {
+    border-color: #14b8a6;
+    transform: translateY(-2px);
+}
+
+.pd-atlas-tile.active {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+    border-color: #0f766e;
+    box-shadow: 0 5px 14px rgba(15, 118, 110, 0.25);
+}
+
+.pd-atlas-tile-char {
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.pd-atlas-tile-name {
+    font-size: 0.72rem;
+    font-weight: 800;
+    opacity: 0.85;
+}
+
+.pd-letter-showcase {
+    background: #ffffff;
+    border: 2px solid #bae6fd;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+}
+
+.pd-letter-hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+
+.pd-letter-giant {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.4rem;
+    font-weight: 900;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
+}
+
+.pd-forms-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.pd-form-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.pd-form-glyph {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #0f766e;
+    line-height: 1.25;
+}
+
+.pd-form-lbl {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #64748b;
+}
+
+.pd-vowels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.pd-vowel-btn {
+    background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+    border: 1.5px solid #99f6e4;
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s ease;
+}
+
+.pd-vowel-btn:hover {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+    transform: translateY(-2px);
+}
+
+.pd-vowel-glyph {
+    font-size: 1.55rem;
+    font-weight: 900;
+    display: block;
+}
+
+.pd-vowel-name {
+    font-size: 0.74rem;
+    font-weight: 800;
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+ * 6. لعبة اسمع وابحث عن الصورة (Audio-Visual Phonics Quiz)
+ * ========================================================================== */
+.pd-quiz-arena {
+    background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+    border: 2px solid #99f6e4;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+}
+
+.pd-quiz-prompt-box {
+    background: #ffffff;
+    border: 2px dashed #0284c7;
+    border-radius: 18px;
+    padding: 16px;
+    margin: 12px auto 16px;
+    max-width: 620px;
+}
+
+.pd-quiz-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.pd-quiz-option {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.pd-quiz-option:hover:not(:disabled) {
+    border-color: #0284c7;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.14);
+}
+
+.pd-quiz-option.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+}
+
+.pd-quiz-option.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+}
+
+.pd-quiz-option-word {
+    font-size: 1.45rem;
+    font-weight: 900;
+}
+
+/* ==========================================================================
+ * 7. استوديو بطاقات الحائط الصفية A4 والمعاينة الحية
+ * ========================================================================== */
+.pd-wall-studio {
+    display: grid;
+    grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.pd-wall-config {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pd-wall-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pd-wall-field label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #334155;
+}
+
+.pd-wall-input {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.pd-check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83rem;
+    font-weight: 800;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.pd-a4-preview-stage {
+    background: #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    overflow: auto;
+    max-height: 620px;
+}
+
+.pd-a4-sheet-preview {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    padding: 16px;
+    min-height: 480px;
+    border: 1px solid #cbd5e1;
+}
+
+.pd-a4-sheet-preview.ink-saver {
+    filter: grayscale(0.15);
+    border: 2px dashed #475569;
+}
+
+.pd-a4-poster-box {
+    border: 4px solid #0f766e;
+    border-radius: 18px;
+    padding: 16px;
+    background: #ffffff;
+}
+
+.pd-a4-poster-box.ink-saver {
+    border-color: #1e293b;
+    background: #ffffff;
+}
+
+.pd-a4-words-2up {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.pd-a4-words-6up {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.pd-a4-alpha-28 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+/* ==========================================================================
+ * 8. تبويب المفضلة والإحصائيات والأوسمة
+ * ========================================================================== */
+.pd-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.pd-kpi-box {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+}
+
+.pd-kpi-val {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #0f766e;
+}
+
+.pd-kpi-lbl {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #64748b;
+}
+
+.pd-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.pd-badge-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.65;
+}
+
+.pd-badge-card.unlocked {
+    background: linear-gradient(135deg, #f0fdfa 0%, #dcfce7 100%);
+    border-color: #10b981;
+    opacity: 1;
+}
+
+.pd-unit-bars {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.pd-unit-bar-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.pd-unit-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0f766e 0%, #0284c7 100%);
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+ * 9. الاستجابة للشاشات الصغيرة والتابلت
+ * ========================================================================== */
+@media (max-width: 860px) {
+    .pd-browse-layout,
+    .pd-wall-studio {
+        grid-template-columns: 1fr;
+    }
+
+    .pd-spotlight-card {
+        position: static;
+    }
+
+    .pd-forms-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pd-a4-alpha-28 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .pd-modal-body {
+        padding: 12px;
+    }
+
+    .pd-words-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pd-quiz-options-grid,
+    .pd-a4-words-6up {
+        grid-template-columns: 1fr;
+    }
+
+    .pd-spotlight-word {
+        font-size: 1.9rem;
+    }
+}
+
+/* ==========================================================================
+ * 10. الوضع الليلي المظلم الكامل (Dark Mode)
+ * ========================================================================== */
+html[data-theme="dark"] .sidebar-dict-card {
+    background: #172238 !important;
+    border-color: #2d4066 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sidebar-dict-title {
+    color: #5eead4 !important;
+}
+
+html[data-theme="dark"] .sidebar-dict-mini-btn {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sidebar-dict-mini-btn:hover {
+    background: #0f766e !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .pd-tabs-bar,
+html[data-theme="dark"] .pd-controls-card,
+html[data-theme="dark"] .pd-wall-config,
+html[data-theme="dark"] .pd-quiz-arena {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .pd-alpha-ribbon {
+    background: #111c33;
+    border-color: #1e3a5f;
+}
+
+html[data-theme="dark"] .pd-tab-btn,
+html[data-theme="dark"] .pd-search-input,
+html[data-theme="dark"] .pd-select,
+html[data-theme="dark"] .pd-pill-btn,
+html[data-theme="dark"] .pd-alpha-btn,
+html[data-theme="dark"] .pd-btn-secondary,
+html[data-theme="dark"] .pd-word-card,
+html[data-theme="dark"] .pd-spotlight-card,
+html[data-theme="dark"] .pd-info-box,
+html[data-theme="dark"] .pd-spell-tile,
+html[data-theme="dark"] .pd-atlas-tile,
+html[data-theme="dark"] .pd-letter-showcase,
+html[data-theme="dark"] .pd-form-box,
+html[data-theme="dark"] .pd-quiz-prompt-box,
+html[data-theme="dark"] .pd-quiz-option,
+html[data-theme="dark"] .pd-wall-input,
+html[data-theme="dark"] .pd-kpi-box,
+html[data-theme="dark"] .pd-badge-card,
+html[data-theme="dark"] .pd-unit-bars {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .pd-tab-btn.active,
+html[data-theme="dark"] .pd-pill-btn.active,
+html[data-theme="dark"] .pd-alpha-btn.active,
+html[data-theme="dark"] .pd-atlas-tile.active {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #ffffff;
+    border-color: #14b8a6;
+}
+
+html[data-theme="dark"] .pd-word-card.active {
+    background: #132c3d;
+    border-color: #38bdf8;
+}
+
+html[data-theme="dark"] .pd-word-card-title,
+html[data-theme="dark"] .pd-spotlight-word,
+html[data-theme="dark"] .pd-wall-field label,
+html[data-theme="dark"] .pd-check-row {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pd-word-card-meta,
+html[data-theme="dark"] .pd-form-lbl,
+html[data-theme="dark"] .pd-kpi-lbl,
+html[data-theme="dark"] .pd-atlas-tile-name {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .pd-word-card-letter {
+    background: #0f172a;
+    color: #5eead4;
+}
+
+html[data-theme="dark"] .pd-syllables-train,
+html[data-theme="dark"] .pd-vowel-btn {
+    background: #132830;
+    border-color: #0d9488;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .pd-form-glyph,
+html[data-theme="dark"] .pd-kpi-val {
+    color: #5eead4;
+}
+
+html[data-theme="dark"] .pd-a4-preview-stage {
+    background: #0f172a;
+    border: 1px solid #334155;
+}
+
+html[data-theme="dark"] .pd-a4-sheet-preview {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+html[data-theme="dark"] .pd-badge-card.unlocked {
+    background: #0f2f28;
+    border-color: #10b981;
+}
+
+html[data-theme="dark"] .pd-quiz-option.correct {
+    background: #14532d;
+    border-color: #22c55e;
+    color: #dcfce7;
+}
+
+html[data-theme="dark"] .pd-quiz-option.wrong {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #fee2e2;
+}

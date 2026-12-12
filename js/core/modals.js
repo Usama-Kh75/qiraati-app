@@ -117,6 +117,8 @@
                 window.ReadingAnatomyEngine.closeModal();
             } else if (targetId === 'sightFluencyModal' && window.SightFluencyLab && typeof window.SightFluencyLab.closeModal === 'function') {
                 window.SightFluencyLab.closeModal();
+            } else if (targetId === 'phonicsDictionaryModal' && window.PhonicsDictionary && typeof window.PhonicsDictionary.closeModal === 'function') {
+                window.PhonicsDictionary.closeModal();
             } else {
                 e.target.style.display = 'none';
             }
@@ -153,6 +155,8 @@
                 if (ram && ram.style.display !== 'none' && window.ReadingAnatomyEngine && typeof window.ReadingAnatomyEngine.closeModal === 'function') { window.ReadingAnatomyEngine.closeModal(); return; }
                 const sfm = document.getElementById('sightFluencyModal');
                 if (sfm && sfm.style.display !== 'none' && window.SightFluencyLab && typeof window.SightFluencyLab.closeModal === 'function') { window.SightFluencyLab.closeModal(); return; }
+                const pdm = document.getElementById('phonicsDictionaryModal');
+                if (pdm && pdm.style.display !== 'none' && window.PhonicsDictionary && typeof window.PhonicsDictionary.closeModal === 'function') { window.PhonicsDictionary.closeModal(); return; }
             }
         });
 
