@@ -1,0 +1,979 @@
+/* ==========================================================================
+ * منصة قراءتي التفاعلية الذكية - مختبر القراءة السريعة والطلاقة البصرية
+ * (Sight Words & Reading Fluency Lab — Flash Tachistoscope, RAN Sprint, Pacer, Pyramids, Mastery)
+ * إعداد وتطوير: المهندس أسامة خليل هاشم
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. بطاقة الوصول السريع في القائمة الجانبية
+ * ========================================================================== */
+.sidebar-fluency-card {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border: 2px solid #fed7aa;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.08);
+    transition: all 0.25s ease;
+}
+
+.sidebar-fluency-card:hover {
+    transform: translateY(-2px);
+    border-color: #f97316;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.16);
+}
+
+.sidebar-fluency-title {
+    font-weight: 900;
+    color: #9a3412;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar-fluency-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #ea580c;
+    color: #ffffff;
+    padding: 2px 7px;
+    border-radius: 6px;
+}
+
+.sidebar-fluency-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.sidebar-fluency-mini-btn {
+    background: #ffffff;
+    border: 1px solid #fdba74;
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #9a3412;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-fluency-mini-btn:hover {
+    background: #ea580c;
+    color: #ffffff;
+    border-color: #c2410c;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+ * 2. إطار النافذة الموسّعة وشريط التبويبات
+ * ========================================================================== */
+.sf-modal-box {
+    max-width: 1040px;
+    width: 96%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sf-modal-header {
+    background: linear-gradient(135deg, #ea580c 0%, #d97706 100%);
+    color: #ffffff;
+}
+
+.sf-header-stats-pill {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.sf-modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.sf-tabs-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 8px;
+    margin-bottom: 16px;
+}
+
+.sf-tab-btn {
+    flex: 1 1 155px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 44px;
+}
+
+.sf-tab-btn:hover {
+    background: #fff7ed;
+    border-color: #fdba74;
+    color: #c2410c;
+}
+
+.sf-tab-btn.active {
+    background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+    color: #ffffff;
+    border-color: #c2410c;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+.sf-tab-pane {
+    display: none;
+}
+
+.sf-tab-pane.active {
+    display: block;
+    animation: sfFadeIn 0.25s ease;
+}
+
+@keyframes sfFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+ * 3. عناصر التحكم المشتركة والفلاتر والأزرار
+ * ========================================================================== */
+.sf-controls-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sf-control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.sf-control-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #475569;
+}
+
+.sf-select {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 38px;
+}
+
+.sf-pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sf-pill-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    min-height: 36px;
+}
+
+.sf-pill-btn:hover {
+    border-color: #f97316;
+    color: #c2410c;
+}
+
+.sf-pill-btn.active {
+    background: #ea580c;
+    border-color: #ea580c;
+    color: #ffffff;
+}
+
+.sf-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    min-height: 44px;
+}
+
+.sf-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(234, 88, 12, 0.36);
+}
+
+.sf-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    min-height: 42px;
+}
+
+.sf-btn-secondary:hover {
+    border-color: #ea580c;
+    color: #c2410c;
+    background: #fff7ed;
+}
+
+.sf-btn-success {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 900;
+    cursor: pointer;
+    min-height: 44px;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+
+.sf-btn-warn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 900;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+/* ==========================================================================
+ * 4. تبويب 1: استوديو الوميض البصري (Tachistoscope Flash Studio)
+ * ========================================================================== */
+.sf-session-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: #fff7ed;
+    border: 1.5px solid #fed7aa;
+    border-radius: 14px;
+}
+
+.sf-hud-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #9a3412;
+}
+
+.sf-flash-stage {
+    background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+    border: 2.5px solid #fde68a;
+    border-radius: 22px;
+    padding: 26px 18px;
+    text-align: center;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(217, 119, 6, 0.08);
+}
+
+.sf-flash-timer-track {
+    width: 100%;
+    max-width: 440px;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.sf-flash-timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
+    transform-origin: right center;
+    transition: width linear;
+}
+
+.sf-flash-word-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 30px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 2px dashed #f59e0b;
+    min-width: 240px;
+}
+
+.sf-flash-emoji {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.sf-flash-word {
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+
+.sf-flash-mask {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #b45309;
+    padding: 14px 24px;
+    border-radius: 16px;
+    background: #fef3c7;
+    border: 2px dashed #f59e0b;
+}
+
+.sf-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 6px;
+}
+
+.sf-option-card {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 16px 12px;
+    font-family: inherit;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.sf-option-card:hover:not(:disabled) {
+    border-color: #ea580c;
+    background: #fff7ed;
+    transform: translateY(-2px);
+}
+
+.sf-option-card.is-correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+    animation: sfBounce 0.35s ease;
+}
+
+.sf-option-card.is-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+    animation: sfShake 0.32s ease;
+}
+
+@keyframes sfBounce {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(1.06); }
+}
+
+@keyframes sfShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.sf-feedback-banner {
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.sf-feedback-banner.ok {
+    background: #dcfce7;
+    color: #166534;
+    border: 1.5px solid #86efac;
+}
+
+.sf-feedback-banner.err {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1.5px solid #fca5a5;
+}
+
+/* ==========================================================================
+ * 5. تبويب 2: سباق الدقيقة (RAN 60s Sprint)
+ * ========================================================================== */
+.sf-sprint-hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.sf-sprint-stat {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+}
+
+.sf-sprint-stat-val {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #ea580c;
+}
+
+.sf-sprint-stat-lbl {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.sf-ran-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 680px;
+}
+
+.sf-ran-tile {
+    background: #ffffff;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 18px 10px;
+    font-family: inherit;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #0f172a;
+    cursor: pointer;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.16s ease;
+}
+
+.sf-ran-tile:hover:not(:disabled) {
+    border-color: #ea580c;
+    background: #fff7ed;
+    transform: translateY(-2px);
+}
+
+.sf-ran-tile.is-correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.sf-ran-tile.is-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.sf-teacher-word-giant {
+    font-size: clamp(2.8rem, 6vw, 4.4rem);
+    font-weight: 900;
+    color: #0f172a;
+    padding: 22px 36px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 2.5px solid #fdba74;
+    box-shadow: 0 6px 20px rgba(234, 88, 12, 0.1);
+}
+
+/* ==========================================================================
+ * 6. تبويب 3: مقياس الطلاقة والمسار الضوئي (Guided Pacer & WPM)
+ * ========================================================================== */
+.sf-passage-box {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 22px;
+    line-height: 2.3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.sf-passage-word {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 800;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    user-select: none;
+}
+
+.sf-passage-word:hover {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+}
+
+.sf-passage-word.sf-paced-active {
+    background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+    color: #0f172a;
+    border-color: #eab308;
+    transform: scale(1.08);
+    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+}
+
+.sf-passage-word.sf-paced-dim {
+    opacity: 0.42;
+}
+
+.sf-passage-word.sf-flagged-error {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+    text-decoration: underline wavy #d97706;
+}
+
+.sf-meter-result-card {
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+    border: 2px solid #86efac;
+    border-radius: 18px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+/* ==========================================================================
+ * 7. تبويب 4: هرم الجمل المتدرج (Fluency Phrase Pyramid)
+ * ========================================================================== */
+.sf-pyramid-stage {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #bae6fd;
+    border-radius: 22px;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.sf-pyramid-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 16px;
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    width: fit-content;
+    max-width: 100%;
+    transition: all 0.25s ease;
+}
+
+.sf-pyramid-row.sf-row-hidden {
+    opacity: 0.14;
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.sf-pyramid-row.sf-row-active {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.14);
+}
+
+.sf-pyramid-word {
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-weight: 900;
+    color: #0f172a;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.sf-pyramid-word:hover {
+    transform: translateY(-2px);
+    border-color: #0284c7;
+}
+
+.sf-syl-0 { color: #1d4ed8; }
+.sf-syl-1 { color: #b45309; }
+.sf-syl-2 { color: #047857; }
+.sf-syl-3 { color: #9333ea; }
+
+/* ==========================================================================
+ * 8. تبويب 5: جدار الإتقان والأوسمة وتقرير الطلاقة
+ * ========================================================================== */
+.sf-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.sf-kpi-box {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+}
+
+.sf-kpi-val {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #ea580c;
+}
+
+.sf-kpi-lbl {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.sf-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.sf-badge-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    opacity: 0.58;
+}
+
+.sf-badge-card.unlocked {
+    opacity: 1;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #f59e0b;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
+}
+
+.sf-chart-box {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.sf-wall-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+    gap: 8px;
+}
+
+.sf-wall-word {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.sf-wall-word:hover {
+    transform: translateY(-2px);
+}
+
+.sf-wall-word.box-2 {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.sf-wall-word.box-3 {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+}
+
+.sf-wall-word-text {
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.sf-wall-word-meta {
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+ * 9. دعم الوضع الليلي الكامل (Dark Mode Contrast & Readability)
+ * ========================================================================== */
+html[data-theme="dark"] .sf-tabs-bar,
+html[data-theme="dark"] .sf-controls-card,
+html[data-theme="dark"] .sf-chart-box,
+html[data-theme="dark"] .sf-kpi-box,
+html[data-theme="dark"] .sf-sprint-stat {
+    background: #141e33 !important;
+    border-color: #2d3f63 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .sf-tab-btn,
+html[data-theme="dark"] .sf-select,
+html[data-theme="dark"] .sf-pill-btn,
+html[data-theme="dark"] .sf-btn-secondary {
+    background: #1b2842 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sf-tab-btn.active,
+html[data-theme="dark"] .sf-pill-btn.active {
+    background: linear-gradient(135deg, #ea580c 0%, #d97706 100%) !important;
+    border-color: #fb923c !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .sf-session-hud {
+    background: #271b12 !important;
+    border-color: #9a3412 !important;
+}
+
+html[data-theme="dark"] .sf-hud-item,
+html[data-theme="dark"] .sf-control-label,
+html[data-theme="dark"] .sf-kpi-lbl,
+html[data-theme="dark"] .sf-sprint-stat-lbl {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .sf-flash-stage,
+html[data-theme="dark"] .sf-pyramid-stage,
+html[data-theme="dark"] .sf-passage-box {
+    background: #111a2e !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .sf-flash-word-box,
+html[data-theme="dark"] .sf-option-card,
+html[data-theme="dark"] .sf-ran-tile,
+html[data-theme="dark"] .sf-teacher-word-giant,
+html[data-theme="dark"] .sf-pyramid-word,
+html[data-theme="dark"] .sf-passage-word,
+html[data-theme="dark"] .sf-wall-word {
+    background: #18243b !important;
+    border-color: #3b4f75 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .sf-flash-word,
+html[data-theme="dark"] .sf-teacher-word-giant {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .sf-flash-mask {
+    background: #422006 !important;
+    border-color: #d97706 !important;
+    color: #fde68a !important;
+}
+
+html[data-theme="dark"] .sf-option-card.is-correct,
+html[data-theme="dark"] .sf-ran-tile.is-correct,
+html[data-theme="dark"] .sf-wall-word.box-3 {
+    background: #064e3b !important;
+    border-color: #10b981 !important;
+    color: #a7f3d0 !important;
+}
+
+html[data-theme="dark"] .sf-option-card.is-wrong,
+html[data-theme="dark"] .sf-ran-tile.is-wrong {
+    background: #7f1d1d !important;
+    border-color: #ef4444 !important;
+    color: #fecaca !important;
+}
+
+html[data-theme="dark"] .sf-wall-word.box-2 {
+    background: #451a03 !important;
+    border-color: #f59e0b !important;
+    color: #fde68a !important;
+}
+
+html[data-theme="dark"] .sf-passage-word.sf-paced-active {
+    background: #ca8a04 !important;
+    border-color: #fde047 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .sf-passage-word.sf-flagged-error {
+    background: #78350f !important;
+    border-color: #f59e0b !important;
+    color: #fef3c7 !important;
+}
+
+html[data-theme="dark"] .sf-pyramid-row {
+    background: #17253e !important;
+    border-color: #2d4c7c !important;
+}
+
+html[data-theme="dark"] .sf-pyramid-row.sf-row-active {
+    background: #1e3a5f !important;
+    border-color: #38bdf8 !important;
+}
+
+html[data-theme="dark"] .sf-syl-0 { color: #93c5fd !important; }
+html[data-theme="dark"] .sf-syl-1 { color: #fcd34d !important; }
+html[data-theme="dark"] .sf-syl-2 { color: #6ee7b7 !important; }
+html[data-theme="dark"] .sf-syl-3 { color: #d8b4fe !important; }
+
+html[data-theme="dark"] .sf-badge-card {
+    background: #162035 !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .sf-badge-card.unlocked {
+    background: #3a260a !important;
+    border-color: #f59e0b !important;
+    color: #fef3c7 !important;
+}
+
+html[data-theme="dark"] .sf-meter-result-card {
+    background: #064e3b !important;
+    border-color: #10b981 !important;
+    color: #ecfdf5 !important;
+}
+
+/* ==========================================================================
+ * 10. التجاوب مع الأجهزة اللوحية والهواتف (Responsive)
+ * ========================================================================== */
+@media (max-width: 768px) {
+    .sf-modal-body {
+        padding: 12px;
+    }
+
+    .sf-sprint-hud,
+    .sf-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sf-ran-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sf-options-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sf-header-stats-pill {
+        display: none;
+    }
+}

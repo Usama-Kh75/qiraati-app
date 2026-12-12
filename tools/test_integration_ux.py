@@ -102,6 +102,7 @@ def run_integration_audit():
         'story-studio.js': os.path.join(BASE_DIR, 'js', 'core', 'story-studio.js'),
         'student-profiles.js': os.path.join(BASE_DIR, 'js', 'core', 'student-profiles.js'),
         'reading-anatomy.js': os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js'),
+        'sight-fluency.js': os.path.join(BASE_DIR, 'js', 'core', 'sight-fluency.js'),
         'audio.js': os.path.join(BASE_DIR, 'js', 'core', 'audio.js'),
         'theme.js': os.path.join(BASE_DIR, 'js', 'core', 'theme.js'),
         'view-loader.js': os.path.join(BASE_DIR, 'js', 'core', 'view-loader.js'),
@@ -629,6 +630,55 @@ def run_integration_audit():
     else:
         successes.append(f"كافة المفاتيح الصوتية في reading-anatomy.js ({len(set(ra_word_audio + ra_phoneme_audio))} مفتاحاً) متوفرة على القرص 100%.")
 
+    # 8 غ. فحص مختبر القراءة السريعة والطلاقة البصرية (Sight Words & Reading Fluency Lab - جديد v3.66)
+    print("\n--- فحص مختبر القراءة السريعة والطلاقة البصرية (SightFluencyLab) ---")
+    sf_elements = [
+        ('نافذة مختبر القراءة السريعة والطلاقة', 'sightFluencyModal'),
+        ('بطاقة الإحصاء السريع برأس النافذة', 'sfHeaderBadgeStats'),
+        ('بطاقة المختبر بالقائمة الجانبية', 'sidebarSightFluencyCard'),
+        ('تبويب وميض الكلمات', 'tabFluency_flash'),
+        ('حاوية وميض الكلمات', 'paneFluency_flash'),
+        ('تبويب سباق الدقيقة', 'tabFluency_sprint'),
+        ('حاوية سباق الدقيقة', 'paneFluency_sprint'),
+        ('تبويب مقياس الطلاقة', 'tabFluency_pacer'),
+        ('حاوية مقياس الطلاقة', 'paneFluency_pacer'),
+        ('تبويب هرم الجمل', 'tabFluency_pyramid'),
+        ('حاوية هرم الجمل', 'paneFluency_pyramid'),
+        ('تبويب جدار الإتقان والتقرير', 'tabFluency_mastery'),
+        ('حاوية جدار الإتقان والتقرير', 'paneFluency_mastery')
+    ]
+    for sf_title, sf_id in sf_elements:
+        if sf_id not in dom_ids:
+            errors.append(f"عنصر مختبر القراءة السريعة {sf_title} ({sf_id}) مفقود!")
+    if not any("عنصر مختبر القراءة السريعة" in e for e in errors):
+        successes.append(f"كافة عناصر مختبر القراءة السريعة والطلاقة البصرية ({len(sf_elements)} عنصراً) متكاملة بنسبة 100%.")
+
+    if 'SightFluencyLab.openModal' not in top_html:
+        errors.append("ربط SightFluencyLab.openModal مفقود في مركز الأدوات بشريط التطبيق العلوي!")
+    modals_txt = open(os.path.join(BASE_DIR, 'js', 'core', 'modals.js'), encoding='utf-8').read()
+    if 'sightFluencyModal' not in modals_txt or 'SightFluencyLab.closeModal' not in modals_txt:
+        errors.append("إغلاق sightFluencyModal عبر الخلفية ومفتاح Escape غير مفعّل في js/core/modals.js!")
+    sw_txt = open(os.path.join(BASE_DIR, 'sw.js'), encoding='utf-8').read()
+    if './css/sight-fluency.css' not in sw_txt or './js/core/sight-fluency.js' not in sw_txt:
+        errors.append("أصول مختبر القراءة السريعة مفقودة من ASSETS_TO_CACHE في sw.js!")
+    bstd_txt = open(os.path.join(BASE_DIR, 'tools', 'build_standalone.py'), encoding='utf-8').read()
+    if 'css/sight-fluency.css' not in bstd_txt or 'js/core/sight-fluency.js' not in bstd_txt:
+        errors.append("أصول مختبر القراءة السريعة مفقودة من tools/build_standalone.py!")
+
+    sf_path = os.path.join(BASE_DIR, 'js', 'core', 'sight-fluency.js')
+    with open(sf_path, 'r', encoding='utf-8') as f:
+        sf_txt = f.read()
+    sf_audio_keys = set(re.findall(r"audioKey:\s*'([^']+)'", sf_txt))
+    sf_audio_keys.add('lam_correct')
+    sf_missing_audio = [
+        k for k in sorted(sf_audio_keys)
+        if not (os.path.exists(os.path.join(BASE_DIR, 'audio', f"{k}.mp3")) and os.path.getsize(os.path.join(BASE_DIR, 'audio', f"{k}.mp3")) >= 2500)
+    ]
+    if sf_missing_audio:
+        errors.append(f"مفاتيح صوتية مفقودة أو غير صالحة في sight-fluency.js: {sf_missing_audio}")
+    else:
+        successes.append(f"كافة المفاتيح الصوتية في sight-fluency.js ({len(sf_audio_keys)} مفتاحاً) متوفرة على القرص وبحجم >= 2500 بايت 100%.")
+
     # 8 ف. فحص تكامل الحزم التنفيذية المستقلة للإصدار v3.65 وبصماتها الرقمية
     print("\n--- فحص تكامل الحزم التنفيذية المستقلة (v3.65) وبصماتها SHA-256 ---")
     import hashlib
@@ -686,7 +736,7 @@ def run_integration_audit():
         'css/lessons-unit3.css', 'css/lessons-unit4.css', 'css/lessons-unit5.css',
         'css/lessons-unit6.css', 'css/evaluation.css', 'css/enrichment.css',
         'css/blackboard.css', 'css/games.css', 'css/gamification.css', 'css/teacher-dashboard.css',
-        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/reading-anatomy.css', 'css/dark-mode.css'
+        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/reading-anatomy.css', 'css/sight-fluency.css', 'css/dark-mode.css'
     ]
     for cf in css_files:
         if cf not in index_html:
@@ -700,7 +750,7 @@ def run_integration_audit():
         'js/core/evaluation.js', 'js/core/enrichment.js', 'js/core/blackboard.js',
         'js/core/games.js', 'js/core/gamification.js', 'js/core/teacher-dashboard.js',
         'js/core/classroom-sync.js', 'js/core/classroom-quiz.js', 'js/core/interactive-guide.js',
-        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/core/reading-anatomy.js', 'js/app.js'
+        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/core/reading-anatomy.js', 'js/core/sight-fluency.js', 'js/app.js'
     ]
     for cs in core_scripts:
         if cs not in index_html:
@@ -746,6 +796,8 @@ def run_integration_audit():
         ('js/core/student-profiles.js', open(os.path.join(BASE_DIR, 'js', 'core', 'student-profiles.js'), encoding='utf-8').read()),
         ('css/reading-anatomy.css', open(os.path.join(BASE_DIR, 'css', 'reading-anatomy.css'), encoding='utf-8').read()),
         ('js/core/reading-anatomy.js', open(os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js'), encoding='utf-8').read()),
+        ('css/sight-fluency.css', open(os.path.join(BASE_DIR, 'css', 'sight-fluency.css'), encoding='utf-8').read()),
+        ('js/core/sight-fluency.js', open(os.path.join(BASE_DIR, 'js', 'core', 'sight-fluency.js'), encoding='utf-8').read()),
         ('js/core/ai-bridge.js', open(os.path.join(BASE_DIR, 'js', 'core', 'ai-bridge.js'), encoding='utf-8').read()),
         ('css/dark-mode.css', open(os.path.join(BASE_DIR, 'css', 'dark-mode.css'), encoding='utf-8').read()),
         ('js/core/theme.js', open(os.path.join(BASE_DIR, 'js', 'core', 'theme.js'), encoding='utf-8').read()),

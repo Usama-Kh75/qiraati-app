@@ -1,9 +1,9 @@
 ﻿// عامل الخدمة لمنصة قراءتي التفاعلية الذكية (PWA Service Worker)
 // إعداد وتطوير: المهندس أسامة خليل هاشم
-// الإصدار: v3.65 (تدقيق التكامل الشامل واختبار تجربة المستخدم لمختبر تشريح الكلمات التفاعلي والحزم المستقلة - كاش PWA إلى v95)
+// الإصدار: v3.66 (إضافة مختبر القراءة السريعة والطلاقة البصرية Sight Words & Reading Fluency Lab - كاش PWA إلى v96)
 
 const APP = 'qiraati-smart';
-const CACHE_NAME = 'qiraati-smart-v95';
+const CACHE_NAME = 'qiraati-smart-v96';
 
 // الهيكل الأساسي للتطبيق (App Shell) لتشغيل فوري ودعم العمل دون إنترنت
 const ASSETS_TO_CACHE = [
@@ -48,6 +48,7 @@ const ASSETS_TO_CACHE = [
   './css/story-studio.css',
   './css/student-profiles.css',
   './css/reading-anatomy.css',
+  './css/sight-fluency.css',
   './css/dark-mode.css',
   './js/core/ai-bridge.js',
   './js/core/theme.js',
@@ -73,6 +74,7 @@ const ASSETS_TO_CACHE = [
   './js/core/story-studio.js',
   './js/core/student-profiles.js',
   './js/core/reading-anatomy.js',
+  './js/core/sight-fluency.js',
   './js/lessons/prep.js',
   './js/lessons/unit1.js',
   './js/lessons/unit2.js',

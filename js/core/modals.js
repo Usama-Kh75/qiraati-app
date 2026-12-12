@@ -115,6 +115,8 @@
                 closeBookPageModal();
             } else if (targetId === 'readingAnatomyModal' && window.ReadingAnatomyEngine && typeof window.ReadingAnatomyEngine.closeModal === 'function') {
                 window.ReadingAnatomyEngine.closeModal();
+            } else if (targetId === 'sightFluencyModal' && window.SightFluencyLab && typeof window.SightFluencyLab.closeModal === 'function') {
+                window.SightFluencyLab.closeModal();
             } else {
                 e.target.style.display = 'none';
             }
@@ -149,6 +151,8 @@
                 if (bpm && bpm.style.display !== 'none') { bpm.style.display = 'none'; return; }
                 const ram = document.getElementById('readingAnatomyModal');
                 if (ram && ram.style.display !== 'none' && window.ReadingAnatomyEngine && typeof window.ReadingAnatomyEngine.closeModal === 'function') { window.ReadingAnatomyEngine.closeModal(); return; }
+                const sfm = document.getElementById('sightFluencyModal');
+                if (sfm && sfm.style.display !== 'none' && window.SightFluencyLab && typeof window.SightFluencyLab.closeModal === 'function') { window.SightFluencyLab.closeModal(); return; }
             }
         });
 

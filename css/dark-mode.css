@@ -331,16 +331,22 @@ html[data-theme="dark"] .sidebar-eval-card,
 html[data-theme="dark"] .sidebar-gamification-card,
 html[data-theme="dark"] .sidebar-enrichment-card,
 html[data-theme="dark"] .sidebar-blackboard-card,
-html[data-theme="dark"] .sidebar-games-card {
+html[data-theme="dark"] .sidebar-games-card,
+html[data-theme="dark"] .sidebar-fluency-card {
     background: #172238 !important;
     border-color: #2d4066 !important;
     color: #e2e8f0 !important;
 }
 
+html[data-theme="dark"] .sidebar-fluency-title {
+    color: #fdba74 !important;
+}
+
 html[data-theme="dark"] .sidebar-gamification-mini-btn,
 html[data-theme="dark"] .sidebar-enrich-mini-btn,
 html[data-theme="dark"] .sidebar-bb-mini-btn,
-html[data-theme="dark"] .sidebar-games-mini-btn {
+html[data-theme="dark"] .sidebar-games-mini-btn,
+html[data-theme="dark"] .sidebar-fluency-mini-btn {
     background: #0f172a !important;
     border-color: #334155 !important;
     color: #e2e8f0 !important;

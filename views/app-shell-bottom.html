@@ -6408,6 +6408,49 @@
         </div>
     </div>
 
+    <!-- ===============================================
+         نافذة مختبر القراءة السريعة والطلاقة البصرية (Sight Words & Fluency Lab Modal)
+         إعداد وتطوير: المهندس أسامة خليل هاشم
+    ================================================ -->
+    <div class="modal-backdrop" id="sightFluencyModal" style="display: none;" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-box sf-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header sf-modal-header">
+                <div class="modal-title-group">
+                    <span style="font-size: 1.65rem;">⚡</span>
+                    <div>
+                        <div style="font-weight: 900; font-size: 1.15rem;">مختبر القراءة السريعة والطلاقة البصرية — الأول الابتدائي</div>
+                        <div style="font-size: 0.8rem; opacity: 0.94;">وميض الكلمات البصرية • سباق الدقيقة • مقياس الطلاقة WPM • هرم الجمل</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="sf-header-stats-pill" id="sfHeaderBadgeStats"></div>
+                    <button class="modal-close-btn" onclick="SightFluencyLab.closeModal()" title="إغلاق" style="color: white;">&times;</button>
+                </div>
+            </div>
+
+            <div class="modal-body sf-modal-body" dir="rtl">
+                <div class="sf-tabs-bar" role="tablist" aria-label="أقسام مختبر القراءة السريعة">
+                    <button type="button" class="sf-tab-btn active" id="tabFluency_flash" onclick="SightFluencyLab.switchTab('flash')">⚡ وميض الكلمات</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_sprint" onclick="SightFluencyLab.switchTab('sprint')">⏱️ سباق الدقيقة</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_pacer" onclick="SightFluencyLab.switchTab('pacer')">📖 مقياس الطلاقة WPM</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_pyramid" onclick="SightFluencyLab.switchTab('pyramid')">🔺 هرم الجمل</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_mastery" onclick="SightFluencyLab.switchTab('mastery')">🏆 جدار الإتقان والتقرير</button>
+                </div>
+
+                <div id="paneFluency_flash" class="sf-tab-pane active"></div>
+                <div id="paneFluency_sprint" class="sf-tab-pane"></div>
+                <div id="paneFluency_pacer" class="sf-tab-pane"></div>
+                <div id="paneFluency_pyramid" class="sf-tab-pane"></div>
+                <div id="paneFluency_mastery" class="sf-tab-pane"></div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="footer-credit">مختبر القراءة السريعة والطلاقة البصرية • إعداد المهندس أسامة خليل هاشم</div>
+                <button class="btn-modal-close" onclick="SightFluencyLab.closeModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <!-- استدعاء قواعد البيانات المنهجية والصوتية - إعداد المهندس أسامة خليل هاشم -->
     <script>
       // تحميل قواعد الصوتيات المضمنة ديناميكياً فقط عند فتح ملف index.html محلياً بدون خادم (file://)
@@ -6446,6 +6489,7 @@
     <script defer src="js/core/story-studio.js"></script>
     <script defer src="js/core/student-profiles.js"></script>
     <script defer src="js/core/reading-anatomy.js"></script>
+    <script defer src="js/core/sight-fluency.js"></script>
     <script defer src="js/lessons/prep.js"></script>
     <script defer src="js/lessons/unit1.js"></script>
     <script defer src="js/lessons/unit2.js"></script>

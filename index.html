@@ -72,6 +72,7 @@
     <link rel="stylesheet" href="css/story-studio.css">
     <link rel="stylesheet" href="css/student-profiles.css">
     <link rel="stylesheet" href="css/reading-anatomy.css">
+    <link rel="stylesheet" href="css/sight-fluency.css">
     <link rel="stylesheet" href="css/dark-mode.css">
 
 </head>
@@ -94,7 +95,7 @@
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span>قراءتي التفاعلية الذكية</span>
-                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.65: إضافة مختبر تشريح الكلمات التفاعلي (Reading Anatomy) لدروس القراءة الـ 46 بسحب الحروف الناقصة، الحركات، قطار المقاطع، الفرز بالسحب، وتحدي النجوم وتحديث وبناء الحزم التنفيذية المستقلة مع ترقية كاش PWA إلى v95">v3.65</span>
+                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.66: إضافة مختبر القراءة السريعة والطلاقة البصرية (Sight Words & Reading Fluency Lab) لـ 66 كلمة بصرية و10 نصوص طلاقة وسباق الدقيقة وهرم الجمل وتقرير الطلاقة A4 مع ترقية كاش PWA إلى v96">v3.66</span>
                         </div>
                         <div class="brand-author" style="font-size: 0.76rem; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: 0.01em;">
                             إعداد المهندس أسامة خليل هاشم
@@ -194,6 +195,13 @@
                                         <div class="mega-item-content">
                                             <span class="mega-item-title">مختبر تشريح الكلمات التفاعلي</span>
                                             <span class="mega-item-desc">سحب الحروف الناقصة، الحركات، وقطار المقاطع</span>
+                                        </div>
+                                    </button>
+                                    <button class="mega-item" onclick="SightFluencyLab.openModal('flash'); closeToolsHub();">
+                                        <span class="mega-item-icon">⚡</span>
+                                        <div class="mega-item-content">
+                                            <span class="mega-item-title">مختبر القراءة السريعة والطلاقة البصرية</span>
+                                            <span class="mega-item-desc">وميض الكلمات البصرية، سباق الدقيقة، وقياس الطلاقة WPM</span>
                                         </div>
                                     </button>
                                     <button class="mega-item" onclick="openGamesModal('wheel'); closeToolsHub();">
@@ -742,6 +750,30 @@
                             </button>
                             <button class="sidebar-anatomy-mini-btn" onclick="ReadingAnatomyEngine.quickLaunch('explore')" title="استكشاف أجزاء الكلمة وحروفها">
                                 <span>🔍</span> <span>استكشف الكلمة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة مختبر القراءة السريعة والطلاقة البصرية في القائمة الجانبية -->
+                    <div class="sidebar-fluency-card" id="sidebarSightFluencyCard" onclick="SightFluencyLab.openModal('flash')" title="مختبر القراءة السريعة والطلاقة البصرية للصف الأول الابتدائي">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span class="sidebar-fluency-title">
+                                <span>⚡</span> <span>القراءة السريعة والطلاقة</span>
+                            </span>
+                            <span class="sidebar-fluency-badge">جديد</span>
+                        </div>
+                        <div class="sidebar-fluency-grid" onclick="event.stopPropagation()">
+                            <button class="sidebar-fluency-mini-btn" onclick="SightFluencyLab.quickLaunch('flash')" title="تدريب وميض الكلمات البصرية">
+                                <span>⚡</span> <span>وميض الكلمات</span>
+                            </button>
+                            <button class="sidebar-fluency-mini-btn" onclick="SightFluencyLab.quickLaunch('sprint')" title="سباق الدقيقة الواحدة للطلاقة">
+                                <span>⏱️</span> <span>سباق الدقيقة</span>
+                            </button>
+                            <button class="sidebar-fluency-mini-btn" onclick="SightFluencyLab.quickLaunch('pacer')" title="مقياس الطلاقة والمسار الضوئي WPM">
+                                <span>📖</span> <span>مقياس الطلاقة</span>
+                            </button>
+                            <button class="sidebar-fluency-mini-btn" onclick="SightFluencyLab.quickLaunch('pyramid')" title="هرم الجمل المتدرج">
+                                <span>🔺</span> <span>هرم الجمل</span>
                             </button>
                         </div>
                     </div>
@@ -7270,6 +7302,49 @@
         </div>
     </div>
 
+    <!-- ===============================================
+         نافذة مختبر القراءة السريعة والطلاقة البصرية (Sight Words & Fluency Lab Modal)
+         إعداد وتطوير: المهندس أسامة خليل هاشم
+    ================================================ -->
+    <div class="modal-backdrop" id="sightFluencyModal" style="display: none;" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-box sf-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header sf-modal-header">
+                <div class="modal-title-group">
+                    <span style="font-size: 1.65rem;">⚡</span>
+                    <div>
+                        <div style="font-weight: 900; font-size: 1.15rem;">مختبر القراءة السريعة والطلاقة البصرية — الأول الابتدائي</div>
+                        <div style="font-size: 0.8rem; opacity: 0.94;">وميض الكلمات البصرية • سباق الدقيقة • مقياس الطلاقة WPM • هرم الجمل</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="sf-header-stats-pill" id="sfHeaderBadgeStats"></div>
+                    <button class="modal-close-btn" onclick="SightFluencyLab.closeModal()" title="إغلاق" style="color: white;">&times;</button>
+                </div>
+            </div>
+
+            <div class="modal-body sf-modal-body" dir="rtl">
+                <div class="sf-tabs-bar" role="tablist" aria-label="أقسام مختبر القراءة السريعة">
+                    <button type="button" class="sf-tab-btn active" id="tabFluency_flash" onclick="SightFluencyLab.switchTab('flash')">⚡ وميض الكلمات</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_sprint" onclick="SightFluencyLab.switchTab('sprint')">⏱️ سباق الدقيقة</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_pacer" onclick="SightFluencyLab.switchTab('pacer')">📖 مقياس الطلاقة WPM</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_pyramid" onclick="SightFluencyLab.switchTab('pyramid')">🔺 هرم الجمل</button>
+                    <button type="button" class="sf-tab-btn" id="tabFluency_mastery" onclick="SightFluencyLab.switchTab('mastery')">🏆 جدار الإتقان والتقرير</button>
+                </div>
+
+                <div id="paneFluency_flash" class="sf-tab-pane active"></div>
+                <div id="paneFluency_sprint" class="sf-tab-pane"></div>
+                <div id="paneFluency_pacer" class="sf-tab-pane"></div>
+                <div id="paneFluency_pyramid" class="sf-tab-pane"></div>
+                <div id="paneFluency_mastery" class="sf-tab-pane"></div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="footer-credit">مختبر القراءة السريعة والطلاقة البصرية • إعداد المهندس أسامة خليل هاشم</div>
+                <button class="btn-modal-close" onclick="SightFluencyLab.closeModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <!-- استدعاء قواعد البيانات المنهجية والصوتية - إعداد المهندس أسامة خليل هاشم -->
     <script>
       // تحميل قواعد الصوتيات المضمنة ديناميكياً فقط عند فتح ملف index.html محلياً بدون خادم (file://)
@@ -7308,6 +7383,7 @@
     <script defer src="js/core/story-studio.js"></script>
     <script defer src="js/core/student-profiles.js"></script>
     <script defer src="js/core/reading-anatomy.js"></script>
+    <script defer src="js/core/sight-fluency.js"></script>
     <script defer src="js/lessons/prep.js"></script>
     <script defer src="js/lessons/unit1.js"></script>
     <script defer src="js/lessons/unit2.js"></script>

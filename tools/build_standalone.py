@@ -121,6 +121,7 @@ def build_standalone():
         'css/story-studio.css',
         'css/student-profiles.css',
         'css/reading-anatomy.css',
+        'css/sight-fluency.css',
         'css/dark-mode.css'
     ]
 
@@ -267,6 +268,7 @@ def build_standalone():
         'js/core/story-studio.js',
         'js/core/student-profiles.js',
         'js/core/reading-anatomy.js',
+        'js/core/sight-fluency.js',
         'js/lessons/prep.js',
         'js/lessons/unit1.js',
         'js/lessons/unit2.js',
