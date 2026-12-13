@@ -891,7 +891,7 @@
         }
 
         if (window.mascotSpeak) {
-            window.mascotSpeak(`تلميح: ${q.hint || 'اقرأ الكلمة بتمهل'}`, 'mascot_hint');
+            window.mascotSpeak(`تلميح: ${q.hint || 'اقرأ الكلمة بتمهل'}`, null);
         }
     };
 
@@ -994,7 +994,7 @@
         if (!b) return;
 
         if (window.mascotSpeak) {
-            window.mascotSpeak(`مبارك يا بطل! فزت بـ: (${b.title})!`, 'lam_correct');
+            window.mascotSpeak(`مبارك يا بطل! فزت بـ: (${b.title})!`, 'faseeh_encourage_super');
         }
     }
 
@@ -1057,11 +1057,11 @@
         if (isUnlocked) {
             playStarChimeSFX();
             if (window.mascotSpeak) {
-                window.mascotSpeak(`وسام الفخر: ${title}! ${desc}`, 'lam_correct');
+                window.mascotSpeak(`وسام الفخر: ${title}! ${desc}`, null);
             }
         } else {
             if (window.mascotSpeak) {
-                window.mascotSpeak(`هذا الوسام بانتظارك: ${title}! ${desc}`, 'mascot_hint');
+                window.mascotSpeak(`هذا الوسام بانتظارك: ${title}! ${desc}`, null);
             }
         }
     };

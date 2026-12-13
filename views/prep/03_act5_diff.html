@@ -16,9 +16,13 @@
 
                         <svg class="svg-overlay-5diff" viewBox="0 0 1120 860">
 
-                            <!-- دائرة القلمين المتشابهين -->
+                            <!-- دوائر الأقلام الثلاثة المتشابهة -->
 
                             <ellipse id="circle-diff-pencils" class="diff-circle-path" cx="815" cy="415" rx="90" ry="48" stroke="#16a34a" />
+
+                            <ellipse id="circle-diff-pencils1" class="diff-circle-path" cx="672" cy="245" rx="90" ry="48" stroke="#16a34a" />
+
+                            <ellipse id="circle-diff-pencils2" class="diff-circle-path" cx="835" cy="305" rx="90" ry="48" stroke="#16a34a" />
 
                             <!-- دائرة الدجاجة المتشابهة -->
 
@@ -34,15 +38,15 @@
 
                         </svg>
 
-                        <!-- الأقلام (المتشابه) -->
+                        <!-- الأقلام (المتشابه: ٣ مجموعات من ٣ أقلام، والمختلف: قلم واحد) -->
 
-                        <div class="hotspot-diff spot-pencils-match" onclick="clickDiffItem('pencils_match')" title="انقر على القلمين المتشابهين"></div>
+                        <div class="hotspot-diff spot-pencils-match" onclick="clickDiffItem('pencils_match', 'circle-diff-pencils')" title="انقر على الأقلام الثلاثة المتشابهة"></div>
 
-                        <div class="hotspot-diff spot-pencils-other1" onclick="clickDiffItem('pencils_wrong')"></div>
+                        <div class="hotspot-diff spot-pencils-other1" onclick="clickDiffItem('pencils_match', 'circle-diff-pencils1')" title="انقر على الأقلام الثلاثة المتشابهة"></div>
 
-                        <div class="hotspot-diff spot-pencils-other2" onclick="clickDiffItem('pencils_wrong')"></div>
+                        <div class="hotspot-diff spot-pencils-other2" onclick="clickDiffItem('pencils_match', 'circle-diff-pencils2')" title="انقر على الأقلام الثلاثة المتشابهة"></div>
 
-                        <div class="hotspot-diff spot-pencils-other3" onclick="clickDiffItem('pencils_wrong')"></div>
+                        <div class="hotspot-diff spot-pencils-other3" onclick="clickDiffItem('pencils_wrong')" title="هذا قلم واحد مختلف"></div>
 
                         <!-- الطيور (المتشابه) -->
 

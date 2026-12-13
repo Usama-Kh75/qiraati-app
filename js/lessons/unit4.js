@@ -24,14 +24,14 @@
         } else if (stationNum === 2) {
             mascotSpeak('الْمُحَادَثَةُ وَالتَّعْبِيرُ الشَّفَوِيّ! كَيْفَ نُحَافِظُ عَلَى صِحَّتِنَا وَنَظَافَةِ مَدْرَسَتِنَا وَبِيئَتِنَا؟ اِضْغَطْ عَلَى الْبِطَاقَاتِ!', 'unit4_talk_health');
         } else if (stationNum === 3) {
-            mascotSpeak('تَحَدِّي السُّلُوكِيَّاتِ الصِّحِّيَّةِ وَالْبِيئِيَّة! اِخْتَبِرْ مَعْلُومَاتِكَ وَسَاعِدْ فَصِيحَ فِي اخْتِيَارِ الْعَادَاتِ السَّلِيمَة!', 'letter_h_quiz_intro');
+            mascotSpeak('تَحَدِّي السُّلُوكِيَّاتِ الصِّحِّيَّةِ وَالْبِيئِيَّة! اِخْتَبِرْ مَعْلُومَاتِكَ وَسَاعِدْ فَصِيحَ فِي اخْتِيَارِ الْعَادَاتِ السَّلِيمَة!', 'unit4_habits_intro');
         }
     };
 
     window.playUnit4Story = function(type) {
         mascotCelebrates();
         if (type === 'full') {
-            mascotSpeak('اِسْتَمِعْ لِقِصَّةِ صِحَّتِي وَبِيئَتِي كَامِلَةً مَعَ الْمُعَلِّمَةِ رَنَا الفَصِيحَة:', 'unit4_intro_story_full');
+            mascotSpeak('اِسْتَمِعْ لِقِصَّةِ صِحَّتِي وَبِيئَتِي كَامِلَةً مَعَ فَصِيحٍ:', 'unit4_intro_story_full');
         } else if (type === 'welcome') {
             mascotSpeak('تَرْحِيبُ فَصِيح بِالْوَحْدَةِ الرَّابِعَة:', 'unit4_intro_welcome');
         } else if (type === 'health') {
@@ -48,14 +48,12 @@
             mascotCelebrates();
             btn.style.borderColor = '#10b981';
             btn.style.background = '#ecfdf5';
-            playAudio('letter_h_correct');
-            mascotSpeak(`عَادَةٌ صِحِّيَّةٌ مُمْتَازَة: <b>${item}</b>! صِحَّتُنَا أَمَانَةٌ وَنَظَافَتُنَا قُوَّة!`, 'letter_h_correct');
+            mascotSpeak(`عَادَةٌ صِحِّيَّةٌ مُمْتَازَة: <b>${item}</b>! صِحَّتُنَا أَمَانَةٌ وَنَظَافَتُنَا قُوَّة!`, 'unit4_habit_healthy');
         } else {
             mascotThinks();
             btn.style.borderColor = '#ef4444';
             btn.style.background = '#fef2f2';
-            playAudio('letter_h_wrong');
-            mascotSpeak(`انْتَبِهْ يَا بَطَل! <b>${item}</b> عَادَةٌ غَيْرُ صِحِّيَّةٍ وَتَضُرُّ بِالْجِسْمِ وَالْبِيئَة!`, 'letter_h_wrong');
+            mascotSpeak(`انْتَبِهْ يَا بَطَل! <b>${item}</b> عَادَةٌ غَيْرُ صِحِّيَّةٍ وَتَضُرُّ بِالْجِسْمِ وَالْبِيئَة!`, 'unit4_habit_unhealthy');
         }
     };
 
@@ -205,7 +203,7 @@
         } else if (tabName === 'fallaah') {
             mascotSpeak('نَصُّ قِرَاءَةِ (صَلَاح فَلَّاح) التُّرَاثِيِّ الْأَصِيل: صَلَاحٌ فَلَّاحٌ عِنْدَهُ حَقْلٌ يَزْرَعُ فِيهِ الْقَمْح!', 'letter_h_read_fallaah_full');
         } else if (tabName === 'book') {
-            mascotSpeak('نُصُوصُ كِتَابِ الْقِرَاءَةِ الْجَدِيدِ ص ٧٤: يُطْعِمُ حَسَنٌ حَمَامًا، نَرْفُقُ بِحَمَامِنَا وَلَنْ نَحْبِسَ حَيَوَانًا!', 'letter_h_read_book_full');
+            mascotSpeak('نُصُوصُ كِتَابِ الْقِرَاءَةِ الْجَدِيدِ ص ٧٤: يُطْعِمُ حَسَنٌ حَمَامًا، نَرْفُقُ بِحَمَامِنَا وَلَا نَحْبِسُ حَيَوَانًا!', 'letter_h_read_book_full');
         }
     };
 
@@ -388,13 +386,11 @@
             mascotCelebrates();
             btn.style.borderColor = '#059669';
             btn.style.background = '#ecfdf5';
-            playAudio('letter_h_correct');
             mascotSpeak('أَحْسَنْتَ يَا بَطَل! إِجَابَةٌ صَحِيحَةٌ وَعَبْقَرِيَّة!', 'letter_h_correct');
         } else {
             mascotThinks();
             btn.style.borderColor = '#ef4444';
             btn.style.background = '#fef2f2';
-            playAudio('letter_h_wrong');
             mascotSpeak('حَاوِلْ مَرَّةً أُخْرَى، رَكِّزْ جَيِّداً فِي صَوْتِ الْحَاءِ وَمَوْضِعِهِ!', 'letter_h_wrong');
         }
     };
@@ -462,6 +458,7 @@
             'misht': 'letter_sh_word_misht',
             'mishaal': 'letter_sh_word_mishaal',
             'minshaar': 'letter_sh_word_minshaar',
+            'farash': 'letter_sh_word_farash',
             'farashah': 'letter_sh_word_farashah',
             'sheereen': 'letter_sh_word_sheereen',
             'ward': 'letter_sh_word_ward',
@@ -720,13 +717,11 @@
             mascotCelebrates();
             btn.style.borderColor = '#d97706';
             btn.style.background = '#fffbeb';
-            playAudio('letter_sh_correct');
             mascotSpeak('أَحْسَنْتَ يَا بَطَل! إِجَابَةٌ صَحِيحَةٌ وَعَبْقَرِيَّة!', 'letter_sh_correct');
         } else {
             mascotThinks();
             btn.style.borderColor = '#ef4444';
             btn.style.background = '#fef2f2';
-            playAudio('letter_sh_wrong');
             mascotSpeak('حَاوِلْ مَرَّةً أُخْرَى، رَكِّزْ جَيِّداً فِي صَوْتِ الشِّينِ وَمَوْضِعِهِ!', 'letter_sh_wrong');
         }
     };
@@ -1059,13 +1054,11 @@
             mascotCelebrates();
             btn.style.borderColor = '#059669';
             btn.style.background = '#f0fdf4';
-            playAudio('letter_z_correct');
             mascotSpeak('أَحْسَنْتَ يَا بَطَل! إِجَابَةٌ صَحِيحَةٌ وَعَبْقَرِيَّة!', 'letter_z_correct');
         } else {
             mascotThinks();
             btn.style.borderColor = '#ef4444';
             btn.style.background = '#fef2f2';
-            playAudio('letter_z_wrong');
             mascotSpeak('حَاوِلْ مَرَّةً أُخْرَى، رَكِّزْ جَيِّداً فِي صَوْتِ الزَّايِ وَمَوْضِعِهِ!', 'letter_z_wrong');
         }
     };
@@ -1247,7 +1240,7 @@
             if (farajTab) farajTab.style.display = 'none';
             if (btnBook) { btnBook.classList.add('active'); btnBook.style.background = '#7c3aed'; btnBook.style.color = '#ffffff'; }
             if (btnFaraj) { btnFaraj.classList.remove('active'); btnFaraj.style.background = '#ede9fe'; btnFaraj.style.color = '#5b21b6'; }
-            mascotSpeak('نَقْرَأُ نَصَّ الْكِتَابِ الْمَدْرَسِيِّ ص ٨٣: تَعْبُرُ جَنَى شَارِعَنَا!', 'letter_j_read_intro');
+            mascotSpeak('نَقْرَأُ نَصَّ الْكِتَابِ الْمَدْرَسِيِّ ص ٨٣: تَعْبُرُ جَنَى شَارِعَنَا!', 'letter_j_read_book_full');
         } else {
             if (bookTab) bookTab.style.display = 'none';
             if (farajTab) farajTab.style.display = 'block';
@@ -1412,13 +1405,11 @@
             mascotCelebrates();
             btn.style.borderColor = '#7c3aed';
             btn.style.background = '#faf5ff';
-            playAudio('letter_j_correct');
             mascotSpeak('أَحْسَنْتَ يَا بَطَل! إِجَابَةٌ صَحِيحَةٌ وَعَبْقَرِيَّة!', 'letter_j_correct');
         } else {
             mascotThinks();
             btn.style.borderColor = '#ef4444';
             btn.style.background = '#fef2f2';
-            playAudio('letter_j_wrong');
             mascotSpeak('حَاوِلْ مَرَّةً أُخْرَى، رَكِّزْ جَيِّداً فِي صَوْتِ الْجِيمِ وَمَوْضِعِهِ!', 'letter_j_wrong');
         }
     };
@@ -1594,7 +1585,7 @@
             if (btnBook) { btnBook.classList.add('active'); btnBook.style.background = '#0284c7'; btnBook.style.color = '#ffffff'; }
             if (btnSaba) { btnSaba.classList.remove('active'); btnSaba.style.background = '#e0f2fe'; btnSaba.style.color = '#0369a1'; }
             if (btnWaqqas) { btnWaqqas.classList.remove('active'); btnWaqqas.style.background = '#e0f2fe'; btnWaqqas.style.color = '#0369a1'; }
-            mascotSpeak('نَقْرَأُ نَصَّ الْكِتَابِ الْمَدْرَسِيِّ ص ٨٦: صَادِقٌ يَقُولُ!', 'letter_sad_read_intro');
+            mascotSpeak('نَقْرَأُ نَصَّ الْكِتَابِ الْمَدْرَسِيِّ ص ٨٦: صَادِقٌ يَقُولُ!', 'letter_sad_read_book_full');
         } else if (tabId === 'saba') {
             if (bookTab) bookTab.style.display = 'none';
             if (sabaTab) sabaTab.style.display = 'block';
@@ -1794,13 +1785,11 @@
             mascotCelebrates();
             btn.style.borderColor = '#0284c7';
             btn.style.background = '#f0f9ff';
-            playAudio('letter_sad_correct');
             mascotSpeak('أَحْسَنْتَ يَا بَطَل! إِجَابَةٌ صَحِيحَةٌ وَعَبْقَرِيَّة!', 'letter_sad_correct');
         } else {
             mascotThinks();
             btn.style.borderColor = '#ef4444';
             btn.style.background = '#fef2f2';
-            playAudio('letter_sad_wrong');
             mascotSpeak('حَاوِلْ مَرَّةً أُخْرَى، رَكِّزْ جَيِّداً فِي صَوْتِ الصَّادِ وَتَنْوِينِ الْكَسْرِ!', 'letter_sad_wrong');
         }
     };

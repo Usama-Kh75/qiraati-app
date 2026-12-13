@@ -1863,7 +1863,7 @@
                     awardStars(stars);
                     playSfx('fanfare');
                     if (typeof window.mascotSpeak === 'function') {
-                        window.mascotSpeak(`رائع يا بطل! حصلت على ${q.score} من ${q.questions.length} في تحدي المعجم المصور!`, 'lam_correct');
+                        window.mascotSpeak(`رائع يا بطل! حصلت على ${q.score} من ${q.questions.length} في تحدي المعجم المصور!`, 'faseeh_encourage_super');
                     }
                 }
                 renderQuizTab();

@@ -30,12 +30,12 @@
                         <!-- بطاقة مشهد دارنا الجميلة وعناصر حرف الراء -->
                         <div class="family-listen-card" style="border-color: #fcd34d;">
                             <div style="font-weight: 900; color: #b45309; font-size: 1.1rem; margin-bottom: 8px;">
-                                🏡 فِي دَارِنَا الْجَمِيلَة (عَنَاصِرُ حَرْفِ الرَّاءِ فِي الدَّارِ وَالْحَدِيقَة)
+                                🎨 فِي سَاحَةِ اللَّعِبِ وَالْمَرْسَمِ (عَنَاصِرُ حَرْفِ الرَّاءِ فِي الْكُرَةِ وَالرَّسْمِ وَالْمِدْرَسَة)
                             </div>
-                            <img loading="lazy" decoding="async" src="activity_r_scene.png" alt="مشهد دارنا الجميلة وحرف الراء" style="max-width: 650px; width: 100%; border-radius: 14px; border: 2px solid #fef3c7; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 10px; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="activity_r_scene.png" alt="مشهد حرف الراء في اللعب والرسم" style="max-width: 650px; width: 100%; border-radius: 14px; border: 2px solid #fef3c7; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 10px; object-fit: contain;">
                             <div>
                                 <button class="btn btn-teach" id="btnRSceneStory" onclick="playRSceneStory()">
-                                    <span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ دَارِنَا وَعَنَاصِرِ حَرْفِ الرَّاءِ</span>
+                                    <span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ الْمَشْهَدِ وَعَنَاصِرِ حَرْفِ الرَّاءِ</span>
                                 </button>
                             </div>
                         </div>
@@ -191,12 +191,12 @@
                                     <div class="word-chip-card" onclick="clickRItem('qarib')">
                                         <span style="font-size: 2rem;">⛵</span>
                                         <div style="font-weight: 900; color: #1e3a8a;">قَارِبُ</div>
-                                        <div style="font-size: 0.75rem; color: #d97706; font-weight: 800;">رَا (طويل)</div>
+                                        <div style="font-size: 0.75rem; color: #b45309; font-weight: 800;">رِ (قصير)</div>
                                     </div>
                                     <div class="word-chip-card" onclick="clickRItem('zurr')">
-                                        <span style="font-size: 2rem;">🔘</span>
-                                        <div style="font-weight: 900; color: #1e3a8a;">زِرُّ</div>
-                                        <div style="font-size: 0.75rem; color: #b45309; font-weight: 800;">رِ (قصير)</div>
+                                        <span style="font-size: 2rem;">🍚</span>
+                                        <div style="font-weight: 900; color: #1e3a8a;">رُزٌّ</div>
+                                        <div style="font-size: 0.75rem; color: #b45309; font-weight: 800;">رُ (قصير)</div>
                                     </div>
                                     <div class="word-chip-card" onclick="clickRItem('kharoof_vowel')">
                                         <span style="font-size: 2rem;">🐑</span>
@@ -274,10 +274,10 @@
                                     👏 نَشَاطُ ٥: أَقْرَأُ الْكَلِمَاتِ، ثُمَّ أُحَلِّلُهَا إِلَى مَقَاطِعِهَا (كتاب ص ٣٣)
                                 </div>
                                 <div style="display: flex; gap: 6px;">
-                                    <button class="btn btn-listen" style="padding: 4px 10px; font-size: 0.8rem;" onclick="setModelingMode('model')">
+                                    <button id="btnModeModelR" class="btn btn-listen active" style="padding: 4px 10px; font-size: 0.8rem;" onclick="setModelingMode('R', 'model')">
                                         <span>🎓 فَصِيح يُنَمْذِج</span>
                                     </button>
-                                    <button class="btn btn-teach" style="padding: 4px 10px; font-size: 0.8rem;" onclick="setModelingMode('alone')">
+                                    <button id="btnModeStudentR" class="btn btn-teach" style="padding: 4px 10px; font-size: 0.8rem;" onclick="setModelingMode('R', 'alone')">
                                         <span>⭐ أَنَا أُحَلِّلُ وَحْدِي</span>
                                     </button>
                                 </div>

@@ -562,10 +562,7 @@
 
     window.showBadgeDetails = function(badgeTitle, badgeDesc) {
         if (typeof mascotSpeak === 'function') {
-            mascotSpeak(`وسام التميز: <b>(${badgeTitle})</b>! ${badgeDesc} 🌟`, 'mascot_hint');
-        }
-        if (typeof playAudio === 'function') {
-            playAudio('lam_correct');
+            mascotSpeak(`وسام التميز: <b>(${badgeTitle})</b>! ${badgeDesc} 🌟`, null);
         }
     };
 

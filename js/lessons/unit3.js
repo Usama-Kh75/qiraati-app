@@ -21,7 +21,7 @@
             } else if (stationNum === 2) {
                 mascotSpeak('المحادثة والتعبير الشفهي! عبّروا عن ألعابكم المفضلة وكيف نرفق بالحيوانات ونطعم الطيور في وطننا!', 'unit3_talk_questions');
             } else if (stationNum === 3) {
-                mascotSpeak('تحدي الألعاب والحيوانات! ميزوا بين أسماء الألعاب والطيور، وتصفحوا صفحات الكتاب المدرسي!', 'unit3_talk_toys');
+                mascotSpeak('تحدي الألعاب والحيوانات! ميزوا بين أسماء الألعاب والطيور، وتصفحوا صفحات الكتاب المدرسي!', 'unit3_quiz_intro');
             }
         }
 
@@ -47,11 +47,19 @@
 
         function checkUnit3Quiz(type) {
             const fb = document.getElementById('unit3QuizFeedback');
-            mascotCelebrates();
-            playAudio('letter_ta_correct');
-            if (fb) {
-                fb.style.color = '#15803d';
-                fb.innerHTML = '🌟 أَحْسَنْتَ يَا عَبْقَرِيّ! إِجَابَةٌ صَحِيحَةٌ وَمُمَيَّزَةٌ!';
+            if (type === 'toy') {
+                mascotCelebrates();
+                playAudio('unit3_quiz_correct');
+                if (fb) {
+                    fb.style.color = '#15803d';
+                    fb.innerHTML = '🌟 أَحْسَنْتَ يَا عَبْقَرِيّ! الْكُرَةُ وَالْقِطَارُ مِنْ أَسْمَاءِ الْأَلْعَاب!';
+                }
+            } else {
+                playAudio('unit3_quiz_wrong');
+                if (fb) {
+                    fb.style.color = '#dc2626';
+                    fb.innerHTML = '❌ حَاوِلْ مَرَّةً أُخْرَى! الْبَطُّ وَالْبُلْبُلُ طُيُورٌ وَلَيْسَتْ أَلْعَاباً.';
+                }
             }
         }
 
@@ -495,7 +503,7 @@
                 playAudio('letter_f_reef_correct');
                 if (fb) {
                     fb.style.color = '#15803d';
-                    fb.innerHTML = '🎉 إِجَابَةٌ نَمُوذَجِيَّةٌ يَا بَطَل! (رِيفٌ) فِيهَا مَدُّ الْيَاءِ (فِيـ)!';
+                    fb.innerHTML = '🎉 إِجَابَةٌ نَمُوذَجِيَّةٌ يَا بَطَل! (مُفِيدٌ) فِيهَا مَدُّ الْيَاءِ مَعَ الْفَاءِ (فِيـ)!';
                 }
             } else {
                 playAudio('letter_f_reef_wrong');
@@ -1036,8 +1044,7 @@
                 fb.style.color = '#059669';
                 fb.innerHTML = '🎉 صَحِيحٌ يَا بَطَل! كَلِمَةُ (زَ<span style="color:#059669;">رَّا</span>ع) تَحْتَوِي عَلَى حَرْفِ الْعَيْنِ (ع) الْمُنْفَصِل!';
             } else {
-                mascotSpeaks('حَاوِلْ مَرَّةً أُخْرَى!');
-                playAudio('letter_ayn_salim_wrong');
+                mascotSpeak('حَاوِلْ مَرَّةً أُخْرَى!', 'letter_ayn_salim_wrong');
                 fb.style.color = '#dc2626';
                 fb.innerHTML = '❌ حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! ابْحَثْ عَنِ الْكَلِمَةِ الَّتِي تَسْمَعُ فِيهَا صَوْتَ (عْ)!';
             }

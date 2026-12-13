@@ -1637,7 +1637,7 @@
             awardStars(2);
             playSfx('fanfare');
             if (typeof window.mascotSpeak === 'function') {
-                window.mascotSpeak(`ممتاز! قرأت هرم «${item.title}» بطلاقة وبصر ثاقب!`, 'lam_correct');
+                window.mascotSpeak(`ممتاز! قرأت هرم «${item.title}» بطلاقة وبصر ثاقب!`, 'faseeh_encourage_super');
             }
             renderPyramidTab();
         };

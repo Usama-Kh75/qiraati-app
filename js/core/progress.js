@@ -380,12 +380,12 @@
                     window.mascotCelebrates();
                 }
                 if (typeof window.mascotSpeak === 'function') {
-                    window.mascotSpeak('أَحْسَنْتَ يَا بَطَل! تَمَّ حِفْظُ إِتْمَامِ الدَّرْسِ وَنِلْتَ <b>+5 نُجُوم</b> ذَهَبِيَّةٍ! ⭐🎉', 'lam_correct');
+                    window.mascotSpeak('أَحْسَنْتَ يَا بَطَل! تَمَّ حِفْظُ إِتْمَامِ الدَّرْسِ وَنِلْتَ <b>+5 نُجُوم</b> ذَهَبِيَّةٍ! ⭐🎉', 'faseeh_encourage_super');
                 } else if (typeof window.playAudio === 'function') {
-                    window.playAudio('lam_correct');
+                    window.playAudio('faseeh_encourage_super');
                 }
             } else if (typeof window.playAudio === 'function') {
-                window.playAudio('lam_correct');
+                window.playAudio('faseeh_encourage_super');
             }
         }
 

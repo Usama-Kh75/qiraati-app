@@ -118,7 +118,7 @@
                 }
                 const active = this.getActiveProfile();
                 if (window.mascotSpeak) {
-                    mascotSpeak(`أهلاً بك يا ${active.name}! مستعد لرحلة التعلم اليوم؟`, 'faseeh_encourage_super');
+                    mascotSpeak(`أهلاً بك يا ${active.name}! مستعد لرحلة التعلم اليوم؟`, null);
                 }
             }
         },
@@ -308,7 +308,7 @@
             const weakest = this.getWeakestLetters(3);
             const chars = weakest.map(w => w.letter).join(' و ');
             if (window.mascotSpeak) {
-                mascotSpeak(`رائع يا بطل! سنراجع معاً الحروف: ${chars} في دقيقتين لنتقنها 100%! استمع وكرر معي! 🌟`, 'faseeh_encourage_super');
+                mascotSpeak(`رائع يا بطل! سنراجع معاً الحروف: ${chars} في دقيقتين لنتقنها 100%! استمع وكرر معي! 🌟`, null);
             }
             if (window.VoiceCoach && typeof VoiceCoach.openModal === 'function') {
                 setTimeout(() => {
@@ -318,8 +318,20 @@
         },
 
         practiceLetter(letter) {
+            const phonemeMap = {
+                'أ': 'phoneme_pure_alif', 'ا': 'phoneme_pure_alif', 'ب': 'phoneme_pure_baa',
+                'ت': 'phoneme_pure_taa', 'ث': 'phoneme_pure_thaa', 'ج': 'phoneme_pure_jeem',
+                'ح': 'phoneme_pure_haa', 'خ': 'phoneme_pure_khaa', 'د': 'phoneme_pure_dal',
+                'ذ': 'phoneme_pure_dhal', 'ر': 'phoneme_pure_raa', 'ز': 'phoneme_pure_zay',
+                'س': 'phoneme_pure_seen', 'ش': 'phoneme_pure_sheen', 'ص': 'phoneme_pure_sad',
+                'ض': 'phoneme_pure_dhad', 'ط': 'phoneme_pure_ta', 'ظ': 'phoneme_pure_dha',
+                'ع': 'phoneme_pure_ayn', 'غ': 'phoneme_pure_ghayn', 'ف': 'phoneme_pure_faa',
+                'ق': 'phoneme_pure_qaf', 'ك': 'phoneme_pure_kaf', 'ل': 'phoneme_pure_lam',
+                'م': 'phoneme_pure_meem', 'ن': 'phoneme_pure_noon', 'ه': 'phoneme_pure_ha',
+                'و': 'phoneme_pure_waw', 'ي': 'phoneme_pure_yaa', 'ة': 'letter_marboota_sound'
+            };
             if (window.mascotSpeak) {
-                mascotSpeak(`هيا بنا نتدرب على صوت حرف (${letter}) النقي! استمع وردد معي يا بطل!`, 'faseeh_model_ana_wahdi');
+                mascotSpeak(`هيا بنا نتدرب على صوت حرف (${letter}) النقي! استمع وردد معي يا بطل!`, phonemeMap[letter] || null);
             }
         },
 

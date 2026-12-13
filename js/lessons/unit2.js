@@ -29,11 +29,11 @@
 
             } else if (stationNum === 2) {
 
-                mascotSpeak('أنا أتحدث: عبّر عن صور ساحة المدرسة والغرفة الصفية وحسن التعامل مع المعلمة والزملاء، وأجب عن أسئلة فصيح!', 'unit2_q1_desc');
+                mascotSpeak('أنا أتحدث: عبّر عن صور بوابة المدرسة وساحة الاصطفاف والغرفة الصفية، وأجب عن أسئلة فصيح!', 'unit2_talk_intro');
 
             } else if (stationNum === 3) {
 
-                mascotSpeak('لعبة جولة في المدرسة مع فصيح! انقر على زر ابدأ اللعبة واجب عن الأسئلة يا بطل!', 'unit2_quiz_intro');
+                mascotSpeak('لعبة جولة في المدرسة مع فصيح! انقر على زر ابدأ اللعبة واجب عن الأسئلة يا بطل!', 'unit2_intro_quiz_start');
 
             }
 
@@ -53,7 +53,7 @@
 
             } else if (key === 'yard') {
 
-                mascotSpeak('🌳 <b>سَاحَةُ الْمَدْرَسَةِ وَالْحَدِيقَة:</b><br>«مَكَانُ أَحْسَنْت نَجْتَمِعُ فِيهِ فِي الصَّبَاحِ لِلِاصْطِفَافِ وَالرِّيَاضَة، وَنَلْعَبُ فِيهِ بِمَحَبَّة وَأَمَان فِي وَقْتِ الِاسْتِرَاحَة، وَنُحَافِظُ عَلَى نَظَافَتِهِ وَأَزْهَارِهِ الْجَمِيلَة!»', 'unit2_facility_yard');
+                mascotSpeak('🌳 <b>سَاحَةُ الْمَدْرَسَةِ وَالْحَدِيقَة:</b><br>«مَكَانٌ جَمِيلٌ نَجْتَمِعُ فِيهِ فِي الصَّبَاحِ لِلِاصْطِفَافِ وَالرِّيَاضَة، وَنَلْعَبُ فِيهِ بِمَحَبَّة وَأَمَان فِي وَقْتِ الِاسْتِرَاحَة، وَنُحَافِظُ عَلَى نَظَافَتِهِ وَأَزْهَارِهِ الْجَمِيلَة!»', 'unit2_facility_yard');
 
             } else if (key === 'teacher') {
 
@@ -73,15 +73,15 @@
 
             if (sceneKey === 'yard') {
 
-                mascotSpeak('🌳 <b>الْمَشْهَدُ الْأَوَّل (سَاحَةُ الْمَدْرَسَةِ وَالِاصْطِفَاف):</b><br>«نَقِفُ فِي سَاحَةِ الْمَدْرَسَةِ بِنِظَام، نُحَيِّي عَلَمَ الْعِرَاقِ الْغَالِي، نُرَدِّدُ النَّشِيدَ الْوَطَنِيَّ بِفَخْر، وَنُؤَدِّي التَّمَارِينَ الصَّبَاحِيَّةَ لِنَكُونَ أَقْوِيَاءَ وَأَصِحَّاء!»', 'unit2_story_scene_yard');
+                mascotSpeak('🏫 <b>الْمَشْهَدُ الْأَوَّل (بَوَّابَةُ الْمَدْرَسَةِ وَالِاسْتِعْدَادُ الصَّبَاحِيّ):</b><br>«نَصِلُ إِلَى مَدْرَسَتِنَا الْجَمِيلَةِ صَبَاحاً بِنَشَاط، نَحْمِلُ حَقَائِبَنَا الْمَدْرَسِيَّة، وَنُلْقِي التَّحِيَّةَ عَلَى زُمَلَائِنَا عِنْدَ الْبَوَّابَةِ بِوُدٍّ وَابْتِسَامَة!»', 'unit2_story_scene_yard');
 
             } else if (sceneKey === 'classroom') {
 
-                mascotSpeak('📚 <b>الْمَشْهَدُ الثَّانِي (الْغُرْفَةُ الصَّفِّيَّةُ وَطَلَبُ الْعِلْم):</b><br>«نَجْلِسُ فِي صَفِّنَا بِنِظَام وَهُدُوء، نَسْتَمِعُ لِمُعَلِّمَتِنَا بِانْتِبَاه، نَقْرَأُ الْكُتُبَ، وَنَسْتَأْذِنُ بِرَفْعِ الْيَدِ قَبْلَ أَنْ نَتَكَلَّم!»', 'unit2_story_scene_classroom');
+                mascotSpeak('🌳 <b>الْمَشْهَدُ الثَّانِي (سَاحَةُ الْمَدْرَسَةِ وَالِاصْطِفَافُ الصَّبَاحِيّ):</b><br>«نَقِفُ فِي سَاحَةِ الْمَدْرَسَةِ بِنِظَامٍ مَعَ مُعَلِّمَتِنَا، نُحَيِّي عَلَمَ الْعِرَاقِ الْغَالِي، وَنُؤَدِّي التَّمَارِينَ الصَّبَاحِيَّةَ لِنَكُونَ أَقْوِيَاءَ وَأَصِحَّاء!»', 'unit2_story_scene_classroom');
 
             } else if (sceneKey === 'friends') {
 
-                mascotSpeak('🤝 <b>الْمَشْهَدُ الثَّالِث (حُسْنُ التَّعَامُلِ مَعَ الْمُعَلِّمَةِ وَالزُّمَلَاء):</b><br>«نُعَامِلُ مُعَلِّمَتَنَا بِالتَّقْدِيرِ وَالْوَفَاء، وَنُحِبُّ زُمَلَاءَنَا فِي الصَّفّ، نُسَاعِدُ مَنْ يَحْتَاجُ إِلَى عَوْن، وَنَتَبَادَلُ الْأَدَوَاتِ الْمَدْرَسِيَّةَ بِلُطْف!»', 'unit2_story_scene_friends');
+                mascotSpeak('📚 <b>الْمَشْهَدُ الثَّالِث (الْغُرْفَةُ الصَّفِّيَّةُ وَحُسْنُ التَّعَامُل):</b><br>«نَجْلِسُ فِي صَفِّنَا بِأَدَبٍ وَهُدُوء، نَفْتَحُ كُتُبَنَا وَنَسْتَمِعُ لِمُعَلِّمَتِنَا بِانْتِبَاه، وَنُعَامِلُ زُمَلَاءَنَا بِاللُّطْفِ وَالتَّعَاوُن!»', 'unit2_story_scene_friends');
 
             }
 
@@ -169,7 +169,7 @@
 
             });
 
-            mascotSpeak('هَيَّا نَلْعَبْ مَعَ بَعْضِنَا لُعْبَةَ جَوْلَتِي فِي الْمَدْرَسَة! اسْتَمِعْ لِلسُّؤَالِ وَاخْتَرْ الصُّورَةَ الْمُنَاسِبَة!', 'unit2_quiz_intro');
+            mascotSpeak('هَيَّا نَلْعَبْ مَعَ بَعْضِنَا لُعْبَةَ جَوْلَتِي فِي الْمَدْرَسَة! اسْتَمِعْ لِلسُّؤَالِ وَاخْتَرْ الصُّورَةَ الْمُنَاسِبَة!', 'unit2_intro_quiz_start');
 
             setTimeout(() => {
 
@@ -211,7 +211,7 @@
 
         }
 
-        function answerUnit2Quiz(selectedKey) {
+        function answerUnit2IntroQuiz(selectedKey) {
 
             const q = unit2QuizQuestions[currentUnit2QuizIndex];
 
@@ -309,13 +309,13 @@
             const btn = document.getElementById('btnRSceneStory');
             if (currentAudio && !currentAudio.paused && window._currentPlayingKey === 'letter_r_scene_story') {
                 stopAudio();
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ دَارِنَا وَعَنَاصِرِ حَرْفِ الرَّاءِ</span>';
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ الْمَشْهَدِ وَعَنَاصِرِ حَرْفِ الرَّاءِ</span>';
                 return;
             }
             mascotCelebrates();
-            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة دارنا وحرف الراء</span>';
-            mascotSpeak('🏡 <b>فِي دَارِنَا الْجَمِيلَة:</b><br>«فِي دَارِنَا الْجَمِيلَة، يَجْلِسُ رَامِي مَعَ أُخْتِهِ رِيم وَأَخِيهِ الصَّغِيرِ رَافِد، يُشَاهِدُونَ الْخَرُوفَ الأَبْيَضَ اللَّطِيفَ فِي الْحَدِيقَة، وَفَوْقَ السَّرِيرِ مِبْرَاةُ رَامِي الْجَدِيدَة، كُلُّ هَذِهِ الْكَلِمَاتِ تَزْهُو بِحَرْفِ الرَّاء!»', 'letter_r_scene_story', () => {
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ دَارِنَا وَعَنَاصِرِ حَرْفِ الرَّاءِ</span>';
+            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة المشهد وحرف الراء</span>';
+            mascotSpeak('🎨 <b>فِي سَاحَةِ اللَّعِبِ وَالْمَرْسَم:</b><br>«وَلَدٌ يَرْتَدِي نَظَّارَةً وَيَحْمِلُ كُرَةَ قَدَمٍ وَصَفَّارَةً صَفْرَاءَ، وَفَتَاةٌ تَرْسُمُ أَزْهَاراً وَشَجَرَةً عَلَى طَاوِلَتِهَا وَمَعَهَا أَقْلَامٌ وَمِبْرَاةٌ وَمِسْطَرَةٌ، كُلُّ هَذِهِ الْأَشْيَاءِ تَحْوِي حَرْفَ الرَّاءِ!»', 'letter_r_scene_story', () => {
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ الْمَشْهَدِ وَعَنَاصِرِ حَرْفِ الرَّاءِ</span>';
             });
         }
 
@@ -341,8 +341,8 @@
                 'sareer': { title: 'سَرِيرُ مُرَتَّب', audio: 'letter_r_sareer', desc: 'صوت مد بالياء في وسط الكلمة (ـرِيـ)' },
                 'mibraat': { title: 'مِبْرَاةُ رَامِي', audio: 'letter_r_mibraat', desc: 'صوت مد بالألف في وسط الكلمة (ـرَا)' },
                 'saffara': { title: 'صَفَّارَةُ الْمُعَلِّم', audio: 'letter_r_saffara', desc: 'صوت مد قصير - فتحة (رَ)' },
-                'qarib': { title: 'قَارِبُ فِي الْبَحْر', audio: 'letter_r_qarib', desc: 'صوت مد طويل بالألف (رَا)' },
-                'zurr': { title: 'زِرُّ الْقَمِيص', audio: 'letter_r_zurr', desc: 'صوت حركة قصيرة - كسرة (رِ)' },
+                'qarib': { title: 'قَارِبُ فِي الْبَحْر', audio: 'letter_r_qarib', desc: 'صوت حركة قصيرة - كسرة (رِ)' },
+                'zurr': { title: 'رُزٌّ أَبْيَض', audio: 'letter_r_zurr', desc: 'صوت حركة قصيرة - ضمة (رُ)' },
                 'kharoof_vowel': { title: 'خَرُوفُ', audio: 'letter_r_kharoof_vowel', desc: 'صوت مد طويل بالواو (رُو)' },
                 'mibraat_vowel': { title: 'مِبْرَاةُ', audio: 'letter_r_mibraat_vowel', desc: 'صوت مد طويل بالألف (ـرَا)' },
                 'reesha': { title: 'رِيشَةُ نَاعِمَة', audio: 'letter_r_reesha', desc: 'صوت مد طويل بالياء (رِيـ)' }
@@ -606,6 +606,7 @@
                 const ctx = canvas.getContext('2d');
                 drawRCanvasGuides(ctx, canvas);
             }
+        }
 
         /* ========================================================
            دوال درس حرف السين (سـ ، س) وقراءة (فِرَاس) - ص 35 - 37
@@ -646,13 +647,13 @@
             const btn = document.getElementById('btnSSceneStory');
             if (currentAudio && !currentAudio.paused && window._currentPlayingKey === 'letter_s_scene_story') {
                 stopAudio();
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ حَدِيقَتِنَا وَعَنَاصِرِ حَرْفِ السِّينِ</span>';
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ غُرْفَةِ الصَّفِّ وَعَنَاصِرِ حَرْفِ السِّينِ</span>';
                 return;
             }
             mascotCelebrates();
-            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة الحديقة وحرف السين</span>';
-            mascotSpeak('🌿 <b>فِي حَدِيقَةِ بَيْتِنَا الْمُشْمِسَة:</b><br>«فِي حَدِيقَةِ الْبَيْتِ الْمُشْمِسَة، جَلَسَ فَارِسُ يُشَاهِدُ السُّلَحْفَاةَ اللَّطِيفَة، وَبِجَانِبِهِ سَلَّةُ الْفَوَاكِهِ اللَّذِيذَة، وَتَحْتَ أَشِعَّةِ الشَّمْسِ الذَّهَبِيَّة، كُلُّ هَذِهِ الْكَلِمَاتِ تَزْهُو بِصَوْتِ حَرْفِ السِّين!»', 'letter_s_scene_story', () => {
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ حَدِيقَتِنَا وَعَنَاصِرِ حَرْفِ السِّينِ</span>';
+            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة غرفة الصف وحرف السين</span>';
+            mascotSpeak('🏫 <b>فِي غُرْفَةِ الصَّفِّ النَّشِيط:</b><br>«تَقِفُ الْمُعَلِّمَةُ أَمَامَ السَّبُّورَةِ الْخَضْرَاءِ، وَفَوْقَهَا سَاعَةُ الْجِدَارِ وَسَبْعُ بِطَاقَاتٍ مُصَوَّرَةٍ فِيهَا سَلَّةٌ وَسَيَّارَةٌ وَسَمَكَةٌ، وَالتِّلْمِيذَاتُ يَسْتَمِعْنَ بِاهْتِمَامٍ إِلَى صَوْتِ حَرْفِ السِّينِ!»', 'letter_s_scene_story', () => {
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ غُرْفَةِ الصَّفِّ وَعَنَاصِرِ حَرْفِ السِّينِ</span>';
             });
         }
 
@@ -677,13 +678,13 @@
                 'sitara': { title: 'سِتَارَةُ النَّافِذَة', audio: 'letter_s_sitara', badge: 'سِـ (مكسور في أول الكلمة)' },
                 'saah': { title: 'سَاعَةُ الْحَائِط', audio: 'letter_s_saah', badge: 'سَا (مد بالألف)' },
                 'hasoob': { title: 'حَاسُوبُ ذَكِيّ', audio: 'letter_s_hasoob', badge: 'ـسُو (مد بالواو)' },
-                'timsaah': { title: 'تِمْسَاحُ نَهْرِيّ', audio: 'letter_s_timsaah', badge: 'ـسَا (مد بالألف)' },
+                'timsaah': { title: 'تَمَاسِيْحُ نَهْرِيَّة', audio: 'letter_s_timsaah', badge: 'ـسِيْـ (مد بالياء)' },
                 'sabboora': { title: 'سَبُّورَةُ الصَّفّ', audio: 'letter_s_sabboora', badge: 'سَـ (صوت قصير بالفتحة)' },
                 'sukkar': { title: 'سُكَّرُ حُلْو', audio: 'letter_s_sukkar', badge: 'سُـ (صوت قصير بالضمة)' },
                 'sinjab': { title: 'سِنْجَابُ نَشِيط', audio: 'letter_s_sinjab', badge: 'سِـ (صوت قصير بالكسرة)' },
                 'saah_vowel': { title: 'سَاعَةُ ذَهَبِيَّة', audio: 'letter_s_saah_vowel', badge: 'سَا (صوت طويل بالألف)' },
                 'sooq': { title: 'سُوقُ كَبِير', audio: 'letter_s_sooq', badge: 'سُوْ (صوت طويل بالواو)' },
-                'timsaah_vowel': { title: 'تِمْسَاحُ الْبُحَيْرَة', audio: 'letter_s_timsaah_vowel', badge: 'ـسَا (صوت طويل بالألف)' }
+                'timsaah_vowel': { title: 'تَمَاسِيْحُ الْبُحَيْرَة', audio: 'letter_s_timsaah_vowel', badge: 'ـسِيْـ (صوت طويل بالياء)' }
             };
             const item = items[itemKey];
             if (item) {
@@ -732,7 +733,7 @@
                     chips.style.transform = 'scale(1.12)';
                     setTimeout(() => chips.style.transform = 'scale(1)', 400);
                 }
-                mascotSpeak('👩‍🏫 <b>كَلِمَةُ سَافَرَ:</b><br>تَتَكَوَّنُ مِنْ ثَلاثَةِ مَقَاطِع: [ سَا ] + [ فَـ ] + [ رَ ]! بِنُطْقِ الْمُعَلِّمَةِ الصَّافِي 👏 👏 👏', 'letter_s_read_word_safara');
+                mascotSpeak('✂️ <b>كَلِمَةُ سَافَرَ:</b><br>تَتَكَوَّنُ مِنْ ثَلاثَةِ مَقَاطِع: [ سَا ] + [ فَـ ] + [ رَ ]! صَفِّقْ مَعِي 👏 👏 👏', 'letter_s_split_saafara');
                 triggerClapSequence('saafara', ['سَا', 'فَـ', 'رَ']);
             } else if (wordKey === 'darasa') {
                 const chips = document.getElementById('chips-split-darasa');
@@ -768,7 +769,7 @@
                     res.style.transform = 'scale(1.15)';
                     setTimeout(() => res.style.transform = 'scale(1)', 400);
                 }
-                mascotSpeak('👩‍🏫 <b>تَرْكِيبُ كَلِمَةِ (فَارِسُ):</b><br>[ فَا ] + [ رِ ] + [ سُ ] = <b style="color:#059669; font-size:1.6rem;">فَارِسُ</b>! بِنُطْقِ الْمُعَلِّمَةِ الصَّافِي 🌟', 'letter_s_read_word_faris');
+                mascotSpeak('🧩 <b>تَرْكِيبُ كَلِمَةِ (فَارِسُ):</b><br>[ فَا ] + [ رِ ] + [ سُ ] = <b style="color:#059669; font-size:1.6rem;">فَارِسُ</b>! أَحْسَنْتَ يَا بَطَل 🌟', 'letter_s_merge_faris');
             } else if (puzzleKey === 'rasama') {
                 const res = document.getElementById('result-merge-rasama');
                 if (res) {
@@ -779,13 +780,13 @@
                     res.style.transform = 'scale(1.15)';
                     setTimeout(() => res.style.transform = 'scale(1)', 400);
                 }
-                mascotSpeak('👩‍🏫 <b>تَرْكِيبُ كَلِمَةِ (رَسَمَ):</b><br>[ رَ ] + [ سَـ ] + [ مَ ] = <b style="color:#059669; font-size:1.6rem;">رَسَمَ</b>! بِنُطْقِ الْمُعَلِّمَةِ الصَّافِي 🌟', 'letter_s_read_word_rasama');
+                mascotSpeak('🧩 <b>تَرْكِيبُ كَلِمَةِ (رَسَمَ):</b><br>[ رَ ] + [ سَـ ] + [ مَ ] = <b style="color:#059669; font-size:1.6rem;">رَسَمَ</b>! أَحْسَنْتَ يَا بَطَل 🌟', 'letter_s_merge_rasama');
             }
         }
 
         function playSReadAll() {
             mascotCelebrates();
-            mascotSpeak('👩‍🏫 <b>الْقِرَاءَةُ الشَّامِلَةُ لِدَفْتَرِ الدَّرْسِ بِصَوْتِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الْفَصِيح:</b><br><span style="font-size:1.4rem; color:#065f46; font-weight:900;">«سَافَرَ بَابَا .. رَسَمَ مُوسَى بَابَا .. رَسَمَ فَارِسُ مَامَا»</span><br>قِرَاءَةُ صَفِّيَّةُ نَمُوذَجِيَّةُ سَلِيمَةُ 🌟', 'letter_s_read_all');
+            mascotSpeak('📖 <b>قِرَاءَةُ جُمَلِ الدَّرْسِ الْمُقَرَّرَةِ (ص ٣٧):</b><br><span style="font-size:1.4rem; color:#065f46; font-weight:900;">«بَابَا رَامِي رَسَمَ مُوْسَى .. فَارِسُ رَسَمَ مَامَا»</span><br>قِرَاءَةٌ فَصِيحَةٌ وَاضِحَةٌ 🌟', 'letter_s_read_all');
         }
 
         function playSTeacherSentence(num) {
@@ -799,23 +800,25 @@
         function playSReadWord(wordKey) {
             mascotCelebrates();
             if (wordKey === 'sentence1') {
-                mascotSpeak('👩‍🏫 <b>«سَافَرَ بَابَا»</b><br>بِصَوْتِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الْفَصِيحِ 🌟', 'letter_s_read_sentence1');
+                mascotSpeak('📖 <b>«بَابَا رَامِي رَسَمَ مُوْسَى»</b><br>بِصَوْتِ فَصِيح الْوَاضِحِ 🌟', 'letter_s_read_sentence1');
             } else if (wordKey === 'sentence2') {
-                mascotSpeak('👩‍🏫 <b>«رَسَمَ مُوسَى بَابَا»</b><br>بِصَوْتِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الْفَصِيحِ 🌟', 'letter_s_read_sentence2');
+                mascotSpeak('📖 <b>«فَارِسُ رَسَمَ مَامَا»</b><br>بِصَوْتِ فَصِيح الْوَاضِحِ 🌟', 'letter_s_read_sentence2');
             } else if (wordKey === 'sentence3') {
-                mascotSpeak('👩‍🏫 <b>«رَسَمَ فَارِسُ مَامَا»</b><br>بِصَوْتِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الْفَصِيحِ 🌟', 'letter_s_read_sentence3');
+                mascotSpeak('📖 <b>«فَارِسُ رَسَمَ مَامَا»</b><br>بِصَوْتِ فَصِيح الْوَاضِحِ 🌟', 'letter_s_read_sentence2');
             } else if (wordKey === 'safara') {
-                mascotSpeak('👩‍🏫 <b>سَافَرَ!</b><br>بِنُطْقِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الصَّافِي 🌟', 'letter_s_read_word_safara');
+                mascotSpeak('📖 <b>سَافَرَ!</b><br>نُطْقٌ فَصِيحٌ صَافٍ 🌟', 'letter_s_read_word_safara');
             } else if (wordKey === 'baba') {
-                mascotSpeak('👩‍🏫 <b>بَابَا!</b><br>بِنُطْقِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الصَّافِي 🌟', 'letter_s_read_word_baba');
+                mascotSpeak('📖 <b>بَابَا!</b><br>نُطْقٌ فَصِيحٌ صَافٍ 🌟', 'letter_s_read_word_baba');
+            } else if (wordKey === 'rami') {
+                mascotSpeak('📖 <b>رَامِي!</b><br>نُطْقٌ فَصِيحٌ صَافٍ 🌟', 'letter_s_read_word_rami');
             } else if (wordKey === 'rasama') {
-                mascotSpeak('👩‍🏫 <b>رَسَمَ!</b><br>بِنُطْقِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الصَّافِي 🌟', 'letter_s_read_word_rasama');
+                mascotSpeak('📖 <b>رَسَمَ!</b><br>نُطْقٌ فَصِيحٌ صَافٍ 🌟', 'letter_s_read_word_rasama');
             } else if (wordKey === 'moosa') {
-                mascotSpeak('👩‍🏫 <b>مُوْسَى!</b><br>بِنُطْقِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الصَّافِي 🌟', 'letter_s_read_word_moosa');
+                mascotSpeak('📖 <b>مُوْسَى!</b><br>نُطْقٌ فَصِيحٌ صَافٍ 🌟', 'letter_s_read_word_moosa');
             } else if (wordKey === 'faris') {
-                mascotSpeak('👩‍🏫 <b>فَارِسُ!</b><br>بِنُطْقِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الصَّافِي 🌟', 'letter_s_read_word_faris');
+                mascotSpeak('📖 <b>فَارِسُ!</b><br>نُطْقٌ فَصِيحٌ صَافٍ 🌟', 'letter_s_read_word_faris');
             } else if (wordKey === 'mama') {
-                mascotSpeak('👩‍🏫 <b>مَامَا!</b><br>بِنُطْقِ الْمُعَلِّمَةِ الْعِرَاقِيَّةِ الصَّافِي 🌟', 'letter_s_read_word_mama');
+                mascotSpeak('📖 <b>مَامَا!</b><br>نُطْقٌ فَصِيحٌ صَافٍ 🌟', 'letter_s_read_word_mama');
             } else if (wordKey === 'firas') {
                 mascotSpeak('🌟 <b>فِرَاسُ!</b><br>كَلِمَةُ الدَّرْسِ الشَّهِيرَة: فِرَاسُ وَأَنِيسُ وَمَيْسُونُ!', 'letter_s_read_word_firas');
             }
@@ -977,13 +980,13 @@
             const btn = document.getElementById('btnNSceneStory');
             if (currentAudio && !currentAudio.paused && window._currentPlayingKey === 'letter_n_scene_story') {
                 stopAudio();
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ مَرْسَمِ سِنَان وَعَنَاصِرِ حَرْفِ النُّونِ</span>';
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ بِطَاقَاتِ الْحَيَوَانَاتِ وَحَرْفِ النُّونِ</span>';
                 return;
             }
             mascotCelebrates();
-            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة المرسم وحرف النون</span>';
-            mascotSpeak('🎨 <b>فِي مَرْسَمِ صَدِيقِنَا سِنَان:</b><br>«فِي مَرْسَمِ الصَّدِيقِ سِنَان، جَلَسَ الأَصْدِقَاءُ يَرْسُمُونَ بِالْأَلْوَان بَهِيَّة! رَسَمَ فَارِسُ لَوْحَةَ دَادَا، وَرَسَمَ سِنَانُ صُورَةَ بَابَا، وَتَحْتَ ضَوْءِ النُّورِ، تَمْلَأُ عَنَاصِرُ حَرْفِ النُّونِ الْمَكَانَ بِالْفَرَحِ وَالإِبْدَاع!»', 'letter_n_scene_story', () => {
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ مَرْسَمِ سِنَان وَعَنَاصِرِ حَرْفِ النُّونِ</span>';
+            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة البطاقات وحرف النون</span>';
+            mascotSpeak('🦁 <b>فِي مَعْرِضِ بِطَاقَاتِ الْحَيَوَانَات:</b><br>«تَحْمِلُ الْفَتَاةُ وَالْوَلَدُ أَرْبَعَ بِطَاقَاتٍ مُصَوَّرَةٍ لِحَيَوَانَاتٍ مُخْتَلِفَةٍ: نَمِرٌ وَنَسْرٌ وَحِصَانٌ وَأَفْعَى، لِنُلاحظَ مَعاً صَوْتَ حَرْفِ النُّونِ فِي أَسْمَائِهَا!»', 'letter_n_scene_story', () => {
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ بِطَاقَاتِ الْحَيَوَانَاتِ وَحَرْفِ النُّونِ</span>';
             });
         }
 
@@ -1312,13 +1315,13 @@
             const btn = document.getElementById('btnTSceneStory');
             if (currentAudio && !currentAudio.paused && window._currentPlayingKey === 'letter_t_scene_story') {
                 stopAudio();
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ بُسْتَانِ فَاتِن وَعَنَاصِرِ حَرْفِ التَّاءِ</span>';
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ صَفِّ الرَّسْمِ وَحَرْفِ التَّاءِ</span>';
                 return;
             }
             mascotCelebrates();
-            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة بستان فاتن</span>';
-            mascotSpeak('🍎 <b>فِي بُسْتَانِ فَاتِن:</b><br>«فِي بُسْتَانِ فَاتِن، خَرَجَتِ الأُسْرَةُ إِلَى بُسْتَانِ فَاتِن الْجَمِيل! سَارَ بَابَا فِي الْمَمَرِّ الْمُخْضَرّ، وَسَارَتْ مَامَا تَسْتَمْتِعُ بِالأَزْهَارِ، وَفِي بُسْتَانِ فَاتِن أَشْجَارُ تِين وَتُفَّاح وَتَمْر لَذِيذ، وَالأَطْفَالُ يَمْلَؤُونَ الْبُسْتَانَ بَهْجَة وَنَشَاط!»', 'letter_t_scene_story', () => {
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ بُسْتَانِ فَاتِن وَعَنَاصِرِ حَرْفِ التَّاءِ</span>';
+            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة صف الرسم وحرف التاء</span>';
+            mascotSpeak('🎨 <b>فِي صَفِّ الرَّسْمِ وَالتَّلْوِين:</b><br>«فِي صَفِّ الرَّسْمِ تَجْلِسُ ثَلَاثُ تِلْمِيذَاتٍ عَلَى مَقَاعِدِهِنَّ، وَتَقِفُ زَمِيلَتُهُنَّ أَمَامَ السَّبُّورَةِ الْخَضْرَاءِ لِتَرْسُمَ ثِمَارَ التِّينِ وَالتَّمْرِ عَلَى اللَّوْحَةِ الْجَمِيلَة!»', 'letter_t_scene_story', () => {
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ صَفِّ الرَّسْمِ وَحَرْفِ التَّاءِ</span>';
             });
         }
 
@@ -1369,11 +1372,11 @@
         function playTSyllable(syllableKey) {
             mascotCelebrates();
             if (syllableKey === 'makhtoom') {
-                mascotSpeak('✊ <b>مَقْطَعُ سَاكِنُ مُغْلَق:</b><br>كَلِمَةُ: <b style="color:#9f1239; font-size:1.6rem;">مَخْتُومُ</b><br>الْمَقْطَعُ السَّاكِنُ مَعَ قَبْضَةِ الْيَد: <b style="color:#e11d48; font-size:1.8rem;">[ مَخْـ ]</b>', 'letter_t_makhtoom_syllable');
+                mascotSpeak('✊ <b>مَقْطَعُ سَاكِنُ بِالتَّاء:</b><br>كَلِمَةُ: <b style="color:#9f1239; font-size:1.6rem;">خَتْمُ</b><br>الْمَقْطَعُ السَّاكِنُ مَعَ قَبْضَةِ الْيَد: <b style="color:#e11d48; font-size:1.8rem;">[ خَتْـ ]</b>', 'letter_t_makhtoom_syllable');
             } else if (syllableKey === 'muhtafal') {
-                mascotSpeak('✊ <b>مَقْطَعُ سَاكِنُ مُغْلَق:</b><br>كَلِمَةُ: <b style="color:#9f1239; font-size:1.6rem;">مُحْتَفَلُ</b><br>الْمَقْطَعُ السَّاكِنُ مَعَ قَبْضَةِ الْيَد: <b style="color:#e11d48; font-size:1.8rem;">[ مُحْـ ]</b>', 'letter_t_muhtafal_syllable');
+                mascotSpeak('✊ <b>مَقْطَعُ سَاكِنُ بِالتَّاء:</b><br>كَلِمَةُ: <b style="color:#9f1239; font-size:1.6rem;">مُتْحَفُ</b><br>الْمَقْطَعُ السَّاكِنُ مَعَ قَبْضَةِ الْيَد: <b style="color:#e11d48; font-size:1.8rem;">[ مُتْـ ]</b>', 'letter_t_muhtafal_syllable');
             } else if (syllableKey === 'iltafat') {
-                mascotSpeak('✊ <b>مَقْطَعُ سَاكِنُ مُتَّصِل:</b><br>كَلِمَةُ: <b style="color:#9f1239; font-size:1.6rem;">اِلْتَفَتَ</b><br>الْمَقْطَعُ مَعَ قَبْضَةِ الْيَد: <b style="color:#e11d48; font-size:1.8rem;">[ ـتَفْـ ]</b>', 'letter_t_iltafat_syllable');
+                mascotSpeak('✊ <b>مَقْطَعُ سَاكِنُ بِالتَّاء:</b><br>كَلِمَةُ: <b style="color:#9f1239; font-size:1.6rem;">شَتْلَاتُ</b><br>الْمَقْطَعُ السَّاكِنُ مَعَ قَبْضَةِ الْيَد: <b style="color:#e11d48; font-size:1.8rem;">[ شَتْـ ]</b>', 'letter_t_iltafat_syllable');
             }
         }
 
@@ -1424,7 +1427,7 @@
                     res.style.transform = 'scale(1.15)';
                     setTimeout(() => res.style.transform = 'scale(1)', 400);
                 }
-                mascotSpeak('🧩 <b>تَرْكِيبُ كَلِمَةِ (تَمْر):</b><br>[ تَـ ] + [ مْـ ] + [ رُ ] = <b style="color:#e11d48; font-size:1.6rem;">تَمْرُ</b>! مُمْتَاز!', 'letter_t_merge_tamr');
+                mascotSpeak('🧩 <b>تَرْكِيبُ كَلِمَةِ (تَمْر):</b><br>[ تَمْـ ] + [ رُ ] = <b style="color:#e11d48; font-size:1.6rem;">تَمْرُ</b>! مُمْتَاز!', 'letter_t_merge_tamr');
             } else if (puzzleKey === 'banaat') {
                 const res = document.getElementById('result-merge-banaat');
                 if (res) {
@@ -1626,14 +1629,8 @@
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             drawTCanvasGuides(ctx, canvas);
-            mascotSpeak('تم مسح السبورة! ارسم حرف التاء بنقطتيه الجميلتين بيدك الرائعة!', 'letter_t_draw_hint');
+            mascotSpeak('تم مسح السبورة! ارسم حرف التاء بنقطتيه الجميلتين بيدك الرائعة!', 'hint_draw');
         }
-
-
-
-        }
-
-    
 
         /* ========================================================
            دوال درس التاء المربوطة (ـة ، ة) وقراءة (فِي مَدْرَسَةِ سَارَة) - ص 44 - 46
@@ -1669,13 +1666,13 @@
             const btn = document.getElementById('btnMarbootaSceneStory');
             if (currentAudio && !currentAudio.paused && window._currentPlayingKey === 'letter_marboota_scene_story') {
                 stopAudio();
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ مَدْرَسَةِ سَارَة وَالصَّدِيقَاتِ الثَّلَاث</span>';
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ الْمَشْهَدِ وَالتَّاءِ الْمَرْبُوطَةِ</span>';
                 return;
             }
             mascotCelebrates();
-            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة مدرسة سارة</span>';
-            mascotSpeak('🏫 <b>فِي مَدْرَسَةِ سَارَة:</b><br>«فِي مَدْرَسَةِ سَارَةَ الْجَمِيلَة، الْتَقَتِ الصَّدِيقَاتُ الثَّلَاثُ فِي الْغُرْفَةِ الصَّفِّيَّةِ الْمُرَتَّبَة. سَارَةُ تَرْسِمُ لَوْحَة رَائِعَة، وَدِيمَةُ تَدْرُسُ بِجِدّ وَاجْتِهَاد، وَسَرْوَةُ تَبْتَسِمُ فَرِحَة بِلِقَاءِ صَدِيقَاتِهَا وَمُعَلِّمَتِهَا!»', 'letter_marboota_scene_story', () => {
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ مَدْرَسَةِ سَارَة وَالصَّدِيقَاتِ الثَّلَاث</span>';
+            if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة التاء المربوطة</span>';
+            mascotSpeak('🎨 <b>مَشْهَدُ التَّاءِ الْمَرْبُوطَة:</b><br>«فِي اللَّوْحَةِ الْأُولَى تِلْمِيذَةٌ تَكْتُبُ عَلَى طَاوِلَتِهَا وَأَمَامَهَا أَقْلَامٌ مُلَوَّنَةٌ وَمِسْطَرَةٌ وَكُتُبٌ وَتُفَّاحَةٌ، وَفِي اللَّوْحَةِ الثَّانِيَةِ تِلْمِيذَةٌ تَرْسُمُ شَجَرَةً خَضْرَاءَ جَمِيلَةً عَلَى حَامِلِ الرَّسْمِ!»', 'letter_marboota_scene_story', () => {
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ الْمَشْهَدِ وَالتَّاءِ الْمَرْبُوطَةِ</span>';
             });
         }
 
@@ -1805,8 +1802,15 @@
                 'mistarah': 'letter_marboota_mistarah_shape',
                 'wardah': 'letter_marboota_wardah'
             };
+            const wordArMap = {
+                'safeenah': 'سَفِينَة',
+                'lawhah': 'لَوْحَة',
+                'namlah': 'نَمْلَة',
+                'mistarah': 'مِسْطَرَة',
+                'wardah': 'وَرْدَة'
+            };
             if (audioMap[word]) {
-                mascotSpeak(`شكل التاء المربوطة لكلمة: ${word}`, audioMap[word]);
+                mascotSpeak(`شكل التاء المربوطة لكلمة: ${wordArMap[word] || word}`, audioMap[word]);
             }
         }
 
@@ -1818,10 +1822,10 @@
         function playMarbootaSplit(word) {
             mascotCelebrates();
             const splits = {
-                'dumyah': { text: '👏 دُمْـ + 👏 يَـ + 👏 تُ = دُمْيَةُ', audio: 'letter_marboota_split_dumyah' },
-                'saarah': { text: '👏 سَا + 👏 رَ + 👏 تُ = سَارَةُ', audio: 'letter_marboota_split_saarah' },
-                'madrasah': { text: '👏 مَدْ + 👏 رَ + 👏 سَـ + 👏 تُ = مَدْرَسَةُ', audio: 'letter_marboota_split_madrasah' },
-                'safeenah': { text: '👏 سَـ + 👏 فِيـ + 👏 نَـ + 👏 تُ = سَفِينَةُ', audio: 'letter_marboota_split_safeenah' }
+                'dumyah': { text: '👏 دُمْـ + 👏 يَـ + 👏 ـةُ = دُمْيَةُ', audio: 'letter_marboota_split_dumyah' },
+                'saarah': { text: '👏 سَا + 👏 رَ + 👏 ةُ = سَارَةُ', audio: 'letter_marboota_split_saarah' },
+                'madrasah': { text: '👏 مَدْ + 👏 رَ + 👏 سَـ + 👏 ـةُ = مَدْرَسَةُ', audio: 'letter_marboota_split_madrasah' },
+                'safeenah': { text: '👏 سَـ + 👏 فِيـ + 👏 نَـ + 👏 ـةُ = سَفِينَةُ', audio: 'letter_marboota_split_safeenah' }
             };
             const s = splits[word];
             if (s) {
@@ -1837,9 +1841,9 @@
         function playMarbootaMerge(word) {
             mascotCelebrates();
             const merges = {
-                'saarah': { text: 'سَا + رَ + تُ = سَارَةُ', audio: 'letter_marboota_merge_saarah' },
-                'saawah': { text: 'سَا + وَ + تُ = سَاوَةُ', audio: 'letter_marboota_merge_saawah' },
-                'safeenah': { text: 'سَـ + فِيـ + نَـ + تُ = سَفِينَةُ', audio: 'letter_marboota_merge_safeenah' }
+                'saarah': { text: 'سَا + رَ + ةُ = سَارَةُ', audio: 'letter_marboota_merge_saarah' },
+                'saawah': { text: 'سَا + وَ + ةُ = سَاوَةُ', audio: 'letter_marboota_merge_saawah' },
+                'safeenah': { text: 'سَـ + فِيـ + نَـ + ـةُ = سَفِينَةُ', audio: 'letter_marboota_merge_safeenah' }
             };
             const m = merges[word];
             if (m) {
@@ -2027,7 +2031,7 @@
         function setMarbootaEraser(btn) {
             marbootaIsEraser = true;
             document.querySelectorAll('.color-dot-marboota').forEach(el => el.classList.remove('active'));
-            mascotSpeak('تم اختيار الممحاة! امسح ما تريد من السبورة!', 'hint_draw');
+            mascotSpeak('تم اختيار الممحاة! امسح ما تريد من السبورة!', null);
         }
 
         function clearMarbootaCanvas() {
@@ -2074,13 +2078,13 @@
             const btn = document.getElementById('btnTanweenSceneStory');
             if (currentAudio && !currentAudio.paused && window._currentPlayingKey === 'tanween_dham_scene_story') {
                 stopAudio();
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ تَنْوِينِ الضَّمِّ وَالصَّفِّ النَّشِيط</span>';
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ التِّلْمِيذَةِ وَتَنْوِينِ الضَّمِّ</span>';
                 return;
             }
             mascotCelebrates();
             if (btn) btn.innerHTML = '<span>⏹️</span> <span>إيقاف قصة تنوين الضم</span>';
-            mascotSpeak('👧 <b>أَتَعَرَّفُ تَنْوِينِ الضَّمّ:</b><br>«فِي صَفِّنَا النَّشِيط، تَقِفُ التِّلْمِيذَةُ فَرِحَةً تَرْفَعُ عَلَامَةَ تَنْوِينِ الضَّمِّ الرَّنَّانَة! حَوْلَهَا كِتَابٌ مُفِيد، وَحَقِيبَةٌ جَمِيلَة، وَفِي بُسْتَانِ فَاتِنَ تُوتٌ وَتِينٌ وَتَمْرٌ، وَفِي سَلَّتِهَا وَرْدٌ عَطِرٌ لَطِيف! مَا أَجْمَلَ تَنْوِينِ الضَّمِّ حِينَ يُزَيِّنُ آخِرَ الْكَلِمَات!»', 'tanween_dham_scene_story', () => {
-                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ تَنْوِينِ الضَّمِّ وَالصَّفِّ النَّشِيط</span>';
+            mascotSpeak('👧 <b>أَتَعَرَّفُ تَنْوِينَ الضَّمّ:</b><br>«تَقِفُ التِّلْمِيذَةُ مُبْتَسِمَةً تَحْمِلُ عَلَامَةَ تَنْوِينِ الضَّمِّ الْحَمْرَاءَ الْكَبِيرَةَ ( ٌ ) لِتُعَرِّفَنَا بِصَوْتِهَا الرَّنَّانِ فِي آخِرِ الْكَلِمَات: قِرْدٌ، كِتَابٌ، وَرْدٌ!»', 'tanween_dham_scene_story', () => {
+                if (btn) btn.innerHTML = '<span>🔊</span> <span>اِسْتَمِعْ لِقِصَّةِ التِّلْمِيذَةِ وَتَنْوِينِ الضَّمِّ</span>';
             });
         }
 
@@ -2137,7 +2141,7 @@
             mascotCelebrates();
             const pairs = {
                 'da': { text: 'دُ ↔️ دٌ (دَارُ ↔️ دَارٌ)', audio: 'tanween_dham_pair_da' },
-                'ba': { text: 'بُ ↔️ بُ (بَابُ ↔️ بَابٌ)', audio: 'tanween_dham_pair_ba' },
+                'ba': { text: 'بُ ↔️ بٌ (بَابُ ↔️ بَابٌ)', audio: 'tanween_dham_pair_ba' },
                 'ra': { text: 'رُ ↔️ رٌ (سُوْرُ ↔️ سُوْرٌ)', audio: 'tanween_dham_pair_ra' },
                 'ta': { text: 'تُ ↔️ تٌ (تُوتُ ↔️ تُوتٌ)', audio: 'tanween_dham_pair_ta' },
                 'na': { text: 'نُ ↔️ نٌ (تِينُ ↔️ تِينٌ)', audio: 'tanween_dham_pair_na' },
@@ -2377,7 +2381,7 @@
         function setTanweenDhamEraser(btn) {
             tanweenIsEraser = true;
             document.querySelectorAll('.color-dot-tanween').forEach(el => el.classList.remove('active'));
-            mascotSpeak('تم اختيار الممحاة! امسح ما تريد من السبورة!', 'hint_draw');
+            mascotSpeak('تم اختيار الممحاة! امسح ما تريد من السبورة!', null);
         }
 
         function clearTanweenDhamCanvas() {
@@ -2484,7 +2488,7 @@
             } else if (key === 'cumulative') {
                 const line = document.getElementById('u2ReadLine-4');
                 if (line) line.classList.add('active');
-                mascotSpeak('🎨 <b>سَارَةُ تَرْسُمُ ، دِيمَةُ تَدْرُسُ ، سَرْوَةُ تَبْتَسِمُ</b>', 'unit2_reading_all_sentences');
+                mascotSpeak('🎨 <b>سَارَةُ تَرْسُمُ ، دِيمَةُ تَدْرُسُ ، سَرْوَةُ تَبْتَسِمُ</b>', 'unit2_reading_sentence_cumulative');
             }
         }
 

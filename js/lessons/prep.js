@@ -43,7 +43,7 @@
 
             resetObjectItems();
 
-            mascotSpeak('🔍 انقر على أي أداة من الأدوات التسعة في الصورة لنتعرف على اسمها وفائدتها!', 'act5_diff_intro');
+            mascotSpeak('🔍 انقر على أي أداة من الأدوات التسعة في الصورة لنتعرف على اسمها وفائدتها!', 'lesson1_items_prompt');
 
         }
 
@@ -125,7 +125,7 @@
 
             } else if (picId === 'breakfast') {
 
-                mascotSpeak('🍳 <b>المشهد الثاني:</b><br>«أَتَنَاوَلُ وَجْبَةَ الفُطُورِ الصِّحِّيَّةَ لَذِيذَة، وَأَشْرَبُ الحَلِيبَ مَعَ إِخْوَتِي لِأَكُونَ قَوِيّ!»', 'act4_pic2_breakfast');
+                mascotSpeak('🍳 <b>المشهد الثاني:</b><br>«أَتَنَاوَلُ وَجْبَةَ الفُطُورِ الصِّحِّيَّةَ اللَّذِيذَةَ، وَأَشْرَبُ الحَلِيبَ مَعَ إِخْوَتِي لِأَكُونَ قَوِيًّا!»', 'act4_pic2_breakfast');
 
             } else if (picId === 'school') {
 
@@ -141,15 +141,16 @@
 
         ======================================================== */
 
-        function clickDiffItem(itemId) {
+        function clickDiffItem(itemId, circleId) {
 
             if (itemId === 'pencils_match') {
 
-                document.getElementById('circle-diff-pencils').classList.add('draw');
+                const targetCircle = document.getElementById(circleId || 'circle-diff-pencils');
+                if (targetCircle) targetCircle.classList.add('draw');
 
                 mascotCelebrates();
 
-                mascotSpeak('🌟 <b style="color: #16a34a;">أحسنت يا بطل!</b> هذان قلمان متشابهان بِالْكَامِل مع القلمين في الأعلى!', 'act5_diff_pencils_correct');
+                mascotSpeak('🌟 <b style="color: #16a34a;">أحسنت يا بطل!</b> هذه ثلاثة أقلام متشابهة بِالْكَامِل مع الأقلام الثلاثة في الأعلى!', 'act5_diff_pencils_correct');
 
             } else if (itemId === 'pencils_wrong') {
 
@@ -159,7 +160,7 @@
 
                 setTimeout(() => card.classList.remove('shake'), 500);
 
-                mascotSpeak('⚠️ ابحث عن <b>قلمين اثنين</b> يشبهان القلمين في المربع الأخضر بالأعلى!', 'act5_diff_pencils_prompt');
+                mascotSpeak('⚠️ هذا قلم واحد فقط! ابحث عن <b>ثلاثة أقلام</b> تشبه الأقلام الثلاثة في المربع الأخضر بالأعلى!', 'act5_diff_pencils_prompt');
 
             } else if (itemId === 'hens_match') {
 
@@ -228,20 +229,34 @@
                 setTimeout(() => {
 
                     document.getElementById('circle-diff-pencils').classList.add('draw');
+                    const c1 = document.getElementById('circle-diff-pencils1');
+                    const c2 = document.getElementById('circle-diff-pencils2');
+                    if (c1) c1.classList.add('draw');
+                    if (c2) c2.classList.add('draw');
 
-                    mascotSpeak('✏️ في الصندوق الأيمن: هذان قلمان يشبهان القلمين في الأعلى!', 'act5_diff_pencils_correct', () => {
+                    mascotSpeak('✏️ في الصندوق الأيمن: هذه ثلاثة أقلام تشبه الأقلام الثلاثة في الأعلى!', 'act5_diff_pencils_correct', () => {
 
                         setTimeout(() => {
 
-                            document.getElementById('circle-diff-tennis').classList.add('draw');
+                            document.getElementById('circle-diff-hens').classList.add('draw');
 
-                            mascotSpeak('🎾 في صف الكرات: كرة التنس هي المختلفة عن كرتي القدم!', 'act5_diff_balls_correct', () => {
+                            mascotSpeak('🐔 في الصندوق الأيسر: هذه دجاجة تشبه الدجاجة في المربع الأخضر!', 'act5_diff_hens_correct', () => {
 
                                 setTimeout(() => {
 
-                                    document.getElementById('circle-diff-yellowbook').classList.add('draw');
+                                    document.getElementById('circle-diff-tennis').classList.add('draw');
 
-                                    mascotSpeak('📚 وفي صف الكتب: الكتاب الأصفر هو المختلف عن الأزرقين!', 'act5_diff_books_correct');
+                                    mascotSpeak('🎾 في صف الكرات: كرة التنس هي المختلفة عن كرتي القدم!', 'act5_diff_balls_correct', () => {
+
+                                        setTimeout(() => {
+
+                                            document.getElementById('circle-diff-yellowbook').classList.add('draw');
+
+                                            mascotSpeak('📚 وفي صف الكتب: الكتاب الأصفر هو المختلف عن الأزرقين!', 'act5_diff_books_correct');
+
+                                        }, 1500);
+
+                                    });
 
                                 }, 1500);
 
@@ -289,7 +304,7 @@
 
                 document.getElementById('pick-alif').classList.add('selected');
 
-                mascotSpeak('اخترت صوت المد: <b>( آااا )</b> مثل صوت A في Cat. الآن اضغط على الفراغ المناسب!', 'phonics_a');
+                mascotSpeak('اخترت صوت المد: <b>( آااا )</b>. الآن اضغط على الفراغ المناسب!', 'phonics_a');
 
             } else {
 
@@ -395,7 +410,7 @@
 
                     document.getElementById('text-nar').classList.add('show');
 
-                    mascotSpeak('🔥 كلمة <b>(نَارُ)</b>: نَـ... آاا... رُ $\\rightarrow$ نَارُ!', 'act5_nar', () => {
+                    mascotSpeak('🔥 كلمة <b>(نَارُ)</b>: نَـ... آاا... رُ ➔ نَارُ!', 'act5_nar', () => {
 
                         setTimeout(() => {
 
@@ -407,7 +422,7 @@
 
                             document.getElementById('text-mrma').classList.add('show');
 
-                            mascotSpeak('⚽ كلمة <b>(مَرْمَى)</b>: مَرْ... مَى $\\rightarrow$ مَرْمَى!', 'act5_mrma', () => {
+                            mascotSpeak('⚽ كلمة <b>(مَرْمَى)</b>: مَرْ... مَى ➔ مَرْمَى!', 'act5_mrma', () => {
 
                                 setTimeout(() => {
 
@@ -419,7 +434,7 @@
 
                                     document.getElementById('text-dar').classList.add('show');
 
-                                    mascotSpeak('🏡 كلمة <b>(دَارُ)</b>: دَ... آاا... رُ $\\rightarrow$ دَارُ!', 'act5_dar', () => {
+                                    mascotSpeak('🏡 كلمة <b>(دَارُ)</b>: دَ... آاا... رُ ➔ دَارُ!', 'act5_dar', () => {
 
                                         setTimeout(() => {
 
@@ -431,7 +446,7 @@
 
                                             document.getElementById('text-halwa').classList.add('show');
 
-                                            mascotSpeak('🍬 كلمة <b>(حَلْوَى)</b>: حَلْـ... وَى $\\rightarrow$ حَلْوَى!', 'act5_halwa', () => {
+                                            mascotSpeak('🍬 كلمة <b>(حَلْوَى)</b>: حَلْـ... وَى ➔ حَلْوَى!', 'act5_halwa', () => {
 
                                                 setTimeout(() => {
 
@@ -443,7 +458,7 @@
 
                                                     document.getElementById('text-asa').classList.add('show');
 
-                                                    mascotSpeak('🦯 كلمة <b>(عَصَا)</b>: عَصَـ... آاا $\\rightarrow$ عَصَا!', 'act5_asa', () => {
+                                                    mascotSpeak('🦯 كلمة <b>(عَصَا)</b>: عَصَـ... آاا ➔ عَصَا!', 'act5_asa', () => {
 
                                                         setTimeout(() => {
 
@@ -547,7 +562,7 @@
 
             mascotSpeak('💡 مَرْحَى يَا أَبْطَال، سنتعلم اليوم كيف نميز الأقصر والأطول...', 'teach_intro', () => {
 
-                mascotSpeak('🦒 انظروا إلى الزرافتين.. الزرافة التي على اليمين هي <b>الأطول</b>، سنضع حولها دائرة الآن!', 'teach_giraffe', () => {
+                mascotSpeak('🦒 انظروا إلى الزرافتين.. الزرافة التي على اليسار هي <b>الأطول</b>، سنضع حولها دائرة الآن!', 'teach_giraffe', () => {
 
                     document.getElementById('circle-tall-giraffe').classList.add('draw');
 
@@ -597,7 +612,7 @@
 
                 mascotCelebrates();
 
-                mascotSpeak('👧 <b style="color: #e11d48;">البِنْتُ أَمَامَ الكُرْسِيّ!</b>', 'act7_girl_infront');
+                mascotSpeak('👧 <b style="color: #e11d48;">البِنْتُ خَلْفَ الكُرْسِيّ!</b>', 'act7_girl_infront');
 
             } else if (itemId === 'boy') {
 
@@ -605,7 +620,7 @@
 
                 mascotCelebrates();
 
-                mascotSpeak('👦 <b style="color: #f59e0b;">الوَلَدُ خَلْفَ الكُرْسِيّ!</b>', 'act7_boy_behind');
+                mascotSpeak('👦 <b style="color: #f59e0b;">الوَلَدُ أَمَامَ الكُرْسِيّ!</b>', 'act7_boy_behind');
 
             }
 
@@ -1029,23 +1044,23 @@
 
                 mascotSpeak('🐑 خَـرُ... <b>و</b>... فُ ➔ <b>خَـرُوْف</b>! أحسنت صارت خَرُوف!', 'vowel_w_fill_kharuf');
 
-            } else if (wordKey === 'suf') {
+            } else if (wordKey === 'hut') {
 
-                if (label) { label.innerHTML = '✅ صُـوْف'; label.style.color = '#059669'; }
+                if (label) { label.innerHTML = '✅ حُـوْت'; label.style.color = '#059669'; }
 
-                mascotSpeak('🧶 صُـ... <b>و</b>... فُ ➔ <b>صُـوْف</b>! صوف الخروف الناعم!', 'vowel_w_fill_suf');
+                mascotSpeak('🐳 حُـ... <b>و</b>... تُ ➔ <b>حُـوْت</b>! حوت كبير يسبح في البحر!', 'vowel_w_fill_hut');
+
+            } else if (wordKey === 'sus') {
+
+                if (label) { label.innerHTML = '✅ صُـوْص'; label.style.color = '#059669'; }
+
+                mascotSpeak('🐥 صُـ... <b>و</b>... صُ ➔ <b>صُـوْص</b>! صوص أصفر لطيف!', 'vowel_w_fill_sus');
 
             } else if (wordKey === 'laymun') {
 
                 if (label) { label.innerHTML = '✅ لَيْـمُـوْن'; label.style.color = '#059669'; }
 
                 mascotSpeak('🍋 لَيْـمُـ... <b>و</b>... نُ ➔ <b>لَيْـمُـوْن</b>! ليمون أصفر لذيذ!', 'vowel_w_fill_laymun');
-
-            } else if (wordKey === 'nusur') {
-
-                if (label) { label.innerHTML = '✅ نُـسُـوْر'; label.style.color = '#059669'; }
-
-                mascotSpeak('🦅 نُـسُـ... <b>و</b>... رُ ➔ <b>نُـسُـوْر</b>! نسور قوية تطير في السماء!', 'vowel_w_fill_nusur');
 
             }
 
@@ -1055,17 +1070,17 @@
 
             fillWWord('kharuf');
 
-            setTimeout(() => fillWWord('suf'), 3500);
+            setTimeout(() => fillWWord('hut'), 3500);
 
-            setTimeout(() => fillWWord('laymun'), 7000);
+            setTimeout(() => fillWWord('sus'), 7000);
 
-            setTimeout(() => fillWWord('nusur'), 10500);
+            setTimeout(() => fillWWord('laymun'), 10500);
 
         }
 
         function resetWFill() {
 
-            ['kharuf', 'suf', 'laymun', 'nusur'].forEach(k => {
+            ['kharuf', 'hut', 'sus', 'laymun'].forEach(k => {
 
                 const slot = document.getElementById('slot-w-' + k);
 
