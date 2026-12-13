@@ -1,0 +1,1712 @@
+/* ==========================================================================
+ * منصة قراءتي التفاعلية الذكية - مختبر الفهم المسموع وتكوين الجمل التفاعلي
+ * (Interactive Listening Comprehension & Sentence Builder Lab)
+ * إعداد وتطوير: المهندس أسامة خليل هاشم
+ * ========================================================================== */
+
+/* ==========================================================================
+ * 1. بطاقة الوصول السريع في القائمة الجانبية
+ * ========================================================================== */
+.sidebar-listen-card {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 2px solid #c7d2fe;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.1);
+    transition: all 0.25s ease;
+}
+
+.sidebar-listen-card:hover {
+    transform: translateY(-2px);
+    border-color: #6366f1;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.18);
+}
+
+.sidebar-listen-title {
+    font-weight: 900;
+    color: #3730a3;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar-listen-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.sidebar-listen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.sidebar-listen-mini-btn {
+    background: #ffffff;
+    border: 1px solid #a5b4fc;
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #3730a3;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-listen-mini-btn:hover {
+    background: #4f46e5;
+    color: #ffffff;
+    border-color: #3730a3;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+ * 2. إطار النافذة الموسّعة وشريط التبويبات
+ * ========================================================================== */
+.ls-modal-box {
+    max-width: 1140px;
+    width: 96%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.ls-modal-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+    color: #ffffff;
+}
+
+.ls-header-stats-pill {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.ls-modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.ls-tabs-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 8px;
+    margin-bottom: 16px;
+}
+
+.ls-tab-btn {
+    flex: 1 1 150px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.ls-tab-btn:hover {
+    border-color: #6366f1;
+    color: #4f46e5;
+}
+
+.ls-tab-btn.active {
+    background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+    color: #ffffff;
+    border-color: #4338ca;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+}
+
+.ls-tab-pane {
+    display: none;
+}
+
+.ls-tab-pane.active {
+    display: block;
+    animation: lsFadeIn 0.22s ease;
+}
+
+@keyframes lsFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lsShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ==========================================================================
+ * 3. عناصر التحكم والأزرار والأدوات المشتركة
+ * ========================================================================== */
+.ls-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.ls-filter-pills,
+.ls-filter-row,
+.ls-mode-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.ls-pill {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.ls-pill:hover {
+    border-color: #6366f1;
+    color: #4f46e5;
+}
+
+.ls-pill.active {
+    background: #4f46e5;
+    border-color: #4338ca;
+    color: #ffffff;
+}
+
+.ls-select,
+.ls-input {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.ls-toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+}
+
+.ls-nav-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #334155;
+}
+
+.ls-btn-primary,
+.ls-btn-secondary,
+.ls-btn-ghost,
+.ls-btn-mini {
+    font-family: inherit;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    border: 1.5px solid transparent;
+}
+
+.ls-btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+    color: #ffffff;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
+}
+
+.ls-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+}
+
+.ls-btn-secondary {
+    background: #eef2ff;
+    color: #3730a3;
+    border-color: #c7d2fe;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+}
+
+.ls-btn-secondary:hover:not(:disabled) {
+    background: #e0e7ff;
+}
+
+.ls-btn-ghost {
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+    padding: 8px 13px;
+    font-size: 0.86rem;
+}
+
+.ls-btn-ghost:hover:not(:disabled) {
+    border-color: #6366f1;
+    color: #4f46e5;
+}
+
+.ls-btn-mini {
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    border-radius: 9px;
+}
+
+.ls-btn-mini:hover:not(:disabled) {
+    border-color: #4f46e5;
+    color: #4f46e5;
+}
+
+.ls-btn-danger:hover:not(:disabled) {
+    border-color: #ef4444;
+    color: #dc2626;
+}
+
+.ls-btn-lg {
+    padding: 11px 20px;
+    font-size: 0.96rem;
+}
+
+.ls-btn-primary:disabled,
+.ls-btn-secondary:disabled,
+.ls-btn-ghost:disabled,
+.ls-btn-mini:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ls-unit-tag,
+.ls-level-tag,
+.ls-mastered-tag,
+.ls-pending-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    border: 1px solid #cbd5e1;
+}
+
+.ls-level-tag {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.ls-mastered-tag {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.ls-pending-tag {
+    background: #eef2ff;
+    color: #3730a3;
+    border-color: #c7d2fe;
+}
+
+/* ==========================================================================
+ * 4. التبويب 1: استوديو الفهم المسموع والقصص
+ * ========================================================================== */
+.ls-stories-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.ls-story-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-left: 4px;
+}
+
+.ls-story-list-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.ls-story-list-btn:hover {
+    border-color: #818cf8;
+    background: #f8fafc;
+}
+
+.ls-story-list-btn.active {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+    border-color: #4f46e5;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.14);
+}
+
+.ls-story-list-btn.mastered {
+    border-right: 4px solid #10b981;
+}
+
+.ls-story-list-emoji {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.ls-story-list-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ls-story-list-meta strong {
+    font-size: 0.88rem;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ls-story-list-meta small {
+    font-size: 0.74rem;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ls-story-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ls-story-hero {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #c7d2fe;
+    border-radius: 18px;
+    padding: 14px 16px;
+}
+
+.ls-story-hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ls-story-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.ls-story-title {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1e1b4b;
+}
+
+.ls-story-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ls-transcript-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.ls-transcript-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.ls-listening-veil {
+    background: linear-gradient(135deg, #312e81 0%, #1e40af 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 800;
+}
+
+.ls-veil-icon {
+    font-size: 2.2rem;
+}
+
+.ls-story-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ls-line-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ls-line-chip:hover,
+.ls-line-chip.playing {
+    border-color: #4f46e5;
+    background: #eef2ff;
+}
+
+.ls-line-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e0e7ff;
+    color: #3730a3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.ls-line-text {
+    flex: 1;
+}
+
+.ls-questions-box {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.ls-questions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.ls-questions-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #1e293b;
+}
+
+.ls-questions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.ls-q-card {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ls-q-card.is-correct {
+    background: #f0fdf4;
+    border-color: #22c55e;
+}
+
+.ls-q-card.is-wrong {
+    background: #fffbeb;
+    border-color: #f59e0b;
+}
+
+.ls-q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.ls-q-num {
+    color: #4f46e5;
+}
+
+.ls-q-skill {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.ls-q-prompt {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.45;
+}
+
+.ls-q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ls-q-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: right;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.ls-q-opt:hover {
+    border-color: #6366f1;
+}
+
+.ls-q-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+}
+
+.ls-q-opt.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    animation: lsShake 0.25s ease;
+}
+
+.ls-q-hint {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #92400e;
+    background: #fef3c7;
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+
+.ls-q-ok {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #166534;
+}
+
+.ls-story-celebrate,
+.ls-feedback-banner {
+    margin-top: 12px;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 0.94rem;
+}
+
+.ls-story-celebrate,
+.ls-feedback-banner.success {
+    background: #dcfce7;
+    border: 1.5px solid #22c55e;
+    color: #14532d;
+}
+
+.ls-feedback-banner.warn {
+    background: #fef3c7;
+    border: 1.5px solid #f59e0b;
+    color: #78350f;
+}
+
+/* ==========================================================================
+ * 5. التبويب 2: مختبر تكوين وترتيب الجمل
+ * ========================================================================== */
+.ls-builder-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ls-builder-prompt-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid #c7d2fe;
+    border-radius: 16px;
+    padding: 14px 16px;
+}
+
+.ls-builder-prompt-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 240px;
+}
+
+.ls-builder-emoji {
+    font-size: 2.4rem;
+}
+
+.ls-builder-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.ls-builder-instruction {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.ls-builder-prompt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ls-role-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ls-legend-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    border: 1.5px solid transparent;
+}
+
+.ls-role-verb {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+}
+
+.ls-role-noun {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1e40af;
+}
+
+.ls-role-prep {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #5b21b6;
+}
+
+.ls-role-adj {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.ls-track-wrapper,
+.ls-bank-wrapper {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.ls-track-wrapper.drag-over,
+.ls-bank-wrapper.drag-over {
+    border-color: #4f46e5;
+    background: #eef2ff;
+}
+
+.ls-track-label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.ls-sentence-track,
+.ls-word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-height: 62px;
+}
+
+.ls-slot-empty {
+    min-width: 78px;
+    height: 48px;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.ls-tile-bank {
+    background: #ffffff;
+    border: 2px solid #94a3b8;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ls-tile-bank:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.18);
+}
+
+.ls-tile-placed {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 2px solid #6366f1;
+    border-radius: 14px;
+    padding: 5px 6px;
+    box-shadow: 0 3px 8px rgba(79, 70, 229, 0.14);
+}
+
+.ls-tile-placed.drag-over {
+    outline: 3px solid #0284c7;
+}
+
+.ls-tile-placed.tile-correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+}
+
+.ls-tile-placed.tile-wrong {
+    background: #fef3c7;
+    border-color: #d97706;
+    color: #78350f;
+    animation: lsShake 0.25s ease;
+}
+
+.ls-tile-word-btn {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: inherit;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.ls-tile-move {
+    width: 24px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.85);
+    color: #334155;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.ls-tile-move:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.ls-builder-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.ls-bank-empty,
+.ls-empty-state {
+    text-align: center;
+    padding: 18px;
+    color: #475569;
+    font-weight: 800;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==========================================================================
+ * 6. التبويب 3: إكمال الجملة بالاستماع وتسلسل أحداث القصة
+ * ========================================================================== */
+.ls-cloze-card {
+    background: #ffffff;
+    border: 2px solid #c7d2fe;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ls-cloze-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ls-cloze-audio-bar {
+    display: flex;
+    justify-content: center;
+}
+
+.ls-cloze-sentence {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ls-cloze-blank {
+    display: inline-block;
+    min-width: 110px;
+    padding: 4px 14px;
+    border-radius: 12px;
+    border: 2px dashed #4f46e5;
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.ls-cloze-blank.filled {
+    border-style: solid;
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.ls-cloze-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+}
+
+.ls-cloze-opt {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 12px;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ls-cloze-opt:hover {
+    border-color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.ls-cloze-opt-emoji {
+    font-size: 1.8rem;
+}
+
+.ls-cloze-opt-word {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.ls-cloze-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+}
+
+.ls-cloze-opt.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    animation: lsShake 0.25s ease;
+}
+
+.ls-cloze-nav-footer {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ls-seq-title {
+    margin: 6px 0 0;
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: #1e1b4b;
+}
+
+.ls-seq-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ls-seq-instruction {
+    font-size: 0.9rem;
+    color: #334155;
+    font-weight: 700;
+}
+
+.ls-seq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.ls-seq-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.ls-seq-card:hover {
+    border-color: #6366f1;
+}
+
+.ls-seq-card.picked {
+    background: #eef2ff;
+    border-color: #4f46e5;
+}
+
+.ls-seq-card.seq-ok {
+    background: #dcfce7;
+    border-color: #16a34a;
+}
+
+.ls-seq-card.seq-wrong {
+    background: #fef3c7;
+    border-color: #d97706;
+}
+
+.ls-seq-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ls-seq-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+}
+
+.ls-seq-emoji {
+    font-size: 1.4rem;
+}
+
+.ls-seq-spk {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+.ls-seq-card-text {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+ * 7. التبويب 4: ورشة تكوين الجمل الحرة ودفتري
+ * ========================================================================== */
+.ls-sandbox-canvas-card {
+    background: #ffffff;
+    border: 2px solid #c7d2fe;
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+}
+
+.ls-sandbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ls-sandbox-head small {
+    color: #475569;
+    font-weight: 700;
+}
+
+.ls-sandbox-actions,
+.ls-sandbox-playbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ls-sandbox-track {
+    min-height: 70px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.ls-sandbox-empty {
+    width: 100%;
+    text-align: center;
+    color: #64748b;
+    font-weight: 800;
+}
+
+.ls-sandbox-word {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    transition: transform 0.15s ease;
+}
+
+.ls-sandbox-word.karaoke-active {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px #f59e0b;
+}
+
+.ls-sandbox-word-del {
+    background: rgba(255, 255, 255, 0.75);
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: #dc2626;
+}
+
+.ls-sandbox-preview-line {
+    margin-top: 10px;
+    font-size: 0.94rem;
+    color: #334155;
+}
+
+.ls-trays-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ls-tray-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-top-width: 4px;
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+
+.ls-tray-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.ls-tray-count {
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+}
+
+.ls-tray-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ls-tray-btn {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.15s ease;
+}
+
+.ls-tray-btn:hover {
+    transform: translateY(-1px);
+}
+
+.ls-notebook-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.ls-notebook-head h4 {
+    margin: 0 0 10px;
+    color: #1e293b;
+}
+
+.ls-notebook-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ls-notebook-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 12px;
+}
+
+.ls-notebook-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #4f46e5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+
+.ls-notebook-text {
+    flex: 1;
+    font-weight: 900;
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.ls-notebook-date {
+    color: #64748b;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+ * 8. التبويب 5: لوحة الإتقان وأوراق العمل A4
+ * ========================================================================== */
+.ls-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ls-kpi-card {
+    background: #ffffff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+}
+
+.ls-kpi-val {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #4f46e5;
+}
+
+.ls-kpi-lbl {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.ls-badges-section,
+.ls-unit-progress-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.ls-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.ls-badge-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.ls-badge-card.unlocked {
+    background: #f0fdf4;
+    border-color: #22c55e;
+}
+
+.ls-badge-card.locked {
+    background: #f8fafc;
+    opacity: 0.72;
+}
+
+.ls-badge-icon {
+    font-size: 1.8rem;
+}
+
+.ls-badge-title {
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: #0f172a;
+}
+
+.ls-badge-desc {
+    font-size: 0.76rem;
+    color: #475569;
+    font-weight: 700;
+}
+
+.ls-badge-state {
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.ls-unit-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ls-unit-bar-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 90px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+
+.ls-unit-bar-track {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ls-unit-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.ls-a4-studio {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+.ls-a4-controls {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ls-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #334155;
+}
+
+.ls-field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ls-a4-preview-wrap {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.ls-a4-preview-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.ls-a4-preview-sheet {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 12px;
+    padding: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+}
+
+/* ==========================================================================
+ * 9. الوضع الليلي المريح للعين (Dark Mode)
+ * ========================================================================== */
+html[data-theme="dark"] .ls-tabs-bar,
+html[data-theme="dark"] .ls-toolbar,
+html[data-theme="dark"] .ls-transcript-box,
+html[data-theme="dark"] .ls-track-wrapper,
+html[data-theme="dark"] .ls-bank-wrapper,
+html[data-theme="dark"] .ls-notebook-card,
+html[data-theme="dark"] .ls-a4-controls,
+html[data-theme="dark"] .ls-a4-preview-wrap,
+html[data-theme="dark"] .ls-cloze-sentence {
+    background: #0f172a !important;
+    border-color: #2d4066 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .ls-story-hero,
+html[data-theme="dark"] .ls-questions-box,
+html[data-theme="dark"] .ls-builder-prompt-card,
+html[data-theme="dark"] .ls-cloze-card,
+html[data-theme="dark"] .ls-sandbox-canvas-card,
+html[data-theme="dark"] .ls-tray-card,
+html[data-theme="dark"] .ls-kpi-card,
+html[data-theme="dark"] .ls-badges-section,
+html[data-theme="dark"] .ls-unit-progress-card,
+html[data-theme="dark"] .ls-story-list-btn,
+html[data-theme="dark"] .ls-notebook-row,
+html[data-theme="dark"] .ls-tab-btn:not(.active),
+html[data-theme="dark"] .ls-pill:not(.active),
+html[data-theme="dark"] .ls-btn-ghost,
+html[data-theme="dark"] .ls-btn-mini,
+html[data-theme="dark"] .ls-select,
+html[data-theme="dark"] .ls-input,
+html[data-theme="dark"] .ls-toggle-chip,
+html[data-theme="dark"] .ls-line-chip,
+html[data-theme="dark"] .ls-q-card,
+html[data-theme="dark"] .ls-q-opt,
+html[data-theme="dark"] .ls-cloze-opt,
+html[data-theme="dark"] .ls-seq-card {
+    background: #172238 !important;
+    border-color: #2d4066 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .ls-story-list-btn.active {
+    background: #1e293b !important;
+    border-color: #818cf8 !important;
+}
+
+html[data-theme="dark"] .ls-story-title,
+html[data-theme="dark"] .ls-seq-title,
+html[data-theme="dark"] .ls-questions-header h4,
+html[data-theme="dark"] .ls-builder-instruction,
+html[data-theme="dark"] .ls-q-prompt,
+html[data-theme="dark"] .ls-cloze-opt-word,
+html[data-theme="dark"] .ls-seq-card-text,
+html[data-theme="dark"] .ls-notebook-text,
+html[data-theme="dark"] .ls-story-list-meta strong,
+html[data-theme="dark"] .ls-tray-head,
+html[data-theme="dark"] .ls-badge-title,
+html[data-theme="dark"] .ls-nav-counter,
+html[data-theme="dark"] .ls-track-label,
+html[data-theme="dark"] .ls-transcript-head,
+html[data-theme="dark"] .ls-field,
+html[data-theme="dark"] .ls-a4-preview-title {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .ls-story-list-meta small,
+html[data-theme="dark"] .ls-kpi-lbl,
+html[data-theme="dark"] .ls-badge-desc,
+html[data-theme="dark"] .ls-notebook-date,
+html[data-theme="dark"] .ls-sandbox-head small,
+html[data-theme="dark"] .ls-seq-instruction {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .ls-tile-bank,
+html[data-theme="dark"] .ls-tile-placed {
+    background: #1b2842 !important;
+    border-color: #6366f1 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .ls-tile-move {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .ls-tile-placed.tile-correct,
+html[data-theme="dark"] .ls-q-opt.correct,
+html[data-theme="dark"] .ls-cloze-opt.correct,
+html[data-theme="dark"] .ls-seq-card.seq-ok,
+html[data-theme="dark"] .ls-badge-card.unlocked {
+    background: #064e3b !important;
+    border-color: #10b981 !important;
+    color: #ecfdf5 !important;
+}
+
+html[data-theme="dark"] .ls-tile-placed.tile-wrong,
+html[data-theme="dark"] .ls-q-card.is-wrong,
+html[data-theme="dark"] .ls-seq-card.seq-wrong {
+    background: #451a03 !important;
+    border-color: #f59e0b !important;
+    color: #fef3c7 !important;
+}
+
+html[data-theme="dark"] .ls-q-opt.wrong,
+html[data-theme="dark"] .ls-cloze-opt.wrong {
+    background: #450a0a !important;
+    border-color: #ef4444 !important;
+    color: #fee2e2 !important;
+}
+
+html[data-theme="dark"] .ls-role-verb {
+    background: #064e3b !important;
+    border-color: #10b981 !important;
+    color: #a7f3d0 !important;
+}
+
+html[data-theme="dark"] .ls-role-noun {
+    background: #1e3a8a !important;
+    border-color: #60a5fa !important;
+    color: #dbeafe !important;
+}
+
+html[data-theme="dark"] .ls-role-prep {
+    background: #3b0764 !important;
+    border-color: #a78bfa !important;
+    color: #ede9fe !important;
+}
+
+html[data-theme="dark"] .ls-role-adj {
+    background: #451a03 !important;
+    border-color: #fbbf24 !important;
+    color: #fef3c7 !important;
+}
+
+html[data-theme="dark"] .ls-kpi-val {
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] .ls-a4-preview-sheet {
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+
+html[data-theme="dark"] .ls-a4-preview-sheet * {
+    color: #0f172a !important;
+}
+
+/* ==========================================================================
+ * 10. التجاوب مع الشاشات والأجهزة اللوحية والهواتف
+ * ========================================================================== */
+@media (max-width: 900px) {
+    .ls-stories-layout,
+    .ls-a4-studio {
+        grid-template-columns: 1fr;
+    }
+
+    .ls-story-sidebar {
+        max-height: 220px;
+    }
+
+    .ls-unit-bar-row {
+        grid-template-columns: 150px 1fr 75px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ls-story-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ls-cloze-sentence {
+        font-size: 1.25rem;
+        padding: 14px;
+    }
+
+    .ls-unit-bar-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

@@ -104,6 +104,7 @@ def run_integration_audit():
         'reading-anatomy.js': os.path.join(BASE_DIR, 'js', 'core', 'reading-anatomy.js'),
         'sight-fluency.js': os.path.join(BASE_DIR, 'js', 'core', 'sight-fluency.js'),
         'phonics-dictionary.js': os.path.join(BASE_DIR, 'js', 'core', 'phonics-dictionary.js'),
+        'listening-sentence-lab.js': os.path.join(BASE_DIR, 'js', 'core', 'listening-sentence-lab.js'),
         'audio.js': os.path.join(BASE_DIR, 'js', 'core', 'audio.js'),
         'theme.js': os.path.join(BASE_DIR, 'js', 'core', 'theme.js'),
         'view-loader.js': os.path.join(BASE_DIR, 'js', 'core', 'view-loader.js'),
@@ -731,6 +732,61 @@ def run_integration_audit():
     else:
         successes.append(f"قاعدة مفردات المعجم المصور مكتملة ({pd_words_count} كلمة منهجية وتغطية شاملة للحروف الـ 28).")
 
+    # 8 ع. فحص مختبر الفهم المسموع وتكوين الجمل التفاعلي (ListeningSentenceLab - جديد v3.69)
+    print("\n--- فحص مختبر الفهم المسموع وتكوين الجمل التفاعلي (ListeningSentenceLab) ---")
+    ls_elements = [
+        ('نافذة مختبر الفهم المسموع وتكوين الجمل', 'listeningSentenceModal'),
+        ('بطاقة الإحصاء السريع برأس المختبر', 'lsHeaderBadgeStats'),
+        ('بطاقة المختبر بالقائمة الجانبية', 'sidebarListeningSentenceCard'),
+        ('تبويب الفهم المسموع', 'tabListen_stories'),
+        ('حاوية الفهم المسموع', 'paneListen_stories'),
+        ('تبويب تكوين الجمل', 'tabListen_builder'),
+        ('حاوية تكوين الجمل', 'paneListen_builder'),
+        ('تبويب إكمال وتسلسل', 'tabListen_cloze'),
+        ('حاوية إكمال وتسلسل', 'paneListen_cloze'),
+        ('تبويب ورشة الجمل الحرة', 'tabListen_sandbox'),
+        ('حاوية ورشة الجمل الحرة', 'paneListen_sandbox'),
+        ('تبويب الإتقان وأوراق A4', 'tabListen_worksheets'),
+        ('حاوية الإتقان وأوراق A4', 'paneListen_worksheets')
+    ]
+    for ls_title, ls_id in ls_elements:
+        if ls_id not in dom_ids:
+            errors.append(f"عنصر مختبر الفهم المسموع {ls_title} ({ls_id}) مفقود!")
+    if not any("عنصر مختبر الفهم المسموع" in e for e in errors):
+        successes.append(f"كافة عناصر مختبر الفهم المسموع وتكوين الجمل ({len(ls_elements)} عنصراً) متكاملة بنسبة 100%.")
+
+    if 'ListeningSentenceLab.openModal' not in top_html:
+        errors.append("ربط ListeningSentenceLab.openModal مفقود في مركز الأدوات بشريط التطبيق العلوي!")
+    if 'listeningSentenceModal' not in modals_txt or 'ListeningSentenceLab.closeModal' not in modals_txt:
+        errors.append("إغلاق listeningSentenceModal عبر الخلفية ومفتاح Escape غير مفعّل في js/core/modals.js!")
+    if './css/listening-sentence-lab.css' not in sw_txt or './js/core/listening-sentence-lab.js' not in sw_txt:
+        errors.append("أصول مختبر الفهم المسموع وتكوين الجمل مفقودة من ASSETS_TO_CACHE في sw.js!")
+    if 'css/listening-sentence-lab.css' not in bstd_txt or 'js/core/listening-sentence-lab.js' not in bstd_txt:
+        errors.append("أصول مختبر الفهم المسموع وتكوين الجمل مفقودة من tools/build_standalone.py!")
+
+    ls_path = os.path.join(BASE_DIR, 'js', 'core', 'listening-sentence-lab.js')
+    with open(ls_path, 'r', encoding='utf-8') as f:
+        ls_txt = f.read()
+    ls_audio_keys = set(re.findall(r"(?:audioKey|fullAudioKey):\s*'([^']+)'", ls_txt))
+    ls_audio_keys.update(re.findall(r"playSoundKey\(\s*'([^']+)'", ls_txt))
+    ls_missing_audio = [
+        k for k in sorted(ls_audio_keys)
+        if not (os.path.exists(os.path.join(BASE_DIR, 'audio', f"{k}.mp3")) and os.path.getsize(os.path.join(BASE_DIR, 'audio', f"{k}.mp3")) >= 2500)
+    ]
+    if ls_missing_audio:
+        errors.append(f"مفاتيح صوتية مفقودة أو غير صالحة في listening-sentence-lab.js: {ls_missing_audio}")
+    else:
+        successes.append(f"كافة المفاتيح الصوتية في listening-sentence-lab.js ({len(ls_audio_keys)} مفتاحاً) متوفرة على القرص وبحجم >= 2500 بايت 100%.")
+
+    ls_story_cnt = len(re.findall(r"id:\s*'st_[^']+'", ls_txt))
+    ls_sb_cnt = len(re.findall(r"id:\s*'sb_\d+'", ls_txt))
+    ls_cl_cnt = len(re.findall(r"id:\s*'cl_\d+'", ls_txt))
+    ls_seq_cnt = len(re.findall(r"id:\s*'seq_[^']+'", ls_txt))
+    if ls_story_cnt < 15 or ls_sb_cnt < 24 or ls_cl_cnt < 18 or ls_seq_cnt < 8:
+        errors.append(f"نقص في بنوك مختبر الفهم المسموع (قصص:{ls_story_cnt}/15، جمل:{ls_sb_cnt}/24، إكمال:{ls_cl_cnt}/18، تسلسل:{ls_seq_cnt}/8)!")
+    else:
+        successes.append(f"بنوك مختبر الفهم المسموع مكتملة ({ls_story_cnt} قصة، {ls_sb_cnt} جملة، {ls_cl_cnt} إكمال، {ls_seq_cnt} تسلسل).")
+
     # 8 ف. فحص تكامل الحزم التنفيذية المستقلة للإصدار v3.68 وبصماتها الرقمية
     print("\n--- فحص تكامل الحزم التنفيذية المستقلة (v3.68) وبصماتها SHA-256 ---")
     import hashlib
@@ -770,14 +826,14 @@ def run_integration_audit():
         errors.append("الحزمة الأحادية قراءتي_التفاعلية_الذكية.html مفقودة أو غير مكتملة!")
     else:
         st_txt = open(standalone_path, 'r', encoding='utf-8', errors='ignore').read()
-        for marker in ('SightFluencyLab', 'sf-grade-excellent', 'ReadingAnatomyEngine', 'PhonicsDictionary', 'pd-a4-stage-header', 'lesson1_items_prompt'):
+        for marker in ('SightFluencyLab', 'sf-grade-excellent', 'ReadingAnatomyEngine', 'PhonicsDictionary', 'ListeningSentenceLab', 'pd-a4-stage-header', 'lesson1_items_prompt'):
             if marker not in st_txt:
                 errors.append(f"الحزمة الأحادية تفتقد الرمز المطلوب: {marker}")
         unembedded_st = [u for u in re.findall(r'src=["\']([^"\']+\.png)["\']', st_txt) if not u.startswith('data:')]
         if unembedded_st:
             errors.append(f"الحزمة الأحادية تحتوي صوراً غير مدمجة Base64: {unembedded_st[:5]}")
         else:
-            successes.append("الحزمة الأحادية قراءتي_التفاعلية_الذكية.html متكاملة وتتضمن SightFluencyLab وReadingAnatomyEngine وPhonicsDictionary ومفاتيح v3.68 و0 صور غير مدمجة.")
+            successes.append("الحزمة الأحادية قراءتي_التفاعلية_الذكية.html متكاملة وتتضمن SightFluencyLab وReadingAnatomyEngine وPhonicsDictionary وListeningSentenceLab ومفاتيح v3.69 و0 صور غير مدمجة.")
 
     # فحص إعداد وأصول أندرويد v3.68 وحزمة APK إن وُجدت
     gradle_path = os.path.join(BASE_DIR, 'tools', 'android_src', 'app', 'build.gradle.kts')
@@ -841,7 +897,7 @@ def run_integration_audit():
         'css/lessons-unit3.css', 'css/lessons-unit4.css', 'css/lessons-unit5.css',
         'css/lessons-unit6.css', 'css/evaluation.css', 'css/enrichment.css',
         'css/blackboard.css', 'css/games.css', 'css/gamification.css', 'css/teacher-dashboard.css',
-        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/reading-anatomy.css', 'css/sight-fluency.css', 'css/phonics-dictionary.css', 'css/dark-mode.css'
+        'css/classroom-sync.css', 'css/classroom-quiz.css', 'css/interactive-guide.css', 'css/diagnostic-exams.css', 'css/voice-coach.css', 'css/dictation-lab.css', 'css/readers-theater.css', 'css/nasheed-studio.css', 'css/story-studio.css', 'css/student-profiles.css', 'css/reading-anatomy.css', 'css/sight-fluency.css', 'css/phonics-dictionary.css', 'css/listening-sentence-lab.css', 'css/dark-mode.css'
     ]
     for cf in css_files:
         if cf not in index_html:
@@ -855,7 +911,7 @@ def run_integration_audit():
         'js/core/evaluation.js', 'js/core/enrichment.js', 'js/core/blackboard.js',
         'js/core/games.js', 'js/core/gamification.js', 'js/core/teacher-dashboard.js',
         'js/core/classroom-sync.js', 'js/core/classroom-quiz.js', 'js/core/interactive-guide.js',
-        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/core/reading-anatomy.js', 'js/core/sight-fluency.js', 'js/core/phonics-dictionary.js', 'js/app.js'
+        'js/core/diagnostic-exams.js', 'js/core/voice-coach.js', 'js/core/dictation-lab.js', 'js/core/readers-theater.js', 'js/core/nasheed-studio.js', 'js/core/story-studio.js', 'js/core/student-profiles.js', 'js/core/reading-anatomy.js', 'js/core/sight-fluency.js', 'js/core/phonics-dictionary.js', 'js/core/listening-sentence-lab.js', 'js/app.js'
     ]
     for cs in core_scripts:
         if cs not in index_html:
@@ -905,6 +961,8 @@ def run_integration_audit():
         ('js/core/sight-fluency.js', open(os.path.join(BASE_DIR, 'js', 'core', 'sight-fluency.js'), encoding='utf-8').read()),
         ('css/phonics-dictionary.css', open(os.path.join(BASE_DIR, 'css', 'phonics-dictionary.css'), encoding='utf-8').read()),
         ('js/core/phonics-dictionary.js', open(os.path.join(BASE_DIR, 'js', 'core', 'phonics-dictionary.js'), encoding='utf-8').read()),
+        ('css/listening-sentence-lab.css', open(os.path.join(BASE_DIR, 'css', 'listening-sentence-lab.css'), encoding='utf-8').read()),
+        ('js/core/listening-sentence-lab.js', open(os.path.join(BASE_DIR, 'js', 'core', 'listening-sentence-lab.js'), encoding='utf-8').read()),
         ('js/core/ai-bridge.js', open(os.path.join(BASE_DIR, 'js', 'core', 'ai-bridge.js'), encoding='utf-8').read()),
         ('css/dark-mode.css', open(os.path.join(BASE_DIR, 'css', 'dark-mode.css'), encoding='utf-8').read()),
         ('js/core/theme.js', open(os.path.join(BASE_DIR, 'js', 'core', 'theme.js'), encoding='utf-8').read()),

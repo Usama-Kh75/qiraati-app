@@ -333,7 +333,8 @@ html[data-theme="dark"] .sidebar-enrichment-card,
 html[data-theme="dark"] .sidebar-blackboard-card,
 html[data-theme="dark"] .sidebar-games-card,
 html[data-theme="dark"] .sidebar-fluency-card,
-html[data-theme="dark"] .sidebar-dict-card {
+html[data-theme="dark"] .sidebar-dict-card,
+html[data-theme="dark"] .sidebar-listen-card {
     background: #172238 !important;
     border-color: #2d4066 !important;
     color: #e2e8f0 !important;
@@ -347,12 +348,17 @@ html[data-theme="dark"] .sidebar-dict-title {
     color: #5eead4 !important;
 }
 
+html[data-theme="dark"] .sidebar-listen-title {
+    color: #a5b4fc !important;
+}
+
 html[data-theme="dark"] .sidebar-gamification-mini-btn,
 html[data-theme="dark"] .sidebar-enrich-mini-btn,
 html[data-theme="dark"] .sidebar-bb-mini-btn,
 html[data-theme="dark"] .sidebar-games-mini-btn,
 html[data-theme="dark"] .sidebar-fluency-mini-btn,
-html[data-theme="dark"] .sidebar-dict-mini-btn {
+html[data-theme="dark"] .sidebar-dict-mini-btn,
+html[data-theme="dark"] .sidebar-listen-mini-btn {
     background: #0f172a !important;
     border-color: #334155 !important;
     color: #e2e8f0 !important;
@@ -645,12 +651,12 @@ html[data-theme="dark"] textarea {
  * 7. شبكة الأمان للأنماط المضمنة ذات الخلفيات الفاتحة والنصوص الداكنة
  *    مع استثناء قوالب الطباعة والشهادات (.grand-cert-print-container, .exam-paper-a4...)
  * ========================================================================== */
-html[data-theme="dark"] [style*="#ffffff" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *):not(.ss-print-sheet-mockup):not(.ss-print-sheet-mockup *),
-html[data-theme="dark"] [style*="background: white" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *),
-html[data-theme="dark"] [style*="background-color: white" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *),
-html[data-theme="dark"] [style*="#f8fafc" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *),
-html[data-theme="dark"] [style*="#f1f5f9" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *),
-html[data-theme="dark"] [style*="#e2e8f0" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *) {
+html[data-theme="dark"] [style*="#ffffff" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *):not(.ss-print-sheet-mockup):not(.ss-print-sheet-mockup *):not(.ls-a4-preview-sheet):not(.ls-a4-preview-sheet *),
+html[data-theme="dark"] [style*="background: white" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *):not(.ls-a4-preview-sheet):not(.ls-a4-preview-sheet *),
+html[data-theme="dark"] [style*="background-color: white" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *):not(.ls-a4-preview-sheet):not(.ls-a4-preview-sheet *),
+html[data-theme="dark"] [style*="#f8fafc" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *):not(.ls-a4-preview-sheet):not(.ls-a4-preview-sheet *),
+html[data-theme="dark"] [style*="#f1f5f9" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *):not(.ls-a4-preview-sheet):not(.ls-a4-preview-sheet *),
+html[data-theme="dark"] [style*="#e2e8f0" i]:not(.grand-cert-print-container):not(.grand-cert-print-container *):not(.exam-paper-a4):not(.exam-paper-a4 *):not(.print-sheet-paper):not(.print-sheet-paper *):not(.ls-a4-preview-sheet):not(.ls-a4-preview-sheet *) {
     background: #18243b !important;
     border-color: #2e4063 !important;
 }
@@ -689,7 +695,7 @@ html[data-theme="dark"] [style*="#fdf4ff" i],
 html[data-theme="dark"] [style*="#fae8ff" i],
 html[data-theme="dark"] [style*="#f5f3ff" i],
 html[data-theme="dark"] [style*="#ede9fe" i],
-html[data-theme="dark"] [style*="#eef2ff" i] {
+html[data-theme="dark"] [style*="#eef2ff" i]:not(.ls-a4-preview-sheet):not(.ls-a4-preview-sheet *) {
     background: #211d3a !important;
     border-color: #4c3b82 !important;
 }
@@ -796,7 +802,8 @@ html[data-theme="dark"] canvas {
 html[data-theme="dark"] .grand-cert-print-container,
 html[data-theme="dark"] .exam-paper-a4,
 html[data-theme="dark"] .print-sheet-paper,
-html[data-theme="dark"] .ss-print-sheet-mockup {
+html[data-theme="dark"] .ss-print-sheet-mockup,
+html[data-theme="dark"] .ls-a4-preview-sheet {
     background: #ffffff !important;
     color: #0f172a !important;
 }
@@ -804,7 +811,8 @@ html[data-theme="dark"] .ss-print-sheet-mockup {
 html[data-theme="dark"] .grand-cert-print-container *,
 html[data-theme="dark"] .exam-paper-a4 *,
 html[data-theme="dark"] .print-sheet-paper *,
-html[data-theme="dark"] .ss-print-sheet-mockup * {
+html[data-theme="dark"] .ss-print-sheet-mockup *,
+html[data-theme="dark"] .ls-a4-preview-sheet * {
     color: #0f172a !important;
 }
 

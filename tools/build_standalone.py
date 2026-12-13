@@ -6,7 +6,7 @@
 
 تقوم هذه الأداة بدمج:
 1. كافة واجهات المنهج الـ 46 وواجهات app-shell
-2. كافة ملفات التنسيق CSS (32 ملفاً) داخل وسم <style> وخط Tajawal المحلي
+2. كافة ملفات التنسيق CSS (33 ملفاً) داخل وسم <style> وخط Tajawal المحلي
 3. كافة الصور والأيقونات المستخدمة فعلياً بصيغة Data-URI Base64
 4. كافة الأصوات الفونيمية والتسجيلات الحديثة (2,926+ ملف MP3) بنسبة 100% داخل window.AUDIO_DATA
 5. كافة السكربتات البرمجية ومنظومات الألعاب والسبورات والتقييم والإثراء
@@ -123,6 +123,7 @@ def build_standalone():
         'css/reading-anatomy.css',
         'css/sight-fluency.css',
         'css/phonics-dictionary.css',
+        'css/listening-sentence-lab.css',
         'css/dark-mode.css'
     ]
 
@@ -270,6 +271,7 @@ def build_standalone():
         'js/core/reading-anatomy.js',
         'js/core/sight-fluency.js',
         'js/core/phonics-dictionary.js',
+        'js/core/listening-sentence-lab.js',
         'js/lessons/prep.js',
         'js/lessons/unit1.js',
         'js/lessons/unit2.js',

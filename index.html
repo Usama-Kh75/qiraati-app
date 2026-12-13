@@ -74,6 +74,7 @@
     <link rel="stylesheet" href="css/reading-anatomy.css">
     <link rel="stylesheet" href="css/sight-fluency.css">
     <link rel="stylesheet" href="css/phonics-dictionary.css">
+    <link rel="stylesheet" href="css/listening-sentence-lab.css">
     <link rel="stylesheet" href="css/dark-mode.css">
 
 </head>
@@ -96,7 +97,7 @@
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span>قراءتي التفاعلية الذكية</span>
-                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.68: المراجعة الشاملة لفصيح وإصلاح النصوص والصور والمقاطع الصوتية عبر جميع الدروس الـ 46 وتحديث الحزم التنفيذية المستقلة مع ترقية كاش PWA إلى v101">v3.68</span>
+                            <span class="app-version-badge" style="font-size: 0.78rem; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 800;" title="الإصدار v3.69: مختبر الفهم المسموع وتكوين الجمل التفاعلي وأوراق العمل الصفية A4 مع ترقية كاش PWA إلى v102">v3.69</span>
                         </div>
                         <div class="brand-author" style="font-size: 0.76rem; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: 0.01em;">
                             إعداد المهندس أسامة خليل هاشم
@@ -212,6 +213,13 @@
                                             <span class="mega-item-desc">مفردات مصورة ناطقة، أطلس الحروف الـ 28، وتحدي الصور</span>
                                         </div>
                                     </button>
+                                    <button class="mega-item" onclick="ListeningSentenceLab.openModal('stories'); closeToolsHub();">
+                                        <span class="mega-item-icon">🎧</span>
+                                        <div class="mega-item-content">
+                                            <span class="mega-item-title">مختبر الفهم المسموع وتكوين الجمل</span>
+                                            <span class="mega-item-desc">قصص ناطقة، ترتيب الجمل، إكمال الاستماع، وورشة التأليف</span>
+                                        </div>
+                                    </button>
                                     <button class="mega-item" onclick="openGamesModal('wheel'); closeToolsHub();">
                                         <span class="mega-item-icon">🎮</span>
                                         <div class="mega-item-content">
@@ -276,6 +284,13 @@
                                         <div class="mega-item-content">
                                             <span class="mega-item-title">بطاقات الحائط الصفية A4</span>
                                             <span class="mega-item-desc">بوسترات الحروف، جدار الكلمات، وفلاش كارد للقص</span>
+                                        </div>
+                                    </button>
+                                    <button class="mega-item" onclick="ListeningSentenceLab.openModal('worksheets'); closeToolsHub();">
+                                        <span class="mega-item-icon">🖨️</span>
+                                        <div class="mega-item-content">
+                                            <span class="mega-item-title">أوراق الفهم وترتيب الجمل A4</span>
+                                            <span class="mega-item-desc">أوراق عمل الفهم المسموع وترتيب الجمل وتقرير الدفتر</span>
                                         </div>
                                     </button>
                                     <button class="mega-item" onclick="openEvaluationModal('eval'); closeToolsHub();">
@@ -813,6 +828,30 @@
                             </button>
                             <button class="sidebar-dict-mini-btn" onclick="PhonicsDictionary.quickLaunch('wallcards')" title="مصمم بطاقات الحائط الصفية A4">
                                 <span>🖼️</span> <span>بطاقات A4</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة مختبر الفهم المسموع وتكوين الجمل التفاعلي في القائمة الجانبية -->
+                    <div class="sidebar-listen-card" id="sidebarListeningSentenceCard" onclick="ListeningSentenceLab.openModal('stories')" title="مختبر الفهم المسموع وتكوين الجمل التفاعلي للصف الأول الابتدائي">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span class="sidebar-listen-title">
+                                <span>🎧</span> <span>الفهم المسموع وبناء الجمل</span>
+                            </span>
+                            <span class="sidebar-listen-badge">v3.69</span>
+                        </div>
+                        <div class="sidebar-listen-grid" onclick="event.stopPropagation()">
+                            <button class="sidebar-listen-mini-btn" onclick="ListeningSentenceLab.quickLaunch('stories')" title="استوديو الفهم المسموع والقصص">
+                                <span>🎧</span> <span>الفهم المسموع</span>
+                            </button>
+                            <button class="sidebar-listen-mini-btn" onclick="ListeningSentenceLab.quickLaunch('builder')" title="مختبر تكوين وترتيب الجمل">
+                                <span>🧩</span> <span>تكوين الجمل</span>
+                            </button>
+                            <button class="sidebar-listen-mini-btn" onclick="ListeningSentenceLab.quickLaunch('cloze')" title="إكمال الجملة وتسلسل القصة">
+                                <span>🎯</span> <span>إكمال وتسلسل</span>
+                            </button>
+                            <button class="sidebar-listen-mini-btn" onclick="ListeningSentenceLab.quickLaunch('sandbox')" title="ورشة تكوين الجمل الحرة ودفتري">
+                                <span>🎨</span> <span>ورشة الجمل</span>
                             </button>
                         </div>
                     </div>
@@ -7427,6 +7466,49 @@
         </div>
     </div>
 
+    <!-- ===============================================
+         نافذة مختبر الفهم المسموع وتكوين الجمل التفاعلي أوفلاين
+         إعداد وتطوير: المهندس أسامة خليل هاشم
+    ================================================ -->
+    <div class="modal-backdrop" id="listeningSentenceModal" style="display: none;" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-box ls-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header ls-modal-header">
+                <div class="modal-title-group">
+                    <span style="font-size: 1.65rem;">🎧</span>
+                    <div>
+                        <div style="font-weight: 900; font-size: 1.15rem;">مختبر الفهم المسموع وتكوين الجمل التفاعلي</div>
+                        <div style="font-size: 0.8rem; opacity: 0.94;">قصص الاستماع • ترتيب الجمل • إكمال الجمل والتسلسل • ورشة التأليف • أوراق العمل A4</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="ls-header-stats-pill" id="lsHeaderBadgeStats"></div>
+                    <button class="modal-close-btn" onclick="ListeningSentenceLab.closeModal()" title="إغلاق" style="color: white;">&times;</button>
+                </div>
+            </div>
+
+            <div class="modal-body ls-modal-body" dir="rtl">
+                <div class="ls-tabs-bar" role="tablist" aria-label="أقسام مختبر الفهم المسموع وتكوين الجمل">
+                    <button type="button" class="ls-tab-btn active" id="tabListen_stories" role="tab" aria-selected="true" aria-controls="paneListen_stories" onclick="ListeningSentenceLab.switchTab('stories')">🎧 الفهم المسموع</button>
+                    <button type="button" class="ls-tab-btn" id="tabListen_builder" role="tab" aria-selected="false" aria-controls="paneListen_builder" onclick="ListeningSentenceLab.switchTab('builder')">🧩 تكوين الجمل</button>
+                    <button type="button" class="ls-tab-btn" id="tabListen_cloze" role="tab" aria-selected="false" aria-controls="paneListen_cloze" onclick="ListeningSentenceLab.switchTab('cloze')">🎯 إكمال وتسلسل</button>
+                    <button type="button" class="ls-tab-btn" id="tabListen_sandbox" role="tab" aria-selected="false" aria-controls="paneListen_sandbox" onclick="ListeningSentenceLab.switchTab('sandbox')">🎨 ورشة الجمل الحرة</button>
+                    <button type="button" class="ls-tab-btn" id="tabListen_worksheets" role="tab" aria-selected="false" aria-controls="paneListen_worksheets" onclick="ListeningSentenceLab.switchTab('worksheets')">🖨️ الإتقان وأوراق A4</button>
+                </div>
+
+                <div id="paneListen_stories" class="ls-tab-pane active" role="tabpanel" aria-labelledby="tabListen_stories"></div>
+                <div id="paneListen_builder" class="ls-tab-pane" role="tabpanel" aria-labelledby="tabListen_builder"></div>
+                <div id="paneListen_cloze" class="ls-tab-pane" role="tabpanel" aria-labelledby="tabListen_cloze"></div>
+                <div id="paneListen_sandbox" class="ls-tab-pane" role="tabpanel" aria-labelledby="tabListen_sandbox"></div>
+                <div id="paneListen_worksheets" class="ls-tab-pane" role="tabpanel" aria-labelledby="tabListen_worksheets"></div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="footer-credit">مختبر الفهم المسموع وتكوين الجمل التفاعلي • إعداد المهندس أسامة خليل هاشم</div>
+                <button class="btn-modal-close" onclick="ListeningSentenceLab.closeModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <!-- استدعاء قواعد البيانات المنهجية والصوتية - إعداد المهندس أسامة خليل هاشم -->
     <script>
       // تحميل قواعد الصوتيات المضمنة ديناميكياً فقط عند فتح ملف index.html محلياً بدون خادم (file://)
@@ -7467,6 +7549,7 @@
     <script defer src="js/core/reading-anatomy.js"></script>
     <script defer src="js/core/sight-fluency.js"></script>
     <script defer src="js/core/phonics-dictionary.js"></script>
+    <script defer src="js/core/listening-sentence-lab.js"></script>
     <script defer src="js/lessons/prep.js"></script>
     <script defer src="js/lessons/unit1.js"></script>
     <script defer src="js/lessons/unit2.js"></script>

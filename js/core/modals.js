@@ -119,6 +119,8 @@
                 window.SightFluencyLab.closeModal();
             } else if (targetId === 'phonicsDictionaryModal' && window.PhonicsDictionary && typeof window.PhonicsDictionary.closeModal === 'function') {
                 window.PhonicsDictionary.closeModal();
+            } else if (targetId === 'listeningSentenceModal' && window.ListeningSentenceLab && typeof window.ListeningSentenceLab.closeModal === 'function') {
+                window.ListeningSentenceLab.closeModal();
             } else {
                 e.target.style.display = 'none';
             }
@@ -157,6 +159,8 @@
                 if (sfm && sfm.style.display !== 'none' && window.SightFluencyLab && typeof window.SightFluencyLab.closeModal === 'function') { window.SightFluencyLab.closeModal(); return; }
                 const pdm = document.getElementById('phonicsDictionaryModal');
                 if (pdm && pdm.style.display !== 'none' && window.PhonicsDictionary && typeof window.PhonicsDictionary.closeModal === 'function') { window.PhonicsDictionary.closeModal(); return; }
+                const lsm = document.getElementById('listeningSentenceModal');
+                if (lsm && lsm.style.display !== 'none' && window.ListeningSentenceLab && typeof window.ListeningSentenceLab.closeModal === 'function') { window.ListeningSentenceLab.closeModal(); return; }
             }
         });
 
