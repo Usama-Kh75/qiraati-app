@@ -1360,14 +1360,15 @@
             role: 'verb',
             emoji: '🏃',
             items: [
-                { text: 'يَقْرَأُ', audioKey: null, emoji: '📖' },
-                { text: 'يَكْتُبُ', audioKey: null, emoji: '✍️' },
+                { text: 'يَقْرَأُ', audioKey: 'letter_hamza_word_yaqra', emoji: '📖' },
+                { text: 'يَكْتُبُ', audioKey: 'letter_kaf_word_yaktubu', emoji: '✍️' },
                 { text: 'يَرْسُمُ', audioKey: null, emoji: '🎨' },
-                { text: 'يَزْرَعُ', audioKey: null, emoji: '🌱' },
+                { text: 'تَرْسُمُ', audioKey: null, emoji: '🎨' },
+                { text: 'يَزْرَعُ', audioKey: 'letter_ayn_salim_word_yazra', emoji: '🌱' },
                 { text: 'يَقُودُ', audioKey: null, emoji: '🚢' },
                 { text: 'يَلْعَبُ', audioKey: null, emoji: '⚽' },
                 { text: 'يَسْبَحُ', audioKey: null, emoji: '🏊' },
-                { text: 'رَسَمَ', audioKey: null, emoji: '🖌️' },
+                { text: 'رَسَمَ', audioKey: 'letter_s_read_word_rasama', emoji: '🖌️' },
                 { text: 'زَارَ', audioKey: null, emoji: '🏡' },
                 { text: 'نَامَ', audioKey: 'word_naam', emoji: '😴' }
             ]
@@ -1402,14 +1403,14 @@
                 { text: 'الْقَلَمَ', audioKey: 'word_qalam', emoji: '✏️' },
                 { text: 'الْوَرْدَ', audioKey: 'word_ward', emoji: '🌹' },
                 { text: 'الدَّارَ', audioKey: 'word_dar', emoji: '🏡' },
-                { text: 'الْمَدْرَسَةَ', audioKey: 'word_maktaba', emoji: '🏫' },
+                { text: 'الْمَدْرَسَةَ', audioKey: 'letter_j_word_madrasah', emoji: '🏫' },
                 { text: 'الْحَقْلَ', audioKey: 'word_haql', emoji: '🌾' },
                 { text: 'الْحَوْضِ', audioKey: 'word_hawdh', emoji: '🏊' },
                 { text: 'الزَّوْرَقَ', audioKey: 'word_zoraq', emoji: '⛵' },
                 { text: 'الْعَلَمَ', audioKey: 'word_alam', emoji: '🇮🇶' },
                 { text: 'الْقِطَارَ', audioKey: 'word_qitar', emoji: '🚂' },
                 { text: 'نَظِيفٌ', audioKey: 'word_natheef', emoji: '✨' },
-                { text: 'جَمِيلٌ', audioKey: null, emoji: '🌟' }
+                { text: 'جَمِيلٌ', audioKey: 'tanween_dham_word_jameelun', emoji: '🌟' }
             ]
         },
         {
@@ -1432,19 +1433,19 @@
 
     const SANDBOX_SUGGESTIONS = [
         [
-            { text: 'يَقْرَأُ', role: 'verb', audioKey: null, emoji: '📖' },
+            { text: 'يَقْرَأُ', role: 'verb', audioKey: 'letter_hamza_word_yaqra', emoji: '📖' },
             { text: 'فَادِي', role: 'noun', audioKey: 'letter_f_read_fadi', emoji: '🧒' },
             { text: 'الْكِتَابَ', role: 'adj', audioKey: 'word_kitab', emoji: '📖' }
         ],
         [
-            { text: 'يَزْرَعُ', role: 'verb', audioKey: null, emoji: '🌱' },
+            { text: 'يَزْرَعُ', role: 'verb', audioKey: 'letter_ayn_salim_word_yazra', emoji: '🌱' },
             { text: 'صَلَاحٌ', role: 'noun', audioKey: 'word_salah', emoji: '🧑‍🌾' },
             { text: 'الْوَرْدَ', role: 'adj', audioKey: 'word_ward', emoji: '🌹' },
             { text: 'فِي', role: 'prep', audioKey: null, emoji: '📍' },
-            { text: 'الْحَقْلَ', role: 'adj', audioKey: 'word_haql', emoji: '🌾' }
+            { text: 'الْحَقْلِ', role: 'adj', audioKey: 'word_haql', emoji: '🌾' }
         ],
         [
-            { text: 'يَرْسُمُ', role: 'verb', audioKey: null, emoji: '🎨' },
+            { text: 'تَرْسُمُ', role: 'verb', audioKey: null, emoji: '🎨' },
             { text: 'سَارَةُ', role: 'noun', audioKey: 'word_sarah', emoji: '👧' },
             { text: 'الْعَلَمَ', role: 'adj', audioKey: 'word_alam', emoji: '🇮🇶' }
         ],
@@ -1471,7 +1472,7 @@
             { text: 'وَ', role: 'prep', audioKey: null, emoji: '➕' },
             { text: 'مَامَا', role: 'noun', audioKey: 'word_mama', emoji: '👩' },
             { text: 'فِي', role: 'prep', audioKey: null, emoji: '📍' },
-            { text: 'الدَّارَ', role: 'adj', audioKey: 'word_dar', emoji: '🏡' }
+            { text: 'الدَّارِ', role: 'adj', audioKey: 'word_dar', emoji: '🏡' }
         ]
     ];
 
@@ -1504,7 +1505,8 @@
             unitFilter: 'all',
             selectedId: STORIES_BANK[0].id,
             answers: {},      // { [storyId]: { [qIdx]: { selected, correct } } }
-            activeLineIdx: -1
+            activeLineIdx: -1,
+            revealedTempId: null
         },
         builder: {
             unitFilter: 'all',
@@ -1914,12 +1916,12 @@
                         </div>
                     </div>
 
-                    <div class="ls-transcript-box ${runtime.prefs.pureListeningMode ? 'is-hidden-text' : ''}">
+                    <div class="ls-transcript-box ${runtime.prefs.pureListeningMode && runtime.stories.revealedTempId !== activeStory.id ? 'is-hidden-text' : ''}">
                         <div class="ls-transcript-head">
                             <span>📜 جمل القصة المسموعة (انقر على أي جملة للاستماع الفردي)</span>
-                            ${runtime.prefs.pureListeningMode ? '<button type="button" class="ls-btn-mini" data-ls="revealTextOnce">👁️ إظهار النص مؤقتاً</button>' : ''}
+                            ${runtime.prefs.pureListeningMode && runtime.stories.revealedTempId !== activeStory.id ? '<button type="button" class="ls-btn-mini" data-ls="revealTextOnce">👁️ إظهار النص مؤقتاً</button>' : ''}
                         </div>
-                        ${runtime.prefs.pureListeningMode ? `
+                        ${runtime.prefs.pureListeningMode && runtime.stories.revealedTempId !== activeStory.id ? `
                             <div class="ls-listening-veil">
                                 <div class="ls-veil-icon">🎧</div>
                                 <div>أصغِ جيّداً إلى القصة بصوت الأستاذ باسل، ثم أجب عن أسئلة الفهم بالأسفل!</div>
@@ -1988,7 +1990,9 @@
         // ربط الأحداث
         pane.querySelectorAll('[data-ls="storyUnit"]').forEach((btn) => {
             btn.onclick = () => {
+                stopAllAudioTimers();
                 runtime.stories.unitFilter = btn.getAttribute('data-unit');
+                runtime.stories.revealedTempId = null;
                 const list = getFilteredStories();
                 if (list.length) runtime.stories.selectedId = list[0].id;
                 renderStoriesTab();
@@ -1999,6 +2003,7 @@
         if (pureChk) {
             pureChk.onchange = () => {
                 runtime.prefs.pureListeningMode = Boolean(pureChk.checked);
+                runtime.stories.revealedTempId = null;
                 savePrefs();
                 renderStoriesTab();
             };
@@ -2007,8 +2012,7 @@
         const revealBtn = pane.querySelector('[data-ls="revealTextOnce"]');
         if (revealBtn) {
             revealBtn.onclick = () => {
-                runtime.prefs.pureListeningMode = false;
-                savePrefs();
+                runtime.stories.revealedTempId = activeStory.id;
                 renderStoriesTab();
             };
         }
@@ -2016,6 +2020,7 @@
         pane.querySelectorAll('[data-ls="pickStory"]').forEach((btn) => {
             btn.onclick = () => {
                 stopAllAudioTimers();
+                runtime.stories.revealedTempId = null;
                 runtime.stories.selectedId = btn.getAttribute('data-id');
                 renderStoriesTab();
             };
@@ -2113,6 +2118,7 @@
                 const idx = stories.findIndex((s) => s.id === activeStory.id);
                 const next = stories[(idx + 1) % stories.length] || STORIES_BANK[0];
                 stopAllAudioTimers();
+                runtime.stories.revealedTempId = null;
                 runtime.stories.selectedId = next.id;
                 renderStoriesTab();
             };
@@ -2161,6 +2167,7 @@
             `;
             pane.querySelectorAll('[data-ls="resetBuilderFilters"]').forEach((b) => {
                 b.onclick = () => {
+                    stopAllAudioTimers();
                     runtime.builder.unitFilter = 'all';
                     runtime.builder.levelFilter = 'all';
                     initBuilderSentence(SENTENCE_BUILDER_BANK[0]);
@@ -2278,7 +2285,7 @@
                 </div>
 
                 <div class="ls-builder-footer-actions">
-                    <button type="button" class="ls-btn-primary ls-btn-lg" data-ls="checkBuilder" ${allPlaced ? '' : 'disabled'}>
+                    <button type="button" class="ls-btn-primary ls-btn-lg" data-ls="checkBuilder" ${allPlaced && !(runtime.builder.checkedResult && runtime.builder.checkedResult.ok) ? '' : 'disabled'}>
                         ✅ تحقق من صحة الجملة
                     </button>
                     <button type="button" class="ls-btn-ghost" data-ls="openBuilderLesson" data-lesson="${escHtml(current.lessonId)}">
@@ -2302,6 +2309,7 @@
         // ربط التصفية والتنقل
         const uSel = pane.querySelector('[data-ls="builderUnitSelect"]');
         if (uSel) uSel.onchange = () => {
+            stopAllAudioTimers();
             runtime.builder.unitFilter = uSel.value;
             const list = getFilteredBuilderSentences();
             if (list.length) initBuilderSentence(list[0]);
@@ -2309,6 +2317,7 @@
         };
         const lSel = pane.querySelector('[data-ls="builderLevelSelect"]');
         if (lSel) lSel.onchange = () => {
+            stopAllAudioTimers();
             runtime.builder.levelFilter = lSel.value;
             const list = getFilteredBuilderSentences();
             if (list.length) initBuilderSentence(list[0]);
@@ -2323,6 +2332,7 @@
 
         pane.querySelectorAll('[data-ls="prevBuilder"]').forEach((b) => {
             b.onclick = () => {
+                stopAllAudioTimers();
                 const prev = filtered[(curIdx - 1 + filtered.length) % filtered.length];
                 initBuilderSentence(prev);
                 renderBuilderTab();
@@ -2330,6 +2340,7 @@
         });
         pane.querySelectorAll('[data-ls="nextBuilder"]').forEach((b) => {
             b.onclick = () => {
+                stopAllAudioTimers();
                 const nxt = filtered[(curIdx + 1) % filtered.length];
                 initBuilderSentence(nxt);
                 renderBuilderTab();
@@ -2517,7 +2528,7 @@
         const checkBtn = pane.querySelector('[data-ls="checkBuilder"]');
         if (checkBtn) {
             checkBtn.onclick = () => {
-                if (!allPlaced) return;
+                if (!allPlaced || (runtime.builder.checkedResult && runtime.builder.checkedResult.ok)) return;
                 const builtStr = runtime.builder.placedIndices.map((idx) => current.tokens[idx].text).join(' ');
                 const targetStr = current.tokens.map((t) => t.text).join(' ');
                 const perSlot = runtime.builder.placedIndices.map((tokIdx, slotIdx) => current.tokens[tokIdx].text === current.tokens[slotIdx].text);
@@ -2685,6 +2696,7 @@
 
             pane.querySelectorAll('[data-ls="prevCloze"]').forEach((b) => {
                 b.onclick = () => {
+                    stopAllAudioTimers();
                     runtime.cloze.clozeIdx = (idx - 1 + CLOZE_BANK.length) % CLOZE_BANK.length;
                     runtime.cloze.clozeSelected = null;
                     runtime.cloze.clozeFeedback = null;
@@ -2693,6 +2705,7 @@
             });
             pane.querySelectorAll('[data-ls="nextCloze"]').forEach((b) => {
                 b.onclick = () => {
+                    stopAllAudioTimers();
                     runtime.cloze.clozeIdx = (idx + 1) % CLOZE_BANK.length;
                     runtime.cloze.clozeSelected = null;
                     runtime.cloze.clozeFeedback = null;
@@ -2755,7 +2768,7 @@
                 </div>
 
                 <div class="ls-builder-footer-actions">
-                    <button type="button" class="ls-btn-primary ls-btn-lg" data-ls="checkSeq" ${chosen.length === seq.steps.length ? '' : 'disabled'}>
+                    <button type="button" class="ls-btn-primary ls-btn-lg" data-ls="checkSeq" ${chosen.length === seq.steps.length && !(fb && fb.ok) ? '' : 'disabled'}>
                         ✅ تحقق من تسلسل الأحداث
                     </button>
                 </div>
@@ -2832,7 +2845,7 @@
 
         const checkSeqBtn = pane.querySelector('[data-ls="checkSeq"]');
         if (checkSeqBtn) checkSeqBtn.onclick = () => {
-            if (runtime.cloze.seqChosenIndices.length !== seq.steps.length) return;
+            if (runtime.cloze.seqChosenIndices.length !== seq.steps.length || (runtime.cloze.seqFeedback && runtime.cloze.seqFeedback.ok)) return;
             const ok = runtime.cloze.seqChosenIndices.every((val, idx) => val === idx);
             runtime.cloze.seqFeedback = { ok };
             const curStats = getStats();
@@ -2856,6 +2869,7 @@
 
         pane.querySelectorAll('[data-ls="prevSeq"]').forEach((b) => {
             b.onclick = () => {
+                stopAllAudioTimers();
                 runtime.cloze.seqIdx = (sIdx - 1 + SEQUENCE_BANK.length) % SEQUENCE_BANK.length;
                 runtime.cloze.seqShuffledIndices = [];
                 runtime.cloze.seqChosenIndices = [];
@@ -2865,6 +2879,7 @@
         });
         pane.querySelectorAll('[data-ls="nextSeq"]').forEach((b) => {
             b.onclick = () => {
+                stopAllAudioTimers();
                 runtime.cloze.seqIdx = (sIdx + 1) % SEQUENCE_BANK.length;
                 runtime.cloze.seqShuffledIndices = [];
                 runtime.cloze.seqChosenIndices = [];
@@ -3000,6 +3015,7 @@
 
         pane.querySelectorAll('[data-ls="delSandboxAt"]').forEach((btn) => {
             btn.onclick = () => {
+                stopAllAudioTimers();
                 const idx = parseInt(btn.getAttribute('data-idx'), 10);
                 runtime.sandbox.words.splice(idx, 1);
                 playSfx('click');
@@ -3009,6 +3025,7 @@
 
         const popBtn = pane.querySelector('[data-ls="popSandboxWord"]');
         if (popBtn) popBtn.onclick = () => {
+            stopAllAudioTimers();
             runtime.sandbox.words.pop();
             playSfx('click');
             renderSandboxTab();
@@ -3305,11 +3322,13 @@
                         const totalItems =
                             STORIES_BANK.filter((s) => s.unit === uk).length +
                             SENTENCE_BUILDER_BANK.filter((s) => s.unit === uk).length +
-                            CLOZE_BANK.filter((s) => s.unit === uk).length;
+                            CLOZE_BANK.filter((s) => s.unit === uk).length +
+                            SEQUENCE_BANK.filter((s) => s.unit === uk).length;
                         const doneItems =
                             STORIES_BANK.filter((s) => s.unit === uk && st.masteredStories.includes(s.id)).length +
                             SENTENCE_BUILDER_BANK.filter((s) => s.unit === uk && st.masteredSentences.includes(s.id)).length +
-                            CLOZE_BANK.filter((s) => s.unit === uk && st.masteredCloze.includes(s.id)).length;
+                            CLOZE_BANK.filter((s) => s.unit === uk && st.masteredCloze.includes(s.id)).length +
+                            SEQUENCE_BANK.filter((s) => s.unit === uk && st.masteredSequences.includes(s.id)).length;
                         const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
                         return `
                             <div class="ls-unit-bar-row">

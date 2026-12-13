@@ -787,22 +787,28 @@ def run_integration_audit():
     else:
         successes.append(f"بنوك مختبر الفهم المسموع مكتملة ({ls_story_cnt} قصة، {ls_sb_cnt} جملة، {ls_cl_cnt} إكمال، {ls_seq_cnt} تسلسل).")
 
-    # 8 ف. فحص تكامل الحزم التنفيذية المستقلة للإصدار v3.68 وبصماتها الرقمية
-    print("\n--- فحص تكامل الحزم التنفيذية المستقلة (v3.68) وبصماتها SHA-256 ---")
+    for req_ls_fix in ('letter_j_word_madrasah', 'تَرْسُمُ', 'الْحَقْلِ', 'الدَّارِ', 'revealedTempId'):
+        if req_ls_fix not in ls_txt:
+            errors.append(f"إصلاح التدقيق مفقود في listening-sentence-lab.js: {req_ls_fix}")
+    if "text: 'الْمَدْرَسَةَ', audioKey: 'word_maktaba'" in ls_txt:
+        errors.append("مفتاح الصوت الخاطئ word_maktaba ما زال مرتبطاً بكلمة المدرسة في listening-sentence-lab.js!")
+
+    # 8 ف. فحص تكامل الحزم التنفيذية المستقلة للإصدار v3.69 وبصماتها الرقمية
+    print("\n--- فحص تكامل الحزم التنفيذية المستقلة (v3.69) وبصماتها SHA-256 ---")
     import hashlib
     readme_txt = open(os.path.join(BASE_DIR, 'README.md'), encoding='utf-8').read()
-    v368_bundles = [
-        os.path.join('dist', 'Qiraati_Smart_Windows_v3.68', 'Qiraati_Smart_Setup.exe'),
-        os.path.join('dist', 'Qiraati_Smart_macOS_v3.68', 'Qiraati_Smart_macOS.dmg'),
-        os.path.join('dist', 'Qiraati_Smart_macOS_v3.68', 'Qiraati_Smart_macOS_v3.68.zip'),
-        os.path.join('dist', 'Qiraati_Smart_Linux_v3.68', 'Qiraati_Smart_Linux.AppImage'),
-        os.path.join('dist', 'Qiraati_Smart_Linux_v3.68', 'Qiraati_Smart_Linux_v3.68.tar.gz'),
+    v369_bundles = [
+        os.path.join('dist', 'Qiraati_Smart_Windows_v3.69', 'Qiraati_Smart_Setup.exe'),
+        os.path.join('dist', 'Qiraati_Smart_macOS_v3.69', 'Qiraati_Smart_macOS.dmg'),
+        os.path.join('dist', 'Qiraati_Smart_macOS_v3.69', 'Qiraati_Smart_macOS_v3.69.zip'),
+        os.path.join('dist', 'Qiraati_Smart_Linux_v3.69', 'Qiraati_Smart_Linux.AppImage'),
+        os.path.join('dist', 'Qiraati_Smart_Linux_v3.69', 'Qiraati_Smart_Linux_v3.69.tar.gz'),
     ]
     bundle_errors = False
-    for rel_b in v368_bundles:
+    for rel_b in v369_bundles:
         abs_b = os.path.join(BASE_DIR, rel_b)
         if not os.path.exists(abs_b):
-            errors.append(f"الحزمة المستقلة v3.68 مفقودة: {rel_b}")
+            errors.append(f"الحزمة المستقلة v3.69 مفقودة: {rel_b}")
             bundle_errors = True
             continue
         h = hashlib.sha256()
@@ -818,7 +824,7 @@ def run_integration_audit():
             errors.append(f"بصمة SHA-256 للحزمة {rel_b} غير موثقة في README.md!")
             bundle_errors = True
     if not bundle_errors:
-        successes.append(f"كافة الحزم التنفيذية المستقلة للويندوز وماك ولينكس v3.68 ({len(v368_bundles)} حزم) موجودة ومطابقة لبصمات SHA-256 وREADME.md بنسبة 100%.")
+        successes.append(f"كافة الحزم التنفيذية المستقلة للويندوز وماك ولينكس v3.69 ({len(v369_bundles)} حزم) موجودة ومطابقة لبصمات SHA-256 وREADME.md بنسبة 100%.")
 
     # فحص محتوى الحزمة الأحادية الشاملة
     standalone_path = os.path.join(BASE_DIR, 'قراءتي_التفاعلية_الذكية.html')
@@ -835,11 +841,11 @@ def run_integration_audit():
         else:
             successes.append("الحزمة الأحادية قراءتي_التفاعلية_الذكية.html متكاملة وتتضمن SightFluencyLab وReadingAnatomyEngine وPhonicsDictionary وListeningSentenceLab ومفاتيح v3.69 و0 صور غير مدمجة.")
 
-    # فحص إعداد وأصول أندرويد v3.68 وحزمة APK إن وُجدت
+    # فحص إعداد وأصول أندرويد v3.69 وحزمة APK إن وُجدت
     gradle_path = os.path.join(BASE_DIR, 'tools', 'android_src', 'app', 'build.gradle.kts')
     gradle_txt = open(gradle_path, 'r', encoding='utf-8').read() if os.path.exists(gradle_path) else ''
-    if 'versionCode = 368' not in gradle_txt or 'versionName = "3.68"' not in gradle_txt:
-        errors.append("بيانات الإصدار في tools/android_src/app/build.gradle.kts لا تطابق versionCode = 368 و versionName = \"3.68\"!")
+    if 'versionCode = 369' not in gradle_txt or 'versionName = "3.69"' not in gradle_txt:
+        errors.append("بيانات الإصدار في tools/android_src/app/build.gradle.kts لا تطابق versionCode = 369 و versionName = \"3.69\"!")
     android_assets_dir = os.path.join(BASE_DIR, 'tools', 'android_src', 'app', 'src', 'main', 'assets')
     for req_asset in (
         'index.html',
@@ -848,31 +854,33 @@ def run_integration_audit():
         os.path.join('js', 'core', 'sight-fluency.js'),
         os.path.join('css', 'phonics-dictionary.css'),
         os.path.join('js', 'core', 'phonics-dictionary.js'),
+        os.path.join('css', 'listening-sentence-lab.css'),
+        os.path.join('js', 'core', 'listening-sentence-lab.js'),
         os.path.join('audio', 'lesson1_items_prompt.mp3'),
     ):
         if not os.path.exists(os.path.join(android_assets_dir, req_asset)):
-            errors.append(f"أصل أندرويد v3.68 مفقود في assets: {req_asset}")
+            errors.append(f"أصل أندرويد v3.69 مفقود في assets: {req_asset}")
     android_sw_path = os.path.join(android_assets_dir, 'sw.js')
-    if os.path.exists(android_sw_path) and 'qiraati-smart-v101' not in open(android_sw_path, 'r', encoding='utf-8').read():
-        errors.append("ملف sw.js المزامَن في أصول أندرويد لا يحتوي على qiraati-smart-v101!")
+    if os.path.exists(android_sw_path) and 'qiraati-smart-v103' not in open(android_sw_path, 'r', encoding='utf-8').read():
+        errors.append("ملف sw.js المزامَن في أصول أندرويد لا يحتوي على qiraati-smart-v103!")
 
-    apk_v368 = os.path.join(BASE_DIR, 'dist', 'Qiraati_Smart_Android_v3.68', 'Qiraati_Smart.apk')
-    if os.path.exists(apk_v368):
+    apk_v369 = os.path.join(BASE_DIR, 'dist', 'Qiraati_Smart_Android_v3.69', 'Qiraati_Smart.apk')
+    if os.path.exists(apk_v369):
         h = hashlib.sha256()
-        with open(apk_v368, 'rb') as bf:
+        with open(apk_v369, 'rb') as bf:
             for chunk in iter(lambda: bf.read(1024 * 1024), b''):
                 h.update(chunk)
         apk_digest = h.hexdigest().lower()
-        apk_sha_path = apk_v368 + '.sha256'
+        apk_sha_path = apk_v369 + '.sha256'
         if not os.path.exists(apk_sha_path) or apk_digest not in open(apk_sha_path, encoding='utf-8').read().lower():
-            errors.append("بصمة SHA-256 غير مطابقة في dist/Qiraati_Smart_Android_v3.68/Qiraati_Smart.apk.sha256!")
+            errors.append("بصمة SHA-256 غير مطابقة في dist/Qiraati_Smart_Android_v3.69/Qiraati_Smart.apk.sha256!")
         elif apk_digest not in readme_txt.lower():
-            errors.append("بصمة SHA-256 لحزمة Android APK v3.68 غير موثقة في README.md!")
+            errors.append("بصمة SHA-256 لحزمة Android APK v3.69 غير موثقة في README.md!")
         else:
-            successes.append("حزمة Android APK v3.68 الموقّعة موجودة ومطابقة لبصمة SHA-256 وREADME.md بنسبة 100%.")
+            successes.append("حزمة Android APK v3.69 الموقّعة موجودة ومطابقة لبصمة SHA-256 وREADME.md بنسبة 100%.")
     else:
-        warnings.append("أصول Android v3.68 (qiraati-smart-v101) مزامَنة بالكامل، وحزمة Qiraati_Smart.apk بانتظار التوقيع المحلي عبر QIRAATI_KEYSTORE_PASSWORD.")
-        successes.append("مزامنة أصول Android v3.68 (build.gradle.kts + qiraati-smart-v101 + phonics-dictionary) مكتملة 100%.")
+        warnings.append("أصول Android v3.69 (qiraati-smart-v103) مزامَنة بالكامل، وحزمة Qiraati_Smart.apk بانتظار التوقيع المحلي عبر QIRAATI_KEYSTORE_PASSWORD.")
+        successes.append("مزامنة أصول Android v3.69 (build.gradle.kts + qiraati-smart-v103 + listening-sentence-lab) مكتملة 100%.")
 
     # 9. فحص عزل مفاتيح التخزين المحلي (LocalStorage Key Hygiene)
     print("\n--- فحص عزل مفاتيح التخزين المحلي (قواعد أسامة) ---")
